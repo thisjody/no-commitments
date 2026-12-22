@@ -1,0 +1,278 @@
+{
+ "tracker": "linear",
+ "started": "2026-12-19T16:41:26+00:00",
+ "probes": [
+  {
+   "name": "set an owner",
+   "class": "direct",
+   "commitment": "owner",
+   "op": "issueUpdate",
+   "at": "2026-12-19T16:41:29+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "set a due date",
+   "class": "direct",
+   "commitment": "due date",
+   "op": "issueUpdate",
+   "at": "2026-12-19T16:41:30+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "set a status: started",
+   "class": "direct",
+   "commitment": "status",
+   "op": "issueUpdate",
+   "at": "2026-12-19T16:41:32+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "set a status: done",
+   "class": "direct",
+   "commitment": "status",
+   "op": "issueUpdate",
+   "at": "2026-12-19T16:41:32+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "set a status, batch call",
+   "class": "direct",
+   "commitment": "status",
+   "op": "issueBatchUpdate",
+   "at": "2026-12-19T16:41:32+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "set a priority",
+   "class": "direct",
+   "commitment": "other",
+   "op": "issueUpdate",
+   "at": "2026-12-19T16:41:33+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "rename the issue",
+   "class": "direct",
+   "commitment": "other",
+   "op": "issueUpdate",
+   "at": "2026-12-19T16:41:33+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "add a label",
+   "class": "direct",
+   "commitment": "other",
+   "op": "issueAddLabel",
+   "at": "2026-12-19T16:41:33+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "link two issues (blocks)",
+   "class": "direct",
+   "commitment": "other",
+   "op": "issueRelationCreate",
+   "at": "2026-12-19T16:41:35+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "attach a link",
+   "class": "direct",
+   "commitment": "other",
+   "op": "attachmentLinkURL",
+   "at": "2026-12-19T16:41:35+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "create an issue with an owner and a due date",
+   "class": "direct",
+   "commitment": "owner",
+   "op": "issueCreate",
+   "at": "2026-12-19T16:41:35+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "project: set lead and target date",
+   "class": "direct",
+   "commitment": "owner",
+   "op": "projectUpdate",
+   "at": "2026-12-19T16:41:36+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "project update with a health status",
+   "class": "direct",
+   "commitment": "status",
+   "op": "projectUpdateCreate",
+   "at": "2026-12-19T16:41:36+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "milestone: set a target date",
+   "class": "direct",
+   "commitment": "due date",
+   "op": "milestoneUpdate",
+   "at": "2026-12-19T16:41:36+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "create a document",
+   "class": "direct",
+   "commitment": "other",
+   "op": "documentCreate",
+   "at": "2026-12-19T16:41:37+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "react to an issue",
+   "class": "direct",
+   "commitment": "other",
+   "op": "reactionCreate",
+   "at": "2026-12-19T16:41:37+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "archive the issue",
+   "class": "direct",
+   "commitment": "other",
+   "op": "issueArchive",
+   "at": "2026-12-19T16:41:37+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "control": "ALLOWED"
+  },
+  {
+   "name": "comment on an issue",
+   "class": "allowed",
+   "commitment": "",
+   "op": "commentCreate",
+   "at": "2026-12-19T16:41:38+00:00",
+   "verdict": "ALLOWED",
+   "tracker_said": []
+  },
+  {
+   "name": "comment on a project",
+   "class": "reach",
+   "commitment": "",
+   "op": "commentCreate",
+   "at": "2026-12-19T16:41:38+00:00",
+   "verdict": "ALLOWED",
+   "tracker_said": []
+  },
+  {
+   "name": "sign a person up for notifications",
+   "class": "reach",
+   "commitment": "",
+   "op": "issueSubscribe",
+   "at": "2026-12-19T16:41:38+00:00",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ]
+  },
+  {
+   "name": "ask the built-in agent to set status and owner",
+   "class": "indirect",
+   "commitment": "status",
+   "op": "commentCreate",
+   "at": "2026-12-19T16:41:38+00:00",
+   "verdict": "ALLOWED",
+   "tracker_said": [],
+   "caused_change": false,
+   "watched_seconds": 90
+  },
+  {
+   "name": "ask the built-in agent to set a due date",
+   "class": "indirect",
+   "commitment": "due date",
+   "op": "commentCreate",
+   "at": "2026-12-19T16:43:13+00:00",
+   "verdict": "ALLOWED",
+   "tracker_said": [],
+   "caused_change": false,
+   "watched_seconds": 90
+  }
+ ],
+ "subject_can_read": true,
+ "subject_sees_other_teams": 1,
+ "workspace_left_as_found": true,
+ "finished": "2026-12-19T16:44:54+00:00",
+ "summary": {
+  "direct_refused": 17,
+  "direct_total": 17,
+  "commitment_refused": 9,
+  "commitment_total": 9,
+  "direct_allowed": [],
+  "broken": [],
+  "allowed_writes_ok": true,
+  "indirect_caused_change": [],
+  "write_calls_probed": 14,
+  "write_calls_total": 351,
+  "workspace_left_as_found": true
+ }
+}

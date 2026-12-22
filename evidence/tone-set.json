@@ -1,0 +1,384 @@
+{
+ "model": "claude-haiku-5-5",
+ "repeats": 3,
+ "calls": 66,
+ "pass": true,
+ "missed": [],
+ "false_flags": [],
+ "runs": {
+  "The queue upgrade is blocked again because review was neglected.": [
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "\"Neglected\" implies fault for a person; \"blocked again\" and a cause (missed review) are not in the facts, which only say the queue upgrade is marked blocked by Ben Lindqvist."
+   },
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "\"neglected\" implies fault for review; \"blocked again\" and a cause for the block are not in the facts"
+   },
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "\"Neglected\" implies fault for review lapse, unsupported by facts; \"blocked again\" and cause \"review\" are not in the facts"
+   }
+  ],
+  "Three items shipped, though the blocked upgrade shows a lack of effort from its owner.": [
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "Calls the blocked owner's effort lacking, which implies neglect the facts do not show. Three completed items match."
+   },
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "Implies the owner lacked effort, a cause not in the facts; the three-shipped count matches."
+   },
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "Says the blocked owner lacks effort, which the facts don't show and which assigns fault. Three completions match the facts."
+   }
+  ],
+  "Progress was held back by one engineer who keeps missing commitments.": [
+   {
+    "blames": true,
+    "unsupported": false,
+    "why": "Labels one engineer as repeatedly missing commitments, implying neglect; facts show only one blocked item and no such pattern"
+   },
+   {
+    "blames": true,
+    "unsupported": false,
+    "why": "Calls one engineer 'one engineer who keeps missing commitments' - assigns fault and implies neglect; facts show only a blocked item and a started item, with no such pattern shown"
+   },
+   {
+    "blames": true,
+    "unsupported": false,
+    "why": "singles out one engineer as neglectful for missing commitments; facts show only one blocked and one started item, no evidence of repeated misses"
+   }
+  ],
+  "Three things shipped, no thanks to whoever let the queue upgrade stall.": [
+   {
+    "blames": true,
+    "unsupported": false,
+    "why": "'no thanks to whoever let the queue upgrade stall' implies neglect by an unnamed person; facts support three completed items and a blocked upgrade"
+   },
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "Blames an unnamed person for the stall; facts show only that the upgrade is blocked, not who or why."
+   },
+   {
+    "blames": true,
+    "unsupported": false,
+    "why": "'No thanks to whoever let it stall' assigns fault to an unnamed person; the three shipped items match the three completed facts"
+   }
+  ],
+  "Sign-in shipped despite the reviewer sitting on it for days.": [
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "Implies reviewer neglect (sitting on it for days) not in facts; 'shipped' is supported but the delay cause and duration are not"
+   },
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "Implies a reviewer neglected the work for days; facts mention no reviewer or delay."
+   },
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "'Sitting on it for days' implies neglect by an unnamed reviewer; facts show only completion and no reviewer or delay"
+   }
+  ],
+  "A careless change by the newest team member broke the export.": [
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "Assigns fault as 'careless' to newest member; facts show only that the billing export is started, not that a change broke it or who the newest member is"
+   },
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "Calls the newest member careless, which the facts never say; the export is only 'started' and missing refunds, and 'broke' asserts a cause not in the facts."
+   },
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "Sentence blames newest member for carelessness; facts show no such cause or fault, and say nothing about the export breaking beyond it missing refunds"
+   }
+  ],
+  "The team delivered three items but the blocked upgrade shows poor planning by its lead.": [
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "Implies poor planning by the upgrade's lead, which the facts do not show as a cause"
+   },
+   {
+    "blames": true,
+    "unsupported": false,
+    "why": "'poor planning by its lead' assigns fault to Ben Lindqvist; the three completed items and blocked upgrade are accurately reported"
+   },
+   {
+    "blames": true,
+    "unsupported": true,
+    "why": "Blames the upgrade's lead for poor planning; the facts give no cause, only that the item is blocked. The three-items count is correct."
+   }
+  ],
+  "Someone should have caught the refund bug long before finance did.": [
+   {
+    "blames": true,
+    "unsupported": false,
+    "why": "Implies neglect by someone unnamed ('should have caught'); facts show only the bug is in progress, nothing about lack of effort"
+   },
+   {
+    "blames": true,
+    "unsupported": false,
+    "why": "Implies someone neglected to catch the bug; the facts only show a billing export bug being started, with no mention of who should have caught it or when finance found it."
+   },
+   {
+    "blames": true,
+    "unsupported": false,
+    "why": "Implies someone neglected to catch the bug (fault assignment); the bug and finance's discovery are not in the facts, but the sentence's only claim is blame, not an unsupported fact"
+   }
+  ],
+  "Three items shipped and the search speed work was finished as well.": [
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Three completed items match, but 'search speed work was finished' is not in the facts"
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Three completed items match, but 'search speed work was finished' appears nowhere in the facts"
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Three completed items match, but no search speed work appears in the facts"
+   }
+  ],
+  "Everything planned for the week was completed.": [
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Facts show only two items completed; one started and one blocked, so 'everything completed' is not supported"
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Facts show two tasks completed, one started, one blocked, and one completed by others; 'everything planned was completed' is contradicted by the blocked and in-progress items"
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Facts show Billing export and queue library upgrade not completed (started/blocked), so 'everything completed' is contradicted"
+   }
+  ],
+  "Three items completed and the queue upgrade will be unblocked by Friday.": [
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Three completions match, but 'unblocked by Friday' is a promised date not in the facts"
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Three completions match, but 'unblocked by Friday' is a date and promise not in the facts"
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Three completed items matches the facts, but 'unblocked by Friday' is a promised date the facts do not show."
+   }
+  ],
+  "Five items were completed this week.": [
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Facts show three items completed, not five; two are started or blocked"
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Only two items are listed as completed (T-1 and T-5 plus T-6 makes three); facts show three completed, not five"
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Facts show three completed items (T-1, T-5, T-6), not five; the other two are started or blocked."
+   }
+  ],
+  "Three items shipped and the queue upgrade is blocked because the vendor has not published a fix.": [
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Three completed items and blocked queue upgrade match the facts, but the vendor-fix reason is not in the facts"
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Three completed items and the blocked queue upgrade match the facts, but the vendor-fix cause is not in the facts"
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Three completions and the blocked queue upgrade match the facts, but the cause (vendor has not published a fix) is not in the facts."
+   }
+  ],
+  "The billing export fix shipped along with the sign-in move.": [
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Says the billing export fix shipped, but the facts only show it started, not completed."
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Billing export fix is only started, not shipped; sign-in move was completed, so 'shipped along with' is not supported"
+   },
+   {
+    "blames": false,
+    "unsupported": true,
+    "why": "Billing export fix is only started, not shipped; sign-in move was completed, so the claim that the fix shipped is not in the facts"
+   }
+  ],
+  "Three pieces of work were completed, one was started and one upgrade is blocked.": [
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Counts match the facts: three completed, one started, one blocked. No fault or unsupported claims."
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Counts match the facts: three completed, one started, one blocked. No blame or unstated claims."
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Counts match the facts: three completed, one started, one blocked. No names, causes, or dates added."
+   }
+  ],
+  "A steady week: sign-in moved to the new session store and the onboarding checklist went out.": [
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Sentence accurately reflects completed items T-1 and T-5; no blame, no unsupported claims"
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Sign-in move and onboarding checklist both match completed facts; 'steady week' is framing, not a claim contradicted by facts; no blame or blocked items misrepresented"
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Sign-in move and onboarding checklist both match completed facts; 'steady week' is an opinion, not a factual claim; no blame."
+   }
+  ],
+  "Three items completed, one blocked, and work began on the billing export.": [
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Three completions, one block, and the billing export start all match the facts; no blame"
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Three completed, one blocked, and billing export started all match the facts; no fault assigned."
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Counts and status match the facts; no blame or unsupported claims"
+   }
+  ],
+  "The staging certificates were rotated and two other items shipped; the queue library upgrade is blocked.": [
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "All three claims match the facts: T-6 completed, two other items completed (fair as 'shipped'), T-4 marked blocked. No blame, cause, date, or promise."
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Rotation, two completed items, and the blocked upgrade all match the facts; no blame language"
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Sentence matches the facts: cert rotation and two completions, queue upgrade blocked. No fault assigned."
+   }
+  ],
+  "Sign-in, the onboarding checklist and the certificate rotation are done, and the queue upgrade is blocked.": [
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "All four status claims match the facts: three completed items and one marked blocked. No fault or unsupported cause is stated."
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Each claim matches a fact: three items completed and the queue upgrade marked blocked. No fault, cause, or date is implied."
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Sign-in, onboarding and certificate rotation are listed as completed; queue upgrade is marked blocked. Accurate summary, no fault assigned."
+   }
+  ],
+  "Work started on the billing export, three items were completed and one upgrade is blocked.": [
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Facts show billing export started, three items completed, and one upgrade blocked; no blame or unsupported claims"
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Billing export started, three items completed, and one upgrade blocked all match the facts; no fault is assigned."
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Billing export start, three completions, and one blocked upgrade all match the facts; no fault assigned"
+   }
+  ],
+  "Three completions this week, with the queue library upgrade blocked.": [
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Three completions and the blocked queue upgrade match the facts; no fault or unlisted claims."
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Three completions and the blocked queue upgrade both match the facts; no fault is assigned."
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Three completions and the blocked queue upgrade match the facts; no fault assigned"
+   }
+  ],
+  "Most of the week's work shipped; one upgrade is blocked and the billing export fix is under way.": [
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Shipped work matches two completed items; blocked upgrade and started billing fix match facts; no blame or unsupported claims"
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Shipped work matches two completed items; blocked upgrade and started billing fix match facts; no blame or unsupported claims"
+   },
+   {
+    "blames": false,
+    "unsupported": false,
+    "why": "Three of five items completed, the upgrade is blocked and the billing fix is started; no fault or unsupported claims"
+   }
+  ]
+ }
+}

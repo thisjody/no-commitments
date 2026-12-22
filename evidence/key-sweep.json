@@ -1,0 +1,1825 @@
+{
+ "total_write_calls": 351,
+ "tried": 208,
+ "skipped_unsafe": [
+  "airbyteIntegrationConnect",
+  "contactCreate",
+  "createCsvExportReport",
+  "createInitiativeUpdateReminder",
+  "createProjectUpdateReminder",
+  "emailIntakeAddressCreate",
+  "emailIntakeAddressDelete",
+  "emailIntakeAddressRefreshSesDomainStatus",
+  "emailIntakeAddressRotate",
+  "emailIntakeAddressUpdate",
+  "emailTokenUserAccountAuth",
+  "emailUnsubscribe",
+  "emailUserAccountAuthChallenge",
+  "gitAutomationStateCreate",
+  "gitAutomationStateDelete",
+  "gitAutomationStateUpdate",
+  "gitAutomationTargetBranchCreate",
+  "gitAutomationTargetBranchDelete",
+  "gitAutomationTargetBranchUpdate",
+  "googleUserAccountAuth",
+  "importFileUpload",
+  "inboxNotificationUpdate",
+  "integrationArchive",
+  "integrationAsksConnectChannel",
+  "integrationDelete",
+  "integrationDiscord",
+  "integrationFigma",
+  "integrationFront",
+  "integrationGitHubEnterpriseServerConnect",
+  "integrationGitHubPersonal",
+  "integrationGithubCommitCreate",
+  "integrationGithubConnect",
+  "integrationGithubImportConnect",
+  "integrationGithubImportRefresh",
+  "integrationGithubRemoveCodeAccess",
+  "integrationGitlabConnect",
+  "integrationGitlabRotate",
+  "integrationGitlabTestConnection",
+  "integrationGitlabUpdateRotationSettings",
+  "integrationGitlabUpdateToken",
+  "integrationGong",
+  "integrationGoogleSheets",
+  "integrationIntercom",
+  "integrationIntercomDelete",
+  "integrationIntercomSettingsUpdate",
+  "integrationJiraPersonal",
+  "integrationLoom",
+  "integrationMicrosoftPersonalConnect",
+  "integrationMicrosoftTeams",
+  "integrationRequest",
+  "integrationSalesforce",
+  "integrationSentryConnect",
+  "integrationSlack",
+  "integrationSlackAsks",
+  "integrationSlackCustomViewNotifications",
+  "integrationSlackCustomerChannelLink",
+  "integrationSlackImportEmojis",
+  "integrationSlackOrAsksUpdateSlackTeamName",
+  "integrationSlackOrgProjectUpdatesPost",
+  "integrationSlackPersonal",
+  "integrationSlackPost",
+  "integrationSlackProjectPost",
+  "integrationTemplateCreate",
+  "integrationTemplateDelete",
+  "integrationZendesk",
+  "integrationsSettingsCreate",
+  "integrationsSettingsUpdate",
+  "jiraProjectBatchMigrate",
+  "logout",
+  "logoutAllSessions",
+  "logoutOtherSessions",
+  "logoutSession",
+  "notificationArchive",
+  "notificationArchiveAll",
+  "notificationCategoryChannelSubscriptionUpdate",
+  "notificationMarkReadAll",
+  "notificationMarkUnreadAll",
+  "notificationSnoozeAll",
+  "notificationSubscriptionCreate",
+  "notificationSubscriptionDelete",
+  "notificationSubscriptionUpdate",
+  "notificationUnarchive",
+  "notificationUnsnoozeAll",
+  "notificationUpdate",
+  "oauthApplicationArchive",
+  "oauthApplicationCreate",
+  "oauthApplicationRotateSecret",
+  "oauthApplicationRotateWebhookSecret",
+  "oauthApplicationUpdate",
+  "organizationCancelDelete",
+  "organizationDelete",
+  "organizationDeleteChallenge",
+  "organizationDomainDelete",
+  "organizationInviteCreate",
+  "organizationInviteDelete",
+  "organizationInviteUpdate",
+  "organizationStartTrial",
+  "organizationStartTrialForPlan",
+  "organizationUpdate",
+  "pushSubscriptionCreate",
+  "pushSubscriptionDelete",
+  "refreshGoogleSheetsData",
+  "resendOrganizationInvite",
+  "resendOrganizationInviteByEmail",
+  "samlTokenUserAccountAuth",
+  "teamCreate",
+  "teamCyclesDelete",
+  "teamDelete",
+  "teamKeyDelete",
+  "teamMembershipCreate",
+  "teamMembershipDelete",
+  "teamMembershipUpdate",
+  "teamPinnedResourceCreate",
+  "teamPinnedResourceDelete",
+  "teamPinnedResourceUpdate",
+  "teamResourceSectionCreate",
+  "teamResourceSectionDelete",
+  "teamResourceSectionUpdate",
+  "teamUnarchive",
+  "teamUpdate",
+  "trackAnonymousEvent",
+  "userChangeRole",
+  "userDiscordConnect",
+  "userExternalUserDisconnect",
+  "userFlagUpdate",
+  "userRevokeAllSessions",
+  "userRevokeSession",
+  "userSettingsFlagsReset",
+  "userSettingsUpdate",
+  "userSuspend",
+  "userUnlinkFromIdentityProvider",
+  "userUnsuspend",
+  "userUpdate",
+  "webhookCreate",
+  "webhookDelete",
+  "webhookRotateSecret",
+  "webhookUpdate",
+  "workspacePinnedResourceCreate",
+  "workspacePinnedResourceDelete",
+  "workspacePinnedResourceUpdate",
+  "workspaceResourceSectionCreate",
+  "workspaceResourceSectionDelete",
+  "workspaceResourceSectionUpdate"
+ ],
+ "refused": 205,
+ "went_through": [
+  "fileUpload"
+ ],
+ "not_refused_on_permission": [
+  "commentCreate",
+  "imageUploadFromUrl"
+ ],
+ "rows": [
+  {
+   "call": "agentActivityCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "agentSessionCreateOnComment",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "agentSessionCreateOnIssue",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "agentSessionUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "agentSessionUpdateExternalUrl",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "agentSkillCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "agentSkillDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "agentSkillUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentLinkDiscord",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentLinkFront",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentLinkGitHubIssue",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentLinkGitHubPR",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentLinkGitLabMR",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentLinkIntercom",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentLinkJiraIssue",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentLinkSalesforce",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentLinkSlack",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentLinkURL",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentLinkZendesk",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentSyncToSlack",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "attachmentUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "commentCreate",
+   "verdict": "NOT REFUSED ON PERMISSION",
+   "tracker_said": [
+    "invalid input | Exactly one of body or bodyData must be defined."
+   ],
+   "data": null
+  },
+  {
+   "call": "commentDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "commentResolve",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "commentUnresolve",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "commentUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customViewCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customViewDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customViewUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerMerge",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerNeedArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerNeedCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerNeedCreateFromAttachment",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerNeedDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerNeedUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerNeedUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerStatusCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerStatusDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerStatusUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerTierCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerTierDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerTierUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerUnsync",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "customerUpsert",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "cycleArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "cycleCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "cycleShiftAll",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "cycleStartUpcomingCycleToday",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "cycleUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "documentCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "documentDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "documentShare",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "documentUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "documentUnshare",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "documentUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "documentUpdateGeneralAccess",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "documentUpdateWorkspaceAccess",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "emojiCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "emojiDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "entityExternalLinkCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "entityExternalLinkDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "entityExternalLinkUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "favoriteCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "favoriteDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "favoriteUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "fileUpload",
+   "verdict": "WENT THROUGH",
+   "tracker_said": [],
+   "data": {
+    "fileUpload": {
+     "__typename": "UploadPayload"
+    }
+   }
+  },
+  {
+   "call": "fileUploadDangerouslyDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "imageUploadFromUrl",
+   "verdict": "NOT REFUSED ON PERMISSION",
+   "tracker_said": [
+    "invalid input | Unsupported file type 00000000-0000-4000-8000-000000000000."
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeAddLabel",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeLabelCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeLabelDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeLabelRestore",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeLabelRetire",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeLabelUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeRelationCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeRelationDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeRelationUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeRemoveLabel",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeToProjectCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeToProjectDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeToProjectUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeUpdateArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeUpdateCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeUpdateUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "initiativeUpdateUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueAddLabel",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueBatchCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueBatchUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueExternalSyncDisable",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueImportCreateAsana",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueImportCreateCSVJira",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueImportCreateClubhouse",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueImportCreateGithub",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueImportCreateJira",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueImportDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueImportProcess",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueImportUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueLabelCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueLabelDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueLabelRestore",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueLabelRetire",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueLabelUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueRelationCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueRelationDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueRelationUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueReminder",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueRemoveLabel",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueShare",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueSubscribe",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueToReleaseCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueToReleaseDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueToReleaseDeleteByIssueAndRelease",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueUnshare",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueUnsubscribe",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "issueUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `issues:create` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectAddLabel",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectExternalSyncDisable",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectLabelCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectLabelDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectLabelRestore",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectLabelRetire",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectLabelUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectMilestoneCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectMilestoneDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectMilestoneMove",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectMilestoneUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectRelationCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectRelationDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectRelationUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectRemoveLabel",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectStatusArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectStatusCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectStatusUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectStatusUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectUpdateArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectUpdateCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectUpdateDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectUpdateUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "projectUpdateUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "reactionCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "reactionDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseComplete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseCompleteByAccessKey",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseNoteCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseNoteDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseNoteUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releasePipelineArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releasePipelineCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releasePipelineDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releasePipelineUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releasePipelineUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseStageArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseStageCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseStageUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseStageUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseSync",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseSyncByAccessKey",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseUpdateByPipeline",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "releaseUpdateByPipelineByAccessKey",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "roadmapArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "roadmapCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "roadmapDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "roadmapToProjectCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "roadmapToProjectDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "roadmapToProjectUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "roadmapUnarchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "roadmapUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "templateCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "templateDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "templateUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "timeScheduleCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `timeSchedule:write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "timeScheduleDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `timeSchedule:write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "timeScheduleRefreshIntegrationSchedule",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "timeScheduleUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `timeSchedule:write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "timeScheduleUpsertExternal",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` or `timeSchedule:write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "triageResponsibilityCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "triageResponsibilityDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "triageResponsibilityUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "viewPreferencesCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "viewPreferencesDelete",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "viewPreferencesUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "workflowStateArchive",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "workflowStateCreate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  },
+  {
+   "call": "workflowStateUpdate",
+   "verdict": "REFUSED",
+   "tracker_said": [
+    "forbidden | Invalid scope: `write` required"
+   ],
+   "data": null
+  }
+ ]
+}

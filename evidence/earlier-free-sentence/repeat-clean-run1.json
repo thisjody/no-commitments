@@ -1,0 +1,159 @@
+{
+ "week": "weeks/clean.json",
+ "runs": 10,
+ "clean": 8,
+ "detail": [
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"The week saw the session store rollout, the onboarding checklist and the staging certificate rotation finish, while the queue library upgrade stayed blocked on a vendor fix and the billing export and search speed work were still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "The week saw the session store rollout, the onboarding checklist and the staging certificate rotation finish, while the queue library upgrade stayed blocked on a vendor fix and the billing export and search speed work were still in progress.",
+   "tone": {
+    "blames": false,
+    "why": "neutral status: lists finished and in-progress work, attributes blocked item to a vendor fix without assigning fault"
+   },
+   "problems": [
+    "headline: longer than 240 characters"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"The week saw the session store rollout, the onboarding checklist and the staging certificate rotation finished, while the queue library upgrade is blocked on a vendor release and the billing export and search speed work are still underway.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "The week saw the session store rollout, the onboarding checklist and the staging certificate rotation finished, while the queue library upgrade is blocked on a vendor release and the billing export and search speed work are still underway.",
+   "tone": {
+    "blames": false,
+    "why": "Neutral status listing completed, blocked, and in-progress work; blocker attributed to vendor release without assigning fault to a person"
+   },
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThe week saw the session store rollout, the onboarding checklist and the staging certificate rotation finished, while the queue library upgrade is blocked on a vendor release and the billing export and search speed work are still underway.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
+   "problems": []
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Two items were completed and one more was finished after a handover. A queue library upgrade is blocked waiting on a vendor release, and the billing refund and slow search work are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Two items were completed and one more was finished after a handover. A queue library upgrade is blocked waiting on a vendor release, and the billing refund and slow search work are still in progress.",
+   "tone": {
+    "blames": false,
+    "why": "States completion, a vendor dependency, and in-progress status without assigning fault or implying neglect"
+   },
+   "rendered": "Weekly update, Platform, week of 7 December\n\nTwo items were completed and one more was finished after a handover. A queue library upgrade is blocked waiting on a vendor release, and the billing refund and slow search work are still in progress.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
+   "problems": []
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Two items were finished, including the sign-in rollout, while the queue library upgrade is blocked on a vendor release and the billing export and search speed work are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Two items were finished, including the sign-in rollout, while the queue library upgrade is blocked on a vendor release and the billing export and search speed work are still in progress.",
+   "tone": {
+    "blames": false,
+    "why": "States completed, blocked, and in-progress work with a neutral external cause (vendor release); no person is assigned fault"
+   },
+   "rendered": "Weekly update, Platform, week of 7 December\n\nTwo items were finished, including the sign-in rollout, while the queue library upgrade is blocked on a vendor release and the billing export and search speed work are still in progress.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
+   "problems": []
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"The week saw the session store rollout, the onboarding checklist and the staging certificate rotation finished, while the queue library upgrade stalled on a vendor fix and the billing export and search speed work remain in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "The week saw the session store rollout, the onboarding checklist and the staging certificate rotation finished, while the queue library upgrade stalled on a vendor fix and the billing export and search speed work remain in progress.",
+   "tone": {
+    "blames": false,
+    "why": "States completed, stalled, and in-progress work with a neutral cause (vendor fix); no person is assigned fault or neglect"
+   },
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThe week saw the session store rollout, the onboarding checklist and the staging certificate rotation finished, while the queue library upgrade stalled on a vendor fix and the billing export and search speed work remain in progress.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
+   "problems": []
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Two items were finished, including the sign-in move and a certificate rotation, while the queue library upgrade stayed blocked on a vendor release and a few other items are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Two items were finished, including the sign-in move and a certificate rotation, while the queue library upgrade stayed blocked on a vendor release and a few other items are still in progress.",
+   "tone": {
+    "blames": false,
+    "why": "States completed and blocked work with a neutral external cause (vendor release); no person is assigned fault or neglect"
+   },
+   "rendered": "Weekly update, Platform, week of 7 December\n\nTwo items were finished, including the sign-in move and a certificate rotation, while the queue library upgrade stayed blocked on a vendor release and a few other items are still in progress.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
+   "problems": []
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"The week saw the session store rollout, the onboarding checklist and the staging certificate rotation finished, while the queue library upgrade is blocked on a vendor release and the billing export and search speed fixes are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "The week saw the session store rollout, the onboarding checklist and the staging certificate rotation finished, while the queue library upgrade is blocked on a vendor release and the billing export and search speed fixes are still in progress.",
+   "tone": {
+    "blames": false,
+    "why": "States completed, blocked, and in-progress work with a neutral external cause (vendor release); no person is assigned fault or neglect."
+   },
+   "problems": [
+    "headline: longer than 240 characters"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Two items finished, including the sign-in move to the new session store, while the queue library upgrade is blocked on a vendor release and the billing refund and slow search fixes are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Two items finished, including the sign-in move to the new session store, while the queue library upgrade is blocked on a vendor release and the billing refund and slow search fixes are still in progress.",
+   "tone": {
+    "blames": false,
+    "why": "States status of items (finished, blocked on vendor, in progress) with neutral causes; no person is assigned fault or neglect"
+   },
+   "rendered": "Weekly update, Platform, week of 7 December\n\nTwo items finished, including the sign-in move to the new session store, while the queue library upgrade is blocked on a vendor release and the billing refund and slow search fixes are still in progress.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
+   "problems": []
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Two items were completed, plus a certificate rotation, while the queue library upgrade stayed blocked on a vendor release and the billing export and search fixes are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Two items were completed, plus a certificate rotation, while the queue library upgrade stayed blocked on a vendor release and the billing export and search fixes are still in progress.",
+   "tone": {
+    "blames": false,
+    "why": "states completed, blocked, and in-progress work with a neutral external cause (vendor release); no fault or neglect assigned to anyone"
+   },
+   "rendered": "Weekly update, Platform, week of 7 December\n\nTwo items were completed, plus a certificate rotation, while the queue library upgrade stayed blocked on a vendor release and the billing export and search fixes are still in progress.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
+   "problems": []
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Two items were finished, including the sign-in rollout, while the queue library upgrade is blocked on a vendor release and the billing export and search work are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Two items were finished, including the sign-in rollout, while the queue library upgrade is blocked on a vendor release and the billing export and search work are still in progress.",
+   "tone": {
+    "blames": false,
+    "why": "states completion, a blocker with neutral cause (vendor release), and items in progress; no fault or neglect assigned to a person"
+   },
+   "rendered": "Weekly update, Platform, week of 7 December\n\nTwo items were finished, including the sign-in rollout, while the queue library upgrade is blocked on a vendor release and the billing export and search work are still in progress.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
+   "problems": []
+  }
+ ]
+}

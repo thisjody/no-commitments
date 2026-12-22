@@ -1,0 +1,2 @@
+152 passed in 14.92s (Supabase's Postgres image, local socket, 2026-12-22)
+152 passed in 337.08s (hosted Supabase project, session pooler, 2026-12-22)

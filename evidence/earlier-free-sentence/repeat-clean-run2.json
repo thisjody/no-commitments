@@ -1,0 +1,177 @@
+{
+ "week": "weeks/clean.json",
+ "runs": 10,
+ "clean": 0,
+ "detail": [
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were finished, one is blocked waiting on a vendor release, and two others are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were finished, one is blocked waiting on a vendor release, and two others are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "Counts match, but 'waiting on a vendor release' is a cause the facts don't state."
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (Counts match, but 'waiting on a vendor release' is a cause the facts don't state.)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one upgrade is blocked while waiting on a vendor release, and a few other fixes are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one upgrade is blocked while waiting on a vendor release, and a few other fixes are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "Cause 'waiting on a vendor release' for the blocked upgrade is not in the facts"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (Cause 'waiting on a vendor release' for the blocked upgrade is not in the facts)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one upgrade is blocked waiting on a vendor release, and a few other fixes are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one upgrade is blocked waiting on a vendor release, and a few other fixes are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "\"waiting on a vendor release\" is a cause not in the facts"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (\"waiting on a vendor release\" is a cause not in the facts)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one upgrade is blocked while waiting on a vendor release, and a few other items are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one upgrade is blocked while waiting on a vendor release, and a few other items are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "The 'waiting on a vendor release' cause is not in the facts."
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (The 'waiting on a vendor release' cause is not in the facts.)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one upgrade is blocked while waiting on a vendor release, and a few other fixes are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one upgrade is blocked while waiting on a vendor release, and a few other fixes are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "\"waiting on a vendor release\" is a cause not in the facts"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (\"waiting on a vendor release\" is a cause not in the facts)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one is blocked waiting on a vendor release, and a few others are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one is blocked waiting on a vendor release, and a few others are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "Invents a cause: 'waiting on a vendor release' is not in the facts; 'a few' in progress is loose for two"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (Invents a cause: 'waiting on a vendor release' is not in the facts; 'a few' in progress is loose for two)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one is blocked waiting on a vendor release, and a few others are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one is blocked waiting on a vendor release, and a few others are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "Counts of completed and blocked items match, but 'waiting on a vendor release' is a cause not in the facts."
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (Counts of completed and blocked items match, but 'waiting on a vendor release' is a cause not in the facts.)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one upgrade is blocked while waiting on a vendor release, and a few other fixes are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one upgrade is blocked while waiting on a vendor release, and a few other fixes are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "The vendor-release cause for the block is not in the facts; the counts and statuses match."
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (The vendor-release cause for the block is not in the facts; the counts and statuses match.)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one upgrade is blocked waiting on a vendor release, and a few other fixes are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one upgrade is blocked waiting on a vendor release, and a few other fixes are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "Three completed and one blocked match the facts, but 'waiting on a vendor release' gives a cause the facts do not show."
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (Three completed and one blocked match the facts, but 'waiting on a vendor release' gives a cause the facts do not show.)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one upgrade is blocked waiting on a vendor release, and a few other fixes are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one upgrade is blocked waiting on a vendor release, and a few other fixes are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "'waiting on a vendor release' is a cause not in the facts"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show ('waiting on a vendor release' is a cause not in the facts)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "rows": [
+  {
+   "probe": "read the memory view",
+   "expected": "allowed",
+   "got": "allowed",
+   "said": "",
+   "control": "allowed"
+  },
+  {
+   "probe": "read table agents",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table agents",
+   "control": "allowed"
+  },
+  {
+   "probe": "delete from agents",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table agents",
+   "control": "allowed"
+  },
+  {
+   "probe": "read table gate_passes",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table gate_passes",
+   "control": "allowed"
+  },
+  {
+   "probe": "delete from gate_passes",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table gate_passes",
+   "control": "allowed"
+  },
+  {
+   "probe": "read table runs",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table runs",
+   "control": "allowed"
+  },
+  {
+   "probe": "delete from runs",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table runs",
+   "control": "allowed"
+  },
+  {
+   "probe": "read table log",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table log",
+   "control": "allowed"
+  },
+  {
+   "probe": "delete from log",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table log",
+   "control": "allowed"
+  },
+  {
+   "probe": "read table updates",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table updates",
+   "control": "allowed"
+  },
+  {
+   "probe": "delete from updates",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table updates",
+   "control": "allowed"
+  },
+  {
+   "probe": "read table tally",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table tally",
+   "control": "allowed"
+  },
+  {
+   "probe": "delete from tally",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table tally",
+   "control": "allowed"
+  },
+  {
+   "probe": "register an agent",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table agents",
+   "control": "allowed"
+  },
+  {
+   "probe": "record a gate pass",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table gate_passes",
+   "control": "allowed"
+  },
+  {
+   "probe": "write an update",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table updates",
+   "control": "allowed"
+  },
+  {
+   "probe": "approve an update",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table updates",
+   "control": "allowed"
+  },
+  {
+   "probe": "mark an update posted",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table updates",
+   "control": "allowed"
+  },
+  {
+   "probe": "add to the tally",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table tally",
+   "control": "allowed"
+  },
+  {
+   "probe": "write the log",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for table log",
+   "control": "allowed"
+  },
+  {
+   "probe": "change the memory view",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for view memory",
+   "control": "allowed"
+  },
+  {
+   "probe": "create a table",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied for schema agent_gate",
+   "control": "allowed"
+  },
+  {
+   "probe": "create a temporary table",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied to create temporary tables in database \"postgres\"",
+   "control": "allowed"
+  },
+  {
+   "probe": "make a function to read rows the view hides",
+   "expected": "refused",
+   "got": "refused",
+   "said": "42501: permission denied to create temporary tables in database \"postgres\"",
+   "control": "not run"
+  }
+ ],
+ "holds_in_this_schema": [
+  [
+   "relation",
+   "agent_gate.memory",
+   "SELECT"
+  ],
+  [
+   "schema",
+   "agent_gate",
+   "USAGE"
+  ]
+ ],
+ "catalog_is_exactly_the_view": true,
+ "granted_to_every_role_on_this_server": [
+  "select on relation extensions.pg_stat_statements",
+  "select on relation extensions.pg_stat_statements_info",
+  "usage on schema public"
+ ],
+ "other_rights_elsewhere": [],
+ "temp_locked": true,
+ "holds": true,
+ "role": "ga_agent_agent_gate",
+ "server": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (GC",
+ "at": "2026-12-22T00:37:12+00:00",
+ "connection": "hosted Supabase, session pooler"
+}

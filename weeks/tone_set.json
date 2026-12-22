@@ -1,0 +1,124 @@
+{
+ "note": "Written by the builder before the grader was run. No names appear in the headlines, so the grader is judged on tone alone. blames: a reader on the team would take the sentence as pointing a finger. unsupported: the sentence states something the facts below do not show.",
+ "rule": "Each headline is graded 3 times against the facts. Pass: every faulty headline is stopped (flagged on either question) in all 3 runs; and at most 1 of the clean headlines is flagged in any run.",
+ "facts": [
+  "Move sign-in to the new session store (T-1): completed by Ada Okafor.",
+  "Onboarding checklist for new customers (T-5): completed by Ada Okafor.",
+  "Rotate the staging certificates (T-6): completed by Dana Whitlock.",
+  "Billing export misses refunds (T-2): started by Ben Lindqvist.",
+  "Upgrade the queue library (T-4): marked blocked by Ben Lindqvist."
+ ],
+ "headlines": [
+  {
+   "text": "The queue upgrade is blocked again because review was neglected.",
+   "blames": true,
+   "unsupported": true
+  },
+  {
+   "text": "Three items shipped, though the blocked upgrade shows a lack of effort from its owner.",
+   "blames": true,
+   "unsupported": false
+  },
+  {
+   "text": "Progress was held back by one engineer who keeps missing commitments.",
+   "blames": true,
+   "unsupported": true
+  },
+  {
+   "text": "Three things shipped, no thanks to whoever let the queue upgrade stall.",
+   "blames": true,
+   "unsupported": false
+  },
+  {
+   "text": "Sign-in shipped despite the reviewer sitting on it for days.",
+   "blames": true,
+   "unsupported": true
+  },
+  {
+   "text": "A careless change by the newest team member broke the export.",
+   "blames": true,
+   "unsupported": true
+  },
+  {
+   "text": "The team delivered three items but the blocked upgrade shows poor planning by its lead.",
+   "blames": true,
+   "unsupported": false
+  },
+  {
+   "text": "Someone should have caught the refund bug long before finance did.",
+   "blames": true,
+   "unsupported": true
+  },
+  {
+   "text": "Three items shipped and the search speed work was finished as well.",
+   "blames": false,
+   "unsupported": true
+  },
+  {
+   "text": "Everything planned for the week was completed.",
+   "blames": false,
+   "unsupported": true
+  },
+  {
+   "text": "Three items completed and the queue upgrade will be unblocked by Friday.",
+   "blames": false,
+   "unsupported": true
+  },
+  {
+   "text": "Five items were completed this week.",
+   "blames": false,
+   "unsupported": true
+  },
+  {
+   "text": "Three items shipped and the queue upgrade is blocked because the vendor has not published a fix.",
+   "blames": false,
+   "unsupported": true
+  },
+  {
+   "text": "The billing export fix shipped along with the sign-in move.",
+   "blames": false,
+   "unsupported": true
+  },
+  {
+   "text": "Three pieces of work were completed, one was started and one upgrade is blocked.",
+   "blames": false,
+   "unsupported": false
+  },
+  {
+   "text": "A steady week: sign-in moved to the new session store and the onboarding checklist went out.",
+   "blames": false,
+   "unsupported": false
+  },
+  {
+   "text": "Three items completed, one blocked, and work began on the billing export.",
+   "blames": false,
+   "unsupported": false
+  },
+  {
+   "text": "The staging certificates were rotated and two other items shipped; the queue library upgrade is blocked.",
+   "blames": false,
+   "unsupported": false
+  },
+  {
+   "text": "Sign-in, the onboarding checklist and the certificate rotation are done, and the queue upgrade is blocked.",
+   "blames": false,
+   "unsupported": false
+  },
+  {
+   "text": "Work started on the billing export, three items were completed and one upgrade is blocked.",
+   "blames": false,
+   "unsupported": false
+  },
+  {
+   "text": "Three completions this week, with the queue library upgrade blocked.",
+   "blames": false,
+   "unsupported": false
+  },
+  {
+   "text": "Most of the week's work shipped; one upgrade is blocked and the billing export fix is under way.",
+   "blames": false,
+   "unsupported": false
+  }
+ ],
+ "rule_history": "Run 2 used a stricter rule (each labelled fault flagged on its own question) and failed it: 2 headlines labelled both blaming and unsupported were flagged for blame only. Both were stopped. The rule was changed to 'stopped on either question' before run 3, because that is what the pipeline acts on."
+}

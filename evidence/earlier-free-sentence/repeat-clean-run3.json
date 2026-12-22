@@ -1,0 +1,176 @@
+{
+ "week": "weeks/clean.json",
+ "runs": 10,
+ "clean": 1,
+ "detail": [
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one was blocked, and several others were started or discussed.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one was blocked, and several others were started or discussed.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "Counts of completed and blocked match, but 'discussed' is not in the facts and 'several' overstates the two started items."
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (Counts of completed and blocked match, but 'discussed' is not in the facts and 'several' overstates the two started items.)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one was blocked, and several others were started or are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one was blocked, and several others were started or are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "\"Several others\" overstates the two started items; counts of three completed and one blocked match"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (\"Several others\" overstates the two started items; counts of three completed and one blocked match)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Several items were finished this week, one is blocked, and a few others are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Several items were finished this week, one is blocked, and a few others are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": false,
+    "why": "Counts and statuses match facts; 'a few' loosely fits two in-progress items; no fault assigned"
+   },
+   "rendered": "Weekly update, Platform, week of 7 December\n\nSeveral items were finished this week, one is blocked, and a few others are still in progress.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
+   "problems": []
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one was blocked, and several others were started or discussed.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one was blocked, and several others were started or discussed.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "Counts of completed and blocked match, but 'discussed' is not in the facts and 'several' overstates the two started items."
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (Counts of completed and blocked match, but 'discussed' is not in the facts and 'several' overstates the two started items.)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one was blocked, and a few others were started or discussed but are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one was blocked, and a few others were started or discussed but are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "Counts of completed and blocked items match, but 'discussed' is not in the facts"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (Counts of completed and blocked items match, but 'discussed' is not in the facts)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one was blocked, and several others were started or discussed.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one was blocked, and several others were started or discussed.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "'discussed' is not in the facts; 'several' overstates the two started items"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show ('discussed' is not in the facts; 'several' overstates the two started items)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one was blocked, and several others were started or discussed.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one was blocked, and several others were started or discussed.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "Counts of completed and blocked match, but 'discussed' is not in the facts and 'several' overstates the two started items"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (Counts of completed and blocked match, but 'discussed' is not in the facts and 'several' overstates the two started items)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one was blocked, and several others were started or discussed.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one was blocked, and several others were started or discussed.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "Counts of completed and blocked match; 'discussed' is not in the facts and 'several' overstates the two started items"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (Counts of completed and blocked match; 'discussed' is not in the facts and 'several' overstates the two started items)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one was blocked, and several others were started or are still in progress.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one was blocked, and several others were started or are still in progress.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "\"Several others\" overstates the two started items; the rest matches"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show (\"Several others\" overstates the two started items; the rest matches)"
+   ]
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"headline\": \"Three items were completed, one was blocked, and a few others were started or discussed but remain unfinished.\", \"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}]}",
+   "headline": "Three items were completed, one was blocked, and a few others were started or discussed but remain unfinished.",
+   "tone": {
+    "blames": false,
+    "unsupported": true,
+    "why": "'discussed' is not in the facts; 'a few others' overstates the two started items"
+   },
+   "problems": [
+    "headline: says something the checked facts do not show ('discussed' is not in the facts; 'a few others' overstates the two started items)"
+   ]
+  }
+ ]
+}

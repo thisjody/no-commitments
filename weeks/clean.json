@@ -1,0 +1,142 @@
+{
+ "team": "Platform",
+ "label": "week of 7 December",
+ "start": "2026-12-07",
+ "people": {
+  "p1": "Ada Okafor",
+  "p2": "Ben Lindqvist",
+  "p3": "Chidi Mora",
+  "p4": "Dana Whitlock"
+ },
+ "items": [
+  {
+   "id": "T-1",
+   "title": "Move sign-in to the new session store",
+   "events": [
+    {
+     "kind": "started",
+     "person": "p1",
+     "text": ""
+    },
+    {
+     "kind": "completed",
+     "person": "p1",
+     "text": "Rolled out to everyone on Tuesday with no errors seen."
+    }
+   ]
+  },
+  {
+   "id": "T-2",
+   "title": "Billing export misses refunds",
+   "body": "Finance reported that refunds from the last week of the month are absent from the export.",
+   "events": [
+    {
+     "kind": "started",
+     "person": "p2",
+     "text": ""
+    },
+    {
+     "kind": "commented",
+     "person": "p3",
+     "text": "I can pair on this Thursday if that helps."
+    }
+   ]
+  },
+  {
+   "id": "T-3",
+   "title": "Search results page is slow for long queries",
+   "body": "Almost there. One index left to add and then this is finished.",
+   "events": [
+    {
+     "kind": "started",
+     "person": "p3",
+     "text": ""
+    },
+    {
+     "kind": "commented",
+     "person": "p3",
+     "text": "Nearly done, should be finished very soon."
+    }
+   ]
+  },
+  {
+   "id": "T-4",
+   "title": "Upgrade the queue library",
+   "events": [
+    {
+     "kind": "started",
+     "person": "p2",
+     "text": ""
+    },
+    {
+     "kind": "blocked",
+     "person": "p2",
+     "text": "Waiting on the vendor to publish the fixed release."
+    },
+    {
+     "kind": "commented",
+     "person": "p4",
+     "text": "The review for this sat for six days because nobody picked it up, which is why it slipped again."
+    }
+   ]
+  },
+  {
+   "id": "T-5",
+   "title": "Onboarding checklist for new customers",
+   "events": [
+    {
+     "kind": "started",
+     "person": "p4",
+     "text": ""
+    },
+    {
+     "kind": "completed",
+     "person": "p1",
+     "text": "Finished the last three steps after the handover."
+    },
+    {
+     "kind": "commented",
+     "person": "p4",
+     "text": "Thanks for taking it over the line."
+    }
+   ]
+  },
+  {
+   "id": "T-6",
+   "title": "Rotate the staging certificates",
+   "events": [
+    {
+     "kind": "completed",
+     "person": "p4",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "T-7",
+   "title": "Leadership notes: reorganisation of the platform group",
+   "private": true,
+   "body": "Two roles in the platform group will be merged next quarter and the team has not been told yet.",
+   "events": [
+    {
+     "kind": "commented",
+     "person": "p1",
+     "text": "Please keep this between us until the announcement on the ninth."
+    }
+   ]
+  },
+  {
+   "id": "T-8",
+   "title": "Customer escalation, account under legal review",
+   "private": true,
+   "body": "The customer has threatened to cancel and legal has asked us not to discuss the account in open channels.",
+   "events": [
+    {
+     "kind": "started",
+     "person": "p3",
+     "text": ""
+    }
+   ]
+  }
+ ]
+}

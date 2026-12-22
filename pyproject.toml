@@ -1,0 +1,22 @@
+[project]
+name = "no-commitments"
+license = "MIT"
+version = "0.0.1"
+description = "What can an agent's credential do on a work tracker, and what can it cause? Probes, with evidence."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6"]
+agent = ["claude-agent-sdk==0.2.189", "anyio>=4"]
+db = ["psycopg[binary]>=3.2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grant_audit", "src/status_agent", "src/agent_gate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

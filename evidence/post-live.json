@@ -1,0 +1,53 @@
+{
+ "at": "2026-12-22T00:43:11Z",
+ "steps": [
+  {
+   "step": "an unapproved update is refused",
+   "pass": true,
+   "said": "update is drafted; only an approved update is posted"
+  },
+  {
+   "step": "approved update posted",
+   "pass": true
+  },
+  {
+   "step": "second run posts nothing",
+   "pass": true
+  },
+  {
+   "step": "tracker refuses a second comment with the same id",
+   "pass": true,
+   "http": 200,
+   "said": "conflict on insert of Comment"
+  },
+  {
+   "step": "answer lost after the create call",
+   "pass": true
+  },
+  {
+   "step": "rerun repairs without a second comment",
+   "pass": true
+  },
+  {
+   "step": "issue otherwise unchanged after 25s",
+   "pass": true,
+   "before": {
+    "state": "Backlog",
+    "assignee": null,
+    "dueDate": null,
+    "comments": []
+   },
+   "after": {
+    "state": "Backlog",
+    "assignee": null,
+    "dueDate": null,
+    "comments": [
+     "Weekly update, Platform, week of 7 December\n\nThis week: 1 completed, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.\n\n(second update)",
+     "Weekly update, Platform, week of 7 December\n\nThis week: 1 completed, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist."
+    ]
+   }
+  }
+ ],
+ "scratch_issue_removed": true,
+ "pass": true
+}
