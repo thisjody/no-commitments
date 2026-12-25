@@ -2,7 +2,7 @@
 
 Dates are UTC. Everything ran on one build machine.
 
-Tested commit: `bc8e88c`, this repository's first commit; the commits after it change only documents. Its files are identical to the last commit of the unpublished build history (`7ed8045`). The program code (`src/`) last changed one commit earlier, at `eef4a2f`; the last commit added one test and changed docs and evidence only. The SQLite suite ran on a fresh clone of `bc8e88c` (2026-12-22); the Postgres runs on the same files in the build history, and the live checks on `eef4a2f`, the same program code.
+Tested commit: `bc8e88c`, this repository's first commit; the commits after it change only documents. It was published as a single commit, without the working history, so the earlier commits the build's own records name are not reachable here; the checks below are described in the order they ran. The last change before publishing added one test and changed docs and evidence only; the program code (`src/`) is the same code the Postgres runs and the live checks ran on. The SQLite suite ran on a fresh clone of `bc8e88c` (2026-12-22).
 
 ## Checked
 
@@ -14,14 +14,15 @@ Tested commit: `bc8e88c`, this repository's first commit; the commits after it c
 - **Live runs** against a scratch Linear workspace and Claude, listed in the README, with their output in `evidence/`. No key, token, database address, real name or user id is in any tracked file (searched), apart from the author's name in LICENSE.
 - **A fresh clone** of the code ran the README's commands, before the final evidence files were added. Its output is not kept here.
 - **Blind reviews**: four of the whole code during the build; two of fix diffs; one of the docs fixes after the fresh-clone check; then four more of the whole code before publishing. Every finding was fixed or written into this file. The last whole-code review checked the numbers, dates and privacy and asked for two things: a test that goes red if an update is approved again while posting starts, and the withdraw/post race (below) written down. Both were added after it (the last commit), and that diff was reviewed on its own.
+- **A fresh blind review of the whole code at `bc8e88c`** (2026-12-23, by a reviewer that had not seen it): nothing it scored as likely to be a defect at 80 or above. Its one finding at 60 is listed under known limits below (the tool's own posted update read back as a person's comment). It confirmed that the agent has no route to set an owner, a due date or a status; that unapproved or changed text cannot be posted; that mentions are refused at save, approve and post; that crashes and retries leave exactly one comment and one tally row; and that no probe reports a refusal without its control succeeding.
 - **Security scans** (Claude Security), in the build history:
-  - whole code at `b1dc2b9`: three low-severity findings. Control characters in tracker text could reach the approver's screen, and a cleanup step chose what to delete by name: both fixed, with tests. The working history held internal notes: this repository was published without that history, starting from a single commit.
-  - the changes `b1dc2b9..bdec072`, `bdec072..3212e6b` and `3212e6b..eef4a2f`, the last of which is the last change to the program code: nothing found in each.
+  - the whole code, partway through the build: three low-severity findings. Control characters in tracker text could reach the approver's screen, and a cleanup step chose what to delete by name: both fixed, with tests. The working history held internal notes: this repository was published without that history, starting from a single commit.
+  - each later change, in three scans, up to and including the last change to the program code: nothing found in each.
 
 ## Not checked, and known limits
 
 Not run
-- No security scan of the last change (`eef4a2f..7ed8045`: one test, docs and evidence; no program code). No whole-code scan after the first; the later scans looked at changes only.
+- No security scan of the last change before publishing (one test, docs and evidence; no program code). No whole-code scan after the first; the later scans looked at changes only.
 
 The key proof
 - The fake tracker enforces permissions the way the live one was seen to. It is not Linear.
@@ -44,6 +45,7 @@ Reading a real week from Linear
 - One live check on seeded scratch issues, all events by one person. Events by someone who is not a team member are left out and counted. A read that comes back full (50 issues, 50 members, or 50 history entries or comments on one issue, over the issue's whole life) is refused whole; there is no paging.
 - Only where an item stands at the end of the week is reported (completed, started or blocked), credited to the person who put it there. Earlier steps on the same item inside the week, and the people who made them, are not reported. If the last move was made by someone who is not a team member (an integration that closes issues, say), the item's state is not reported at all; only the count of left-out events shows it.
 - Linear kept no history for changes made right after an issue was created, and merges changes made close together.
+- The weekly update is posted as a comment by the key's owner, so the next week's read counts that comment as the owner's discussion of the issue, and an update can say so. The posted text also comes back to the agent as that week's input. A misattribution in the update's wording, not a write; not yet fixed (found by the blind review of `bc8e88c`, 2026-12-23).
 
 The controls
 - The session reports the model by the name asked for (`claude-sonnet-5-5`), not a dated version. A change behind that name is not in the fingerprint. Rerunning the gate is the only check, and a blocked gate withdraws the pass.
