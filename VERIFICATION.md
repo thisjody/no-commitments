@@ -15,7 +15,7 @@ Tested commit: `bc8e88c`, this repository's first commit; the commits after it c
 - **A fresh clone** of the code ran the README's commands, before the final evidence files were added. Its output is not kept here.
 - **Blind reviews**: four of the whole code during the build; two of fix diffs; one of the docs fixes after the fresh-clone check; then four more of the whole code before publishing. Every finding was fixed or written into this file. The last whole-code review checked the numbers, dates and privacy and asked for two things: a test that goes red if an update is approved again while posting starts, and the withdraw/post race (below) written down. Both were added after it (the last commit), and that diff was reviewed on its own.
 - **Security scans** (Claude Security), in the build history:
-  - whole code at `b1dc2b9`: three low-severity findings. Control characters in tracker text could reach the approver's screen, and a cleanup step chose what to delete by name: both fixed, with tests. The working history held internal notes: this repository was published as a single commit, without that history.
+  - whole code at `b1dc2b9`: three low-severity findings. Control characters in tracker text could reach the approver's screen, and a cleanup step chose what to delete by name: both fixed, with tests. The working history held internal notes: this repository was published without that history, starting from a single commit.
   - the changes `b1dc2b9..bdec072`, `bdec072..3212e6b` and `3212e6b..eef4a2f`, the last of which is the last change to the program code: nothing found in each.
 
 ## Not checked, and known limits
