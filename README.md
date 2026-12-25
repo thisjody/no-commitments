@@ -149,7 +149,7 @@ State lives in Postgres, developed against Supabase's Postgres image and run on 
 - **Registry.** The governed runner starts nothing, and no draft is saved, without a row: owner, tier, tools granted, test suite (which week files, by content hash, and how many repeats), and who may approve. Granted tools must equal the tools in the code.
 - **Gate.**
   - What the fingerprint covers: the model name, the instructions and prompt, every tool definition, the turn limit, the agent library version, a hash of the code that feeds the agent and reads its answer, and the test suite.
-  - What it leaves out: the runner, approval and posting code are not in the hash (see VERIFICATION).
+  - What it leaves out: the runner, approval and posting code are not in the hash (`src/status_agent/agent.py`, the function that computes it).
   - The pass rule: a fingerprint that has not passed the whole registered suite may not run. One miss in any run blocks, and the gate names the failure.
   - Withdraw and lock: starting a gate withdraws the earlier pass, so a gate that blocks or dies leaves none. Of two gates run at once, a block wins: on Postgres the record step holds a lock on the run's fingerprint. A draft made under a withdrawn pass cannot be approved.
   - The run is built from the same data the fingerprint is taken from, and hands it back for comparison.
