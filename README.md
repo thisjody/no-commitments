@@ -50,7 +50,7 @@ flowchart TB
 First tracker: Linear. All results below are from a scratch workspace and made-up weeks. Every live check except the sweep was run again on this code on 2026-12-22 (UTC). Evidence files are in `evidence/`:
 
 - From the 2026-12-22 rerun: every file not listed below. Those that carry a `code` hash show the agent's code they ran on.
-- From the first Linear runs, 2026-12-19: `key-audit.json` and `app-audit.json`.
+- From the first Linear runs, 2026-12-19: `key-audit.json`, `key-audit.md`, `app-audit.json` and `app-audit.md`.
 - The sweep, which was not rerun: `key-sweep.json`.
 - Earlier versions, kept for comparison: the files named `before` or `earlier`.
 
