@@ -2,7 +2,7 @@
 
 Dates are UTC. Everything ran on one build machine.
 
-Tested commit: `bc8e88c`, this repository's only commit. Its files are identical to the last commit of the unpublished build history (`7ed8045`). The program code (`src/`) last changed one commit earlier, at `eef4a2f`; the last commit added one test and changed docs and evidence only. The SQLite suite ran on a fresh clone of `bc8e88c` (2026-12-22); the Postgres runs on the same files in the build history, and the live checks on `eef4a2f`, the same program code.
+Tested commit: `bc8e88c`, this repository's first commit; the commits after it change only documents. Its files are identical to the last commit of the unpublished build history (`7ed8045`). The program code (`src/`) last changed one commit earlier, at `eef4a2f`; the last commit added one test and changed docs and evidence only. The SQLite suite ran on a fresh clone of `bc8e88c` (2026-12-22); the Postgres runs on the same files in the build history, and the live checks on `eef4a2f`, the same program code.
 
 ## Checked
 
