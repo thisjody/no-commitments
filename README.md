@@ -186,6 +186,9 @@ The evidence was produced by: `grant_audit`, `grant_audit.sweep_main`, `status_a
 
 See VERIFICATION.md.
 
+The story behind this repo is on epistemic.sh: [no-commitments](https://epistemic.sh/repos/no-commitments/). It opens from
+[what it can't do](https://epistemic.sh/repos/what-it-cant-do/), which ties this repo to the others.
+
 ## Feedback
 
 Corrections are wanted, on the key proof most of all: whether the key audit's results are read correctly, and whether a key limited to reading and commenting really can cause the changes it is refused. The raw results are in `evidence/key-audit.md` and `evidence/key-audit.json`; `VERIFICATION.md` lists what was not checked.
