@@ -185,3 +185,13 @@ The evidence was produced by: `grant_audit`, `grant_audit.sweep_main`, `status_a
 ## What was not checked
 
 See VERIFICATION.md.
+
+## Feedback
+
+Corrections are wanted, on the key proof most of all: whether the key audit's results are read correctly, and whether a key limited to reading and commenting really can cause the changes it is refused. The raw results are in `evidence/key-audit.md` and `evidence/key-audit.json`; `VERIFICATION.md` lists what was not checked.
+
+- Open an issue on this repository, one point per issue, citing the section of this README or `VERIFICATION.md`, or the file and line. A one-line "1. The key proof: the comment did not cause the change, because ..." is enough.
+- If something does not run, paste the command and the output.
+- If a statement here reads stronger than its evidence, say which one. That is the most useful kind.
+
+Every correction is fixed with a failing check first where one is possible, and is credited in `VERIFICATION.md` unless you ask otherwise.
