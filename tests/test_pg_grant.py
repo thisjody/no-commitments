@@ -211,3 +211,20 @@ def test_red_pg_main_keeps_temporary_rights_unless_asked_and_a_revoke_can_be_giv
     assert not public_temp()
     assert pg_main.main(["--db-file", str(tmp_path / "dsn"), "--schema", admin.schema, "--restore-temp"]) == 0
     assert public_temp()
+
+
+def test_red_temp_taken_from_public_is_false_when_public_never_had_it(tmp_path):
+    from agent_gate import pg_main
+    import json
+    admin = newdb()
+    db = admin.one("select current_database() as d")["d"]
+    admin.c.execute(f'revoke temporary on database "{db}" from public')
+    try:
+        (tmp_path / "dsn").write_text(PG)
+        (tmp_path / "pw").write_text(PW)
+        out = tmp_path / "revoke"
+        assert pg_main.main(["--db-file", str(tmp_path / "dsn"), "--agent-password-file", str(tmp_path / "pw"),
+                             "--schema", admin.schema, "--out", str(out), "--revoke-temp"]) == 0
+        assert json.loads(out.with_suffix(".json").read_text())["temp_taken_from_public"] is False
+    finally:
+        admin.c.execute(f'grant temporary on database "{db}" to public')
