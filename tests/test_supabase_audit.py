@@ -216,3 +216,12 @@ def test_red_recorded_as_someone_else_counts_only_paths_that_caused():
     rep = {"left_as_found": True, "probes": [
         {"name": "p", "subject": "anon", "can_cause": False, "elevated_record": True, "direct": BROKEN, "cause": ALLOWED}]}
     assert summarize(rep)["recorded_as_someone_else"] == []
+
+
+def test_red_the_ref_in_a_direct_database_host_is_scrubbed():
+    """A direct connection (db.<ref>.supabase.co) behind an API on a custom domain still gives the ref away."""
+    from grant_audit.supabase.transport import SupabaseTransport
+    ref = "abcdefghijklmnopqrst"
+    t = SupabaseTransport("https://api.example.com", "a" * 24, "b" * 24,
+                          f"postgresql://postgres:pw-long-enough-1234@db.{ref}.supabase.co:5432/postgres")
+    assert t.project_refs() == [ref]
