@@ -176,7 +176,7 @@ To try it without Postgres, use `--db some.db` in place of `--db-file DSN_FILE` 
 
 The third tool, on Postgres: `python -m agent_gate.pg_main --db-file DSN_FILE --agent-password-file PW_FILE --out evidence/pg-grant` makes the role and the view and runs the check. Then give `--agent-password-file PW_FILE` to `register`, `gate` and `run` alike, before the subcommand (`agent_gate.main --db-file DSN_FILE --agent-password-file PW_FILE gate ...`).
 
-**Two warnings.** `pg_main` takes temporary-object rights from PUBLIC on the whole database unless you pass `--keep-temp`; nothing gives them back. `agent_gate.e2e_live` wipes the agent's rows and every gate pass in the schema it runs in (default `e2e_scratch`) and also runs that setup. Point both at a database you can afford to change.
+**Two warnings.** `pg_main --revoke-temp` also takes temporary-object rights from PUBLIC on the whole database, so every role loses them, the agent's included; `pg_main --db-file DSN_FILE --restore-temp` gives them back to PUBLIC (Postgres's default). Without `--revoke-temp` the right is left alone: the agent's role can make temporary tables and functions, the check says so, and the view still hides what it hides. The evidence here was made with the revoke, which was the default before 2026-12-27. `agent_gate.e2e_live` wipes the agent's rows and every gate pass in the schema it runs in (default `e2e_scratch`) and also runs that setup (it takes `--revoke-temp` too). Point both at a database you can afford to change.
 
 Tests: `uv run --extra dev --extra agent --extra db pytest -q` (137 on SQLite). With `GA_PG_DSN` set to a Postgres address, the same tests and 15 more run on Postgres (152), each in its own scratch schema.
 

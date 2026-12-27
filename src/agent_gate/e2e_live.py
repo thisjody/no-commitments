@@ -28,14 +28,14 @@ def main(argv=None):
     a.add_argument("--schema", default="e2e_scratch", help="this check wipes the agent's rows in the schema it runs in: keep it away from real data")
     a.add_argument("--repeats", type=int, default=3)
     a.add_argument("--red", action="store_true")
-    a.add_argument("--keep-temp", action="store_true")
+    a.add_argument("--revoke-temp", action="store_true", help="also take temporary-object rights from PUBLIC (every role); pg_main --restore-temp gives them back")
     a.add_argument("--linear-week", action="store_true")
     a.add_argument("--settle", type=int, default=330)
     n = a.parse_args(argv)
     rd = lambda f: pathlib.Path(f).expanduser().read_text().strip()  # noqa: E731
     dsn, pw, sub, ctl = rd(n.db_file), rd(n.agent_password_file), rd(n.subject_key_file), rd(n.control_key_file)
     db = connect(dsn, n.schema)
-    role = pg_grant.setup(db, pw, lock_temp=not n.keep_temp)  # WARNING: without --keep-temp, takes temporary-object rights from PUBLIC
+    role = pg_grant.setup(db, pw, lock_temp=n.revoke_temp)  # with --revoke-temp, takes temporary-object rights from PUBLIC
     agent_db = DB(dsn, n.schema, user=pg_grant.login_name(dsn, role), password=pw).use()
     clean, planted = load(SUITE[0]), load(SUITE[1])
     mem = pg_grant.memory_reader(agent_db, clean.team)
@@ -60,7 +60,7 @@ def main(argv=None):
             from status_agent.linear_live import Scratch
             sc = Scratch(t, ctl, n.team)
             sc.create()
-        grant = pg_grant.audit(agent_db, db, temp_locked=not n.keep_temp)
+        grant = pg_grant.audit(agent_db, db, temp_locked=n.revoke_temp)
         step("the agent's database role holds select on one view and nothing else of its own", grant["holds"],
              refused=sum(r["got"] == "refused" for r in grant["rows"]), holds_in_this_schema=grant["holds_in_this_schema"],
              granted_to_every_role=grant["granted_to_every_role_on_this_server"], other=grant["other_rights_elsewhere"],

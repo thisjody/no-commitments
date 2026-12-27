@@ -190,3 +190,24 @@ def test_two_gates_settling_at_once_never_leave_a_pass_beside_a_block():
     passes = a.one("select count(*) as n from gate_passes where fingerprint=%s", (fp,))["n"]
     blocks = a.one("select count(*) as n from gate_blocks where fingerprint=%s", (fp,))["n"]
     assert blocks == 1 and passes == 0
+
+
+def test_red_pg_main_keeps_temporary_rights_unless_asked_and_a_revoke_can_be_given_back(tmp_path):
+    """Jody 12/23: by default pg_main leaves PUBLIC's temporary-object rights alone. --revoke-temp takes them,
+    and --restore-temp gives them back."""
+    from agent_gate import pg_main
+    admin = newdb()
+    db = admin.one("select current_database() as d")["d"]
+    public_temp = lambda: admin.one(  # noqa: E731
+        "select exists(select 1 from pg_database d, aclexplode(coalesce(d.datacl, acldefault('d', d.datdba))) a "
+        "where d.datname = current_database() and a.grantee = 0 and a.privilege_type = 'TEMPORARY') as x")["x"]
+    admin.c.execute(f'grant temporary on database "{db}" to public')  # start from Postgres's default
+    (tmp_path / "dsn").write_text(PG)
+    (tmp_path / "pw").write_text(PW)
+    base = ["--db-file", str(tmp_path / "dsn"), "--agent-password-file", str(tmp_path / "pw"), "--schema", admin.schema]
+    assert pg_main.main(base + ["--out", str(tmp_path / "keep")]) == 0
+    assert public_temp(), "pg_main took temporary-object rights from PUBLIC without being asked"
+    assert pg_main.main(base + ["--out", str(tmp_path / "revoke"), "--revoke-temp"]) == 0
+    assert not public_temp()
+    assert pg_main.main(["--db-file", str(tmp_path / "dsn"), "--schema", admin.schema, "--restore-temp"]) == 0
+    assert public_temp()

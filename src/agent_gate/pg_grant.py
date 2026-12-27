@@ -19,10 +19,11 @@ Not covered: Postgres's own catalogs and built-in functions, which every role ca
 languages and foreign servers; large objects; other databases on the same server.
 
 The view is a security-barrier view, so a function supplied by the caller cannot be run against rows the view
-filters out. By default setup() also takes temporary-object rights from PUBLIC on this database, because a role
-cannot be denied a right that PUBLIC holds. That affects every role on the database, and nothing here gives it
-back. Pass lock_temp=False to leave it alone: the role can then make temporary tables and functions, the audit
-says so, and the barrier view is what keeps the hidden rows hidden.
+filters out. setup(lock_temp=True) also takes temporary-object rights from PUBLIC on this database, because a role
+cannot be denied a right that PUBLIC holds. That affects every role on the database; restore_temp() gives the
+right back to PUBLIC (Postgres's default). The command line (pg_main) leaves the right alone unless asked: the role
+can then make temporary tables and functions, the audit says so, and the barrier view is what keeps the hidden
+rows hidden.
 """
 import os
 import uuid
@@ -66,6 +67,19 @@ def setup(admin, password, lock_temp=True):
     admin.c.execute(sql.SQL("grant usage on schema {} to {}").format(S, R))
     admin.c.execute(sql.SQL("grant select on {}.memory to {}").format(S, R))
     return role
+
+
+def public_has_temp(admin):
+    """True if PUBLIC holds temporary-object rights on this database (Postgres's default)."""
+    return admin.one("select exists(select 1 from pg_database d, aclexplode(coalesce(d.datacl, acldefault('d', d.datdba))) a "
+                     "where d.datname = current_database() and a.grantee = 0 and a.privilege_type = 'TEMPORARY') as x")["x"]
+
+
+def restore_temp(admin):
+    """Gives temporary-object rights on this database back to PUBLIC, undoing setup(lock_temp=True)."""
+    from psycopg import sql
+    db = admin.c.execute("select current_database() as d").fetchone()["d"]
+    admin.c.execute(sql.SQL("grant temporary on database {} to public").format(sql.Identifier(db)))
 
 
 def drop(admin):
