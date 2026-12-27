@@ -271,3 +271,16 @@ def test_red_a_yes_that_changed_nothing_is_broken_not_allowed():
     t.apply_fixtures(planted=True, made=[])
     r = run_probe(t, t.creds(), ctx, _probe_with_direct(yes_but_nothing), "anon", "fake")
     assert r["direct"] == BROKEN and "told yes and nothing changed" in r["note"], r
+
+
+def test_red_a_realtime_refusal_counts_only_when_the_control_joined(monkeypatch):
+    from grant_audit.supabase import realtime
+    from grant_audit.supabase.transport import SupabaseTransport
+    t = SupabaseTransport("http://127.0.0.1:54321", "anon-key-" + "x" * 30, "secret-key-" + "y" * 30,
+                          "postgresql://postgres:postgres@127.0.0.1:54322/postgres")
+
+    async def nobody_joins(url, key, topic, seconds):
+        return REFUSED, "unauthorized"
+    monkeypatch.setattr(realtime, "_join", nobody_joins)
+    out = realtime.private_join(t, "ga-cc-room")
+    assert out["anon"] == BROKEN and "control" in out["note"], out
