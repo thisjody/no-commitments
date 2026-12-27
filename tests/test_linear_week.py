@@ -166,3 +166,9 @@ def test_red_the_tools_own_posted_update_is_not_read_back_as_the_owners_comment(
     gate_main.main(["--db", dsn, "run-linear", "--team", "TM", "--since", f"{T}4", "--until", f"{T}9", "--key-file", str(key)])
     events = [(i.id, e.kind) for i in seen["week"].items for e in i.events]
     assert ("TM-1", "commented") not in events and seen["week"].items == ()
+
+
+def test_red_once_own_ids_exist_a_read_without_comment_ids_is_refused():
+    import pytest
+    with pytest.raises(RuntimeError, match="no comment ids"):
+        build(TEAM, DETAILS, f"{T}4T00:00:00.000Z", f"{T}9T00:00:00.000Z", "this week", own={"c-own-1"})
