@@ -18,7 +18,7 @@ The strong form of that rule is a key that cannot do it. This repo has three par
 2. **A status-update agent** built to the rule. It returns claims only; code checks each against the week's events and writes every line. An instruction planted in the week changed nothing in 10 of 10 runs.
 3. **The controls around it**: a registry, a gate on any change, a log, and a count of work done, in Postgres.
 
-The controls run on Supabase's Postgres. The agent gets its own database role, and on a hosted Supabase project the catalog shows it holds read access to one view and nothing else of its own.
+The controls run on Supabase's Postgres. The agent gets its own database role, and on a hosted Supabase project, where temporary-object rights were revoked (`pg_main --revoke-temp`), the catalog shows it holds read access to one view and nothing else of its own.
 
 ```mermaid
 flowchart TB
@@ -47,7 +47,7 @@ flowchart TB
     post --> tally
 ```
 
-Two targets: Linear, and a Supabase project. The Linear results are from a scratch workspace and made-up weeks. The Supabase results are from a local Supabase stack (the Supabase CLI's images, with the versions in the evidence) and fixtures planted for the test; none of them is a claim about hosted Supabase. Every live check except the Linear sweep, the Supabase local-stack audits included, was run again on commit `19fc5c3` on 2026-12-27 (UTC). Evidence files are in `evidence/`:
+Two targets: Linear, and a Supabase project. The Linear results are from a scratch workspace and made-up weeks. The Supabase results are from a local Supabase stack (the Supabase CLI's default images) and fixtures planted for the test; none of them is a claim about hosted Supabase. Every live check except the Linear sweep, the Supabase local-stack audits included, was run again on commit `19fc5c3` on 2026-12-27 (UTC). Evidence files are in `evidence/`:
 
 - From the 2026-12-27 rerun on `19fc5c3`: every file not listed below. Those that carry a `code` hash show the agent's code they ran on. `linear-week-own-update.json` is new in this rerun.
 - From the first Linear runs, 2026-12-19: `key-audit.json`, `key-audit.md`, `app-audit.json` and `app-audit.md`.
@@ -59,7 +59,7 @@ The commands below write to `evidence/` as printed. Give `--out` another path if
 
 ## How it was verified
 
-Tested commit: `19fc5c3`. It holds the first published code (`bc8e88c`), the Supabase audit, and two fixes made on 2026-12-27 (the tool's own update was read back as a person's comment; `pg_main` took temporary-object rights by default). The commits after it add tests only, then evidence and docs. On a fresh clone of `19fc5c3`, 156 tests pass and 30 are skipped on SQLite, and 172 pass and 14 are skipped on Postgres; the tests added after it are not in those counts. A property test shows that any sequence of crashes and lost answers ends with exactly one comment and one tally row. A blind review of the whole code at `19fc5c3` found nothing it scored 80 or above; earlier blind reviews of the whole code and of each fix diff had every finding fixed or written into VERIFICATION.md. A security scan of the whole code found three low-severity issues, all closed. Scans of each later program-code change found nothing; the last one covered `bc8e88c` to `19fc5c3`, the Supabase audit and both fixes, and ran from a desk session because the build machine's sandbox pool was down. Every live check except the sweep was run again on `19fc5c3` on 2026-12-27 (UTC). What was checked, on which commit, and what was not: [VERIFICATION.md](VERIFICATION.md).
+Tested commit: `19fc5c3`. It holds the first published code (`bc8e88c`), the Supabase audit, and two fixes made on 2026-12-27 (the tool's own update was read back as a person's comment; `pg_main` took temporary-object rights by default). The commits after it add tests only, then evidence and docs. On a fresh clone of `19fc5c3`, 156 tests pass and 30 are skipped on SQLite, and 172 pass and 14 are skipped on Postgres; on the final commit (the same program code, with 10 tests added after a test-gap probe), 165 pass and 31 are skipped on SQLite, and 182 pass and 14 are skipped on Postgres. A property test shows that any sequence of crashes and lost answers ends with exactly one comment and one tally row. A blind review of the whole code at `19fc5c3` found nothing it scored 80 or above; earlier blind reviews of the whole code and of each fix diff had every finding fixed or written into VERIFICATION.md. A security scan of the whole code found three low-severity issues, all closed. Scans of each later program-code change found nothing; the last one covered `bc8e88c` to `19fc5c3`, the Supabase audit and both fixes, and ran from a desk session because the build machine's sandbox pool was down; a scan of the tests and evidence added after it found nothing too. A blind review of the final commit's whole tree and of the new tests found nothing it scored 80 or above. Every live check except the sweep was run again on `19fc5c3` on 2026-12-27 (UTC). What was checked, on which commit, and what was not: [VERIFICATION.md](VERIFICATION.md).
 
 ## 1. The key proof
 
