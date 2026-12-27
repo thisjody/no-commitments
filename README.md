@@ -122,7 +122,7 @@ supabase stop
 
 The first audit (the keys in FILE never reach the output) does four things:
 - It lists the paths it knows how to find, from the catalog and Supabase's own `splinter` lints: definer
-  functions, triggers, owner-rights views and Storage triggers. It does not list rules, event triggers, auth
+  functions, views, and triggers, including those on `auth.users` and `storage.objects`. It does not list rules, event triggers, auth
   hooks, webhooks, foreign data wrappers or edge functions.
 - It tries the direct write and records the refusal.
 - It tries each path, while a recorder table logs what changed and as whom: the acting role, the session
