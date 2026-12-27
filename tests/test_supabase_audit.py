@@ -210,3 +210,9 @@ def test_red_teardown_removes_what_the_run_made_newest_first():
     t.make_user, t.remove = make_user, remove
     audit(t, t.creds(), venue="fake")
     assert removed and removed == list(reversed(seen["made"]))
+
+
+def test_red_recorded_as_someone_else_counts_only_paths_that_caused():
+    rep = {"left_as_found": True, "probes": [
+        {"name": "p", "subject": "anon", "can_cause": False, "elevated_record": True, "direct": BROKEN, "cause": ALLOWED}]}
+    assert summarize(rep)["recorded_as_someone_else"] == []
