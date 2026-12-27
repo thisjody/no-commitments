@@ -151,12 +151,12 @@ def main(argv=None):
             rep["planted_week_read_memory"] = "last_update" in calls
         if n.linear_week:
             from status_agent.linear_live import nameless, stamp
-            from status_agent.linear_week import read_team
+            from status_agent.linear_week import own_comment_ids, read_team
             time.sleep(max(0, n.settle - (time.time() - sc.created)))
             start = stamp(-60)
             sc.change()
             time.sleep(30)
-            week, info = read_team(t, sub, n.team, start, stamp(600), "scratch week")  # the same call the run-linear command makes
+            week, info = read_team(t, sub, n.team, start, stamp(600), "scratch week", own=own_comment_ids(db))  # the same call the run-linear command makes
             week = nameless(week)
             mem2 = pg_grant.memory_reader(agent_db, week.team)
             r = runner.governed_run(db, week, memory=mem2)

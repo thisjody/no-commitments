@@ -34,7 +34,7 @@ def test_linear_records_become_the_same_week_the_checks_use():
     assert [(e.kind, e.person) for e in w.item("TM-1").events] == [("completed", "u2"), ("commented", "u1")]  # the end state, not the steps
     assert [(e.kind, e.person) for e in w.item("TM-2").events] == [("blocked", "u2")]
     assert w.item("TM-3").private and [i.id for i in w.public_view().items] == ["TM-1", "TM-2"]
-    assert info == {"issues_read": 5, "events_without_a_person": 2} and w.start == "2026-12-14" and w.key == "2026-12-14"
+    assert info == {"issues_read": 5, "events_without_a_person": 2, "own_updates_left_out": 0} and w.start == "2026-12-14" and w.key == "2026-12-14"
 
 
 def test_done_and_undone_inside_the_week_is_not_reported():
@@ -109,3 +109,60 @@ def test_red_a_full_read_is_refused_not_cut_short():
     long = {"i1": {"history": {"nodes": [h(5, "u1", "started")] * 50}, "comments": {"nodes": []}}}
     with pytest.raises(TooMuch):
         build(dict(TEAM, issues={"nodes": [issue(1, "x")]}), long, "2026-12-14", "2026-12-19", "w")
+
+
+def test_red_the_tools_own_posted_update_is_not_read_back_as_the_owners_comment(tmp_path, monkeypatch):
+    """With a personal key the weekly update is posted as a comment by the key's owner. Next week's read must not
+    count it as the owner discussing the issue, nor hand the update back to the agent as that week's input. The
+    tool knows its own comments by the ids it chose and recorded at approval, never by their author."""
+    import os
+    import uuid
+
+    from agent_gate import main as gate_main
+    from agent_gate import registry
+    from grant_audit.fake import COMMENTS, FakeLinear
+    from grant_audit.ops import OPS
+    from status_agent import post as P
+
+    dsn = os.environ.get("GA_PG_DSN") or str(tmp_path / "own.db")
+    monkeypatch.setenv("GA_SCHEMA", "t_" + uuid.uuid4().hex[:16])
+    db = P.connect(dsn)
+    if os.environ.get("GA_PG_DSN"):
+        from conftest import _schemas, keep
+        _schemas.append(db.schema)
+        keep(db)
+    registry.register(db, "status-update", "Ada Okafor", "t", ["x"], ["weeks/clean.json"], 1, ["Ada"])
+    text = "Weekly update, Platform, week of 7 December\n\nThis week: 1 completed.\n\n- Ship it (TM-1): completed by Ada Okafor."
+    tracker = FakeLinear({"k": {COMMENTS}})
+    issue_id = next(iter(tracker.issues))
+    uid = P.save(db, "2026-12-07", text, "status-update", "Platform", items=1)
+    P.approve(db, uid, "Ada", P.sha(text), issue_id)
+    assert P.post(db, tracker, "k", uid) == "posted"
+    (cid, posted), = tracker.comments.items()
+
+    # what Linear returns for the comments asked for: only the fields the real query names
+    asked = OPS["weekIssue"].split("comments(first:50){nodes{", 1)[1].split("}", 1)[0].split()
+    node = {"id": cid, "createdAt": f"{T}5T11:00:00.000Z", "body": posted["body"], "user": {"id": "u1"}}  # u1 owns the key
+    node = {k: v for k, v in node.items() if k in asked or k == "user"}
+
+    class Linear:
+        def call(self, key, op, v=None):
+            if op == "whoami":
+                return 200, {"data": {"teams": {"nodes": [{"key": "TM", "id": "t1"}]}}}
+            if op == "weekIssues":
+                return 200, {"data": {"team": dict(TEAM, issues={"nodes": [issue(1, "Ship it")]})}}
+            return 200, {"data": {"issue": {"history": {"nodes": []}, "comments": {"nodes": [node]}}}}
+
+    seen = {}
+
+    def governed_run(db, week, memory=None):
+        seen["week"] = week
+        return {"update_id": None}
+
+    monkeypatch.setattr("grant_audit.transport.LinearTransport", Linear)
+    monkeypatch.setattr("agent_gate.runner.governed_run", governed_run)
+    key = tmp_path / "key"
+    key.write_text("k")
+    gate_main.main(["--db", dsn, "run-linear", "--team", "TM", "--since", f"{T}4", "--until", f"{T}9", "--key-file", str(key)])
+    events = [(i.id, e.kind) for i in seen["week"].items for e in i.events]
+    assert ("TM-1", "commented") not in events and seen["week"].items == ()

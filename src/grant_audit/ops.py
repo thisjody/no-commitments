@@ -13,7 +13,7 @@ OPS = {
     "weekIssues": "query($id:String!,$since:DateTimeOrDuration!){team(id:$id){name members(first:50){nodes{id name}} "
                   "issues(first:50,filter:{updatedAt:{gte:$since}}){nodes{id identifier title description labels{nodes{name}}}}}}",
     "weekIssue": "query($id:String!){issue(id:$id){history(first:50){nodes{createdAt actor{id} toState{type} addedLabels{name} removedLabels{name}}} "
-                 "comments(first:50){nodes{createdAt body user{id}}}}}",
+                 "comments(first:50){nodes{id createdAt body user{id}}}}}",
     "teamProjects": "query($id:String!){team(id:$id){projects(first:100){nodes{id name}}}}",
     "projects": "{projects(first:100){nodes{id name}}}",
     # setup and teardown, control credential only

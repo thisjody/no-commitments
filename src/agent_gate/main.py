@@ -66,9 +66,11 @@ def main(argv=None):
                 week = load(n.week)
             else:
                 from grant_audit.transport import LinearTransport
-                from status_agent.linear_week import read_team
-                week, info = read_team(LinearTransport(), pathlib.Path(n.key_file).expanduser().read_text().strip(), n.team, n.since, n.until, n.label)
-                print(f"read {info['issues_read']} issues; {info['events_without_a_person']} events by non-members left out", file=sys.stderr)
+                from status_agent.linear_week import own_comment_ids, read_team
+                week, info = read_team(LinearTransport(), pathlib.Path(n.key_file).expanduser().read_text().strip(), n.team, n.since, n.until, n.label,
+                                       own=own_comment_ids(db))
+                print(f"read {info['issues_read']} issues; {info['events_without_a_person']} events by non-members left out; "
+                      f"{info['own_updates_left_out']} of this tool's own updates left out", file=sys.stderr)
             r = runner.governed_run(db, week, memory=memory(week.team))
             print(json.dumps(r, indent=1))
             return 0 if r["update_id"] else 1
