@@ -180,3 +180,15 @@ def test_red_realtime_error_text_never_carries_the_key(monkeypatch):
     monkeypatch.setattr(realtime, "_join", boom)
     out = realtime.private_join(t, "ga-cc-room")
     assert all(c.secret not in str(out) for c in t.creds().values()), out
+
+
+def test_red_a_failed_cleanup_is_never_reported_as_left_as_found():
+    t = FakeSupabase(planted=True)
+    real = t.drop
+
+    def drop(fixtures):
+        real(fixtures)
+        return [("pg_class_r", 1)]  # the fixtures are gone, but the drop reports one it could not remove
+    t.drop = drop
+    rep = audit(t, t.creds(), venue="fake")
+    assert rep["cleanup_failed"] and rep["left_as_found"] is False
