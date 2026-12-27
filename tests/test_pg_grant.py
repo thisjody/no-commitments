@@ -193,7 +193,7 @@ def test_two_gates_settling_at_once_never_leave_a_pass_beside_a_block():
 
 
 def test_red_pg_main_keeps_temporary_rights_unless_asked_and_a_revoke_can_be_given_back(tmp_path):
-    """Jody 12/23: by default pg_main leaves PUBLIC's temporary-object rights alone. --revoke-temp takes them,
+    """By default pg_main leaves PUBLIC's temporary-object rights alone. --revoke-temp takes them,
     and --restore-temp gives them back."""
     from agent_gate import pg_main
     admin = newdb()

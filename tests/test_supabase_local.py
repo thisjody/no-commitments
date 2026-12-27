@@ -1,4 +1,4 @@
-"""The can-it-cause audit against a real local Supabase stack (`supabase start`, run on lid, never the laptop).
+"""The can-it-cause audit against a real local Supabase stack (`supabase start`, run on a build machine).
 GA_SB_ENV names the file `supabase status -o env` wrote. Results here are about the local stack, not the hosted platform."""
 import os
 
