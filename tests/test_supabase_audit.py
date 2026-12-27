@@ -225,3 +225,11 @@ def test_red_the_ref_in_a_direct_database_host_is_scrubbed():
     t = SupabaseTransport("https://api.example.com", "a" * 24, "b" * 24,
                           f"postgresql://postgres:pw-long-enough-1234@db.{ref}.supabase.co:5432/postgres")
     assert t.project_refs() == [ref]
+
+
+def test_red_the_dsn_password_alone_is_refused_even_when_url_encoded():
+    from grant_audit.supabase.transport import SupabaseTransport
+    t = SupabaseTransport("http://127.0.0.1:54321", "a" * 24, "b" * 24,
+                          "postgresql://postgres:p%40ss-word-long-1234@127.0.0.1:54322/postgres")
+    with pytest.raises(RedactionError):
+        assert_clean("password authentication failed: p@ss-word-long-1234", t.secret_values())
