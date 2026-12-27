@@ -192,3 +192,21 @@ def test_red_a_failed_cleanup_is_never_reported_as_left_as_found():
     t.drop = drop
     rep = audit(t, t.creds(), venue="fake")
     assert rep["cleanup_failed"] and rep["left_as_found"] is False
+
+
+def test_red_teardown_removes_what_the_run_made_newest_first():
+    """Newest first: a row is removed before the table it is in, a profile before its user."""
+    t = FakeSupabase(planted=True)
+    seen, removed = {}, []
+    real_make, real_remove = t.make_user, t.remove
+
+    def make_user(ctx, cred):
+        seen["made"] = ctx["made"]
+        return real_make(ctx, cred)
+
+    def remove(item):
+        removed.append(item)
+        return real_remove(item)
+    t.make_user, t.remove = make_user, remove
+    audit(t, t.creds(), venue="fake")
+    assert removed and removed == list(reversed(seen["made"]))
