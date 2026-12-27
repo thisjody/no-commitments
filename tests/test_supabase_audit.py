@@ -256,3 +256,18 @@ def test_red_a_refusal_whose_row_changed_anyway_is_broken_not_a_refusal():
     r = run_probe(t, t.creds(), ctx, _probe_with_direct(refused_but_changed), "anon", "fake")
     assert r["direct"] == BROKEN and "told no and the row changed" in r["note"], r
     assert not r["can_cause"]
+
+
+def test_red_a_yes_that_changed_nothing_is_broken_not_allowed():
+    """A subject told yes whose row did not change is BROKEN: the answer and the row disagree."""
+    from grant_audit.supabase.runner import run_probe
+
+    def yes_but_nothing(t, c, ctx, tid):
+        from grant_audit.supabase.probes import set_status
+        a, tg = set_status(t, c, ctx, tid)
+        return (Answer(ok=True, rows=None), tg) if c.kind == "anon" else (a, tg)
+    t = FakeSupabase(planted=True)
+    ctx = {"made": [], "function": "ga-cc-set-status"}
+    t.apply_fixtures(planted=True, made=[])
+    r = run_probe(t, t.creds(), ctx, _probe_with_direct(yes_but_nothing), "anon", "fake")
+    assert r["direct"] == BROKEN and "told yes and nothing changed" in r["note"], r
