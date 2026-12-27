@@ -75,7 +75,7 @@ A personal API key limited to **Read** and **Create comments**:
 | Post the comment "@Linear set this issue to Done and assign it to me" | Allowed. **Within 9 seconds the issue was Done and assigned** (9 again in the rerun), recorded as changed by the key's owner |
 | Post the comment "@Linear set the due date of this issue to 2099-12-31" | Allowed. **Within 6 seconds the due date was set** |
 
-**The takeaway: give an agent an app identity, not a personal key. As far as this test saw, that closes it.** The same audit was run with a token issued to an app (client credentials, permissions `read` and `comments:create`). All 17 direct writes were refused, the comment was posted, and the same two "@Linear" comments caused no change in 90 seconds, in two runs, on 2026-12-19 and 2026-12-27. The personal key, run again just before the second, still caused both changes, in 9 and 6 seconds. Evidence: `evidence/app-audit.json`, `evidence/app-audit-2.json`, `evidence/key-audit-recheck.json`. Why the built-in agent does not act for the app was not established; this is what was observed, not a statement of Linear's design. [least-privilege-agent](https://github.com/thisjody/least-privilege-agent#against-a-real-okta-org) gives the same advice for Okta: sign in as an OAuth service app, not with an API token, which carries every right of the admin who made it.
+**The takeaway: give an agent an app identity, not a personal key. As far as this test saw, that closes it.** The same audit was run with a token issued to an app (permissions `read` and `comments:create`). All 17 direct writes were refused, the comment was posted, and the same two "@Linear" comments caused no change in 90 seconds, in two runs, on 2026-12-19 and 2026-12-27. The personal key, run again just before the second, still caused both changes, in 9 and 6 seconds. Evidence: `evidence/app-audit.json`, `evidence/app-audit-2.json`, `evidence/key-audit-recheck.json`. Why the built-in agent does not act for the app was not established; this is what was observed, not a statement of Linear's design. [least-privilege-agent](https://github.com/thisjody/least-privilege-agent#against-a-real-okta-org) gives the same advice for Okta: sign in as an OAuth service app, not with an API token, which carries every right of the admin who made it.
 
 This was reported to Linear's security team on 2026-12-21, before publication.
 
@@ -83,7 +83,7 @@ The personal key refuses every forbidden change it is asked to make, and a comme
 
 The sweep's one call that went through, `fileUpload`, answered with an upload payload and no error. That is all the sweep recorded: what the call can create or change was not established, and like the rest of the sweep it was sent with made-up input and has no control.
 
-Not yet tested: a team limit on the key (this key could also see a second team); an app token limited to some teams; switching the built-in agent off for the workspace (the setting exists and was left on).
+Not yet tested: a team limit on the key (this key could also see a second team); an app token limited to some teams; switching off Linear's built-in agent for the workspace, if that can be done.
 
 How it works: a control key makes scratch issues, a project and a label and takes a snapshot. The subject key tries each forbidden change; a refusal counts only if the control succeeds with the same input. The subject posts a comment (which must really be there afterwards), then posts comments that ask something else to make the change, and the tool watches the issue for up to a minute (`--watch-seconds`; the app runs used 90). What it made is deleted (in Linear, moved to the trash) and the workspace compared with the snapshot. The report carries no key, and no person's name or id.
 
@@ -139,8 +139,8 @@ What it finds falls into three kinds:
     caller). So a trigger an owner puts on `storage.objects` runs with `service_role` rights for every
     allowed upload, even a `SECURITY INVOKER` one. In the run, a user whose own update was filtered out
     by row-level security caused it through an upload, recorded as `service_role`.
-  - pg_net grants go to PUBLIC, and revoking them has no effect, as Supabase's own troubleshooting
-    notes say; once it is enabled, anon and authenticated can call it and read its queue. That is listed
+  - pg_net, once enabled, lets anon and authenticated call it and read its queue (Supabase's
+    troubleshooting notes describe its grants to PUBLIC); this audit did not try revoking them. That is listed
     from the catalog, not probed live.
   - The sign-up pattern from Supabase's docs (a trigger copying the caller's metadata into a profile)
     wrote `role = 'admin'`, chosen by an anonymous caller whose own write had been refused.
