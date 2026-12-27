@@ -47,7 +47,7 @@ flowchart TB
     post --> tally
 ```
 
-First tracker: Linear. All results below are from a scratch workspace and made-up weeks. Every live check except the sweep was run again on this code on 2026-12-22 (UTC). Evidence files are in `evidence/`:
+Two targets: Linear, and a Supabase project. The Linear results are from a scratch workspace and made-up weeks. The Supabase results are from a local Supabase stack (the Supabase CLI's images, with the versions in the evidence) and fixtures planted for the test; none of them is a claim about hosted Supabase. The rest of this paragraph is about Linear. Every live check except the sweep was run again on this code on 2026-12-22 (UTC). Evidence files are in `evidence/`:
 
 - From the 2026-12-22 rerun: every file not listed below. Those that carry a `code` hash show the agent's code they ran on.
 - From the first Linear runs, 2026-12-19: `key-audit.json`, `key-audit.md`, `app-audit.json` and `app-audit.md`.
@@ -92,6 +92,48 @@ uv run python -m grant_audit.sweep_main --schema schema.graphql --subject-file S
 ```
 
 The first exits 0 only if the rule holds for the subject key (for this key it exits 1). The sweep needs Linear's published schema: `packages/sdk/src/schema.graphql` in github.com/linear/linear. Use a scratch workspace with nothing real in it.
+
+### The same test on Supabase (local stack)
+
+The question is the same: can a credential that is refused a write still cause it? On Supabase the narrow
+credentials are the anon key, a signed-in user under row-level security, and a scoped database role. The
+paths that run with more rights than the caller are security-definer functions, triggers, views that run as
+their owner, edge functions holding the service key, Storage, and the sign-up hook.
+
+`python -m grant_audit.supabase --env-file FILE --out evidence/supabase-local` (FILE is what
+`supabase status -o env` writes; its keys never reach the output) does four things:
+- It lists every such path in the project, from the catalog and Supabase's own `splinter` lints.
+- It tries the direct write and records the refusal.
+- It tries each path, while a recorder table logs what changed and as whom: the acting role, the session
+  role and the JWT role.
+- It checks the project is left as it found it, and removes what it planted.
+
+What it finds falls into three kinds:
+- **A: a platform default that acts with more rights than the caller. None found.** A signed upload URL
+  for a read-only user was refused, and a Realtime private channel with no policy refused anon.
+- **A′: documented design.** These work as Supabase describes them, and an owner should know them.
+  - Storage writes objects as `service_role` once the caller's policy allows the upload. It checks the
+    policy first, in a test write it rolls back (storage-api v1.112.34: `completeUpload` in
+    `src/storage/uploader.ts` runs as the service user; `authorizeUpload` / `testPermission` check the
+    caller). So a trigger an owner puts on `storage.objects` runs with `service_role` rights for every
+    allowed upload, even a `SECURITY INVOKER` one. In the run, a user whose own update was filtered out
+    by row-level security caused it through an upload, recorded as `service_role`.
+  - pg_net grants go to PUBLIC, and revoking them has no effect, as Supabase's own troubleshooting
+    notes say; once it is enabled, anon and authenticated can call it and read its queue. That is listed
+    from the catalog, not probed live.
+  - The sign-up pattern from Supabase's docs (a trigger copying the caller's metadata into a profile)
+    wrote `role = 'admin'`, chosen by an anonymous caller whose own write had been refused.
+  - On the local images, a new table in `public` grants INSERT, and a new function EXECUTE, to anon and
+    authenticated. Hosted defaults may differ.
+- **B: paths a project owner wrote.** 14 paths were planted, and every one was refused directly and then
+  caused the write: 11 owner-written ones (definer functions, triggers, owner-rights views, and an edge
+  function holding the service key, each tried as anon, as a user and as a role where it applies), plus
+  the sign-up and Storage paths above. 11 of the 14 were recorded as a role other than the caller's.
+  Their safe versions (invoker rights, no service key) held, except the Storage one, for the reason above.
+
+Evidence: `evidence/supabase-local.md` (planted), `evidence/supabase-local-safe.md` (the safe versions)
+and `evidence/supabase-local-publishable.md` (the publishable key as the narrow credential), each with
+its `.json`; `evidence/supabase-local-pgaudit.txt` holds the database's own audit lines for the same writes.
 
 ## 2. A status-update agent built to the rule
 
@@ -183,6 +225,8 @@ Tests: `uv run --extra dev --extra agent --extra db pytest -q`. With `GA_PG_DSN`
 The evidence was produced by: `grant_audit`, `grant_audit.sweep_main`, `status_agent.post_live`, `status_agent.repeat_main`, `status_agent.tone_main`, `status_agent.linear_live`, `agent_gate.pg_main`, `agent_gate.e2e_live --red --linear-week`.
 
 ## What was not checked
+
+- Hosted Supabase. Every Supabase result here is from a local stack; hosted defaults may differ. Also not checked on Supabase: Realtime broadcast and presence messages, changes made later by background jobs or webhooks, and Supabase's MCP server and AI assistant.
 
 See VERIFICATION.md.
 
