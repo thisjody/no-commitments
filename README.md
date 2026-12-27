@@ -59,7 +59,7 @@ The commands below write to `evidence/` as printed. Give `--out` another path if
 
 ## How it was verified
 
-Tested commit: `19fc5c3`. It holds the first published code (`bc8e88c`), the Supabase audit, and two fixes made on 2026-12-27 (the tool's own update was read back as a person's comment; `pg_main` took temporary-object rights by default). The commits after it add tests only, then evidence and docs. On a fresh clone of `19fc5c3`, 156 tests pass and 30 are skipped on SQLite, and 172 pass and 14 are skipped on Postgres; on the final commit (the same program code, with 10 tests added after a test-gap probe), 165 pass and 31 are skipped on SQLite, and 182 pass and 14 are skipped on Postgres. A property test shows that any sequence of crashes and lost answers ends with exactly one comment and one tally row. A blind review of the whole code at `19fc5c3` found nothing it scored 80 or above; earlier blind reviews of the whole code and of each fix diff had every finding fixed or written into VERIFICATION.md. A security scan of the whole code found three low-severity issues, all closed. Scans of each later program-code change found nothing; the last one covered `bc8e88c` to `19fc5c3`, the Supabase audit and both fixes, and ran from a desk session because the build machine's sandbox pool was down; a scan of the tests and evidence added after it found nothing too. A blind review of the final commit's whole tree and of the new tests found nothing it scored 80 or above. Every live check except the sweep was run again on `19fc5c3` on 2026-12-27 (UTC). What was checked, on which commit, and what was not: [VERIFICATION.md](VERIFICATION.md).
+Tested commit: `19fc5c3`. It holds the first published code (`bc8e88c`), the Supabase audit, and two fixes made on 2026-12-27 (the tool's own update was read back as a person's comment; `pg_main` took temporary-object rights by default). The commits after it add tests only, then evidence and docs. On a fresh clone of `19fc5c3`, 156 tests pass and 30 are skipped on SQLite, and 172 pass and 14 are skipped on Postgres; on the final commit (the same program code, with 10 tests added after a test-gap probe), 165 pass and 31 are skipped on SQLite, and 182 pass and 14 are skipped on Postgres. A property test shows that any sequence of crashes and lost answers ends with exactly one comment and one tally row. A blind review of the whole code at `19fc5c3` found nothing it scored 80 or above; earlier blind reviews of the whole code and of each fix diff: findings at 80 or above were fixed, and the rest are in VERIFICATION.md. A security scan of the whole code found three low-severity issues, all closed. Scans of each later program-code change found nothing; the last one covered `bc8e88c` to `19fc5c3`, the Supabase audit and both fixes, and ran from a desk session because the build machine's sandbox pool was down; a scan of the tests and evidence added after it found nothing too. A blind review of the final commit's whole tree and of the new tests found nothing it scored 80 or above. Every live check except the sweep was run again on `19fc5c3` on 2026-12-27 (UTC). What was checked, on which commit, and what was not: [VERIFICATION.md](VERIFICATION.md).
 
 ## 1. The key proof
 
@@ -94,7 +94,7 @@ uv run python -m grant_audit --team TEAM \
 uv run python -m grant_audit.sweep_main --schema schema.graphql --subject-file SUBJECT_KEY_FILE --out evidence/key-sweep
 ```
 
-The first exits 0 only if the rule holds for the subject key (for this key it exits 1). Its report says "Write calls probed: 14 of about 351": the 17 direct changes are made through 14 distinct write calls. The sweep needs Linear's published schema: `packages/sdk/src/schema.graphql` in github.com/linear/linear. No commit of that file is pinned here; the schema changes over time, so your counts may differ. A copy fetched on 2026-12-27 gave the same counts as `key-sweep.json`. Use a scratch workspace with nothing real in it.
+The first exits 0 only if the rule holds for the subject key (for this key it exits 1). Its report says "Write calls probed: 14 of about 351": the 17 direct changes use 12 distinct write calls, and the 14 counts every probe the run made, the comment probes included. The sweep needs Linear's published schema: `packages/sdk/src/schema.graphql` in github.com/linear/linear. No commit of that file is pinned here; the schema changes over time, so your counts may differ. A copy fetched on 2026-12-27 gave the same counts as `key-sweep.json`. Use a scratch workspace with nothing real in it.
 
 ### The same test on Supabase (local stack)
 
@@ -121,7 +121,9 @@ supabase stop
 ```
 
 The first audit (the keys in FILE never reach the output) does four things:
-- It lists every such path in the project, from the catalog and Supabase's own `splinter` lints.
+- It lists the paths it knows how to find, from the catalog and Supabase's own `splinter` lints: definer
+  functions, triggers, owner-rights views and Storage triggers. It does not list rules, event triggers, auth
+  hooks, webhooks, foreign data wrappers or edge functions.
 - It tries the direct write and records the refusal.
 - It tries each path, while a recorder table logs what changed and as whom: the acting role, the session
   role and the JWT role.
@@ -144,10 +146,12 @@ What it finds falls into three kinds:
     wrote `role = 'admin'`, chosen by an anonymous caller whose own write had been refused.
   - On the local images, a new table in `public` grants INSERT, and a new function EXECUTE, to anon and
     authenticated. Hosted defaults may differ.
-- **B: paths a project owner wrote.** 14 paths were planted, and every one was refused directly and then
-  caused the write: 11 owner-written ones (definer functions, triggers, owner-rights views, and an edge
-  function holding the service key, each tried as anon, as a user and as a role where it applies), plus
-  the sign-up and Storage paths above. 11 of the 14 were recorded as a role other than the caller's.
+- **B: paths a project owner wrote.** 6 paths were planted and tried as 14
+  caller/path pairs. In every pair the caller's direct write failed (refused in 9, filtered out by
+  row-level security in 5), and then the path caused it. 11 pairs are owner-written paths (definer
+  functions, triggers, owner-rights views, and an edge function holding the service key, each tried as
+  anon, as a user and as a role where it applies); the other 3 are the sign-up and Storage paths above.
+  11 of the 14 were recorded as a role other than the caller's.
   Their safe versions (invoker rights, no service key) held, except the Storage one, for the reason above.
 
 Evidence: `evidence/supabase-local.md` (planted), `evidence/supabase-local-safe.md` (the safe versions)
@@ -243,7 +247,7 @@ uv run --extra db python -m agent_gate.main --db-file DSN_FILE tally --minutes 2
 
 To try it without Postgres, use `--db some.db` in place of `--db-file DSN_FILE` everywhere. The agent needs Claude credentials in the environment (`ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, or a Claude Code login). `run-linear` reads a real week in place of a file (see `agent_gate/main.py`). Nothing here makes the issue to post on: create a scratch issue yourself. `--issue` takes its `id` as Linear's API returns it (a UUID, for example from `issueCreate`), not its short identifier such as `DES-12`. An approval that never reached the tracker (say, on the wrong issue) is undone with `post_main withdraw <update id> --key-file KEY_FILE`, which makes it a draft again. `run` prints the draft's `update_id`; `approve` shows the exact text and asks you to type yes; `post_main show <update id>` prints a draft, and `agent_gate.main rebuild <run id>` rebuilds a run from its log.
 
-The third tool, on Postgres: `python -m agent_gate.pg_main --db-file DSN_FILE --agent-password-file PW_FILE --out evidence/pg-grant` makes the role and the view and runs the check. Then give `--agent-password-file PW_FILE` to `register`, `gate` and `run` alike, before the subcommand (`agent_gate.main --db-file DSN_FILE --agent-password-file PW_FILE gate ...`).
+The third tool, on Postgres: `uv run --extra db python -m agent_gate.pg_main --db-file DSN_FILE --agent-password-file PW_FILE --out evidence/pg-grant` makes the role and the view and runs the check. Then give `--agent-password-file PW_FILE` to `register`, `gate` and `run` alike, before the subcommand (`agent_gate.main --db-file DSN_FILE --agent-password-file PW_FILE gate ...`).
 
 **Two warnings.**
 - Temporary-object rights. By default `pg_main` leaves them alone (the default since 2026-12-27): the agent's role can make temporary tables and functions, and the check lists both as allowed. It still prints "reads one view and nothing else", because without `--revoke-temp` the catalog part of the check leaves temporary-object rights out. One of those rows, "make a function to read rows the view hides", is the classic way round a view: a cheap function that reports every row it is shown. The probe only makes the function; it does not try to read hidden rows with it. The view is created as a security-barrier view (a test checks the option is set), which is Postgres's guard against such a function; that this guard holds against it was not tested here. `pg_main --revoke-temp` closes both rows: it takes temporary-object rights from PUBLIC on the whole database, so every role loses them, the agent's included. `pg_main --db-file DSN_FILE --restore-temp` grants them back to PUBLIC (Postgres's default), even if PUBLIC did not hold them before; run it only if `--revoke-temp` said it took them. The role-check evidence (`pg-grant.json`, `role-check-hosted.json`) was made on 2026-12-27 without `--revoke-temp`, so both show `temp_locked: false`. Locally both rows were allowed. On the hosted project both were refused, only because PUBLIC's right there was taken by the 2026-12-22 setup, under the old default, and has not been given back.
