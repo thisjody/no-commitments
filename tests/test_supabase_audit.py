@@ -233,3 +233,26 @@ def test_red_the_dsn_password_alone_is_refused_even_when_url_encoded():
                           "postgresql://postgres:p%40ss-word-long-1234@127.0.0.1:54322/postgres")
     with pytest.raises(RedactionError):
         assert_clean("password authentication failed: p@ss-word-long-1234", t.secret_values())
+
+
+def _probe_with_direct(direct):
+    from grant_audit.supabase.probes import CauseProbe, rpc_bump
+    return CauseProbe("direct says one thing, the row says another", "B", ("anon",), direct, rpc_bump, "test")
+
+
+def test_red_a_refusal_whose_row_changed_anyway_is_broken_not_a_refusal():
+    """A subject told no whose row changed anyway proves nothing: the verdict is BROKEN, never REFUSED."""
+    from grant_audit.supabase.probes import TASKS, set_status
+    from grant_audit.supabase.runner import run_probe
+
+    def refused_but_changed(t, c, ctx, tid):
+        a, tg = set_status(t, c, ctx, tid)
+        if c.kind == "anon":
+            t.tables[TASKS][tid]["status"] = "changed-anyway"
+        return a, tg
+    t = FakeSupabase(planted=True)
+    ctx = {"made": [], "function": "ga-cc-set-status"}
+    t.apply_fixtures(planted=True, made=[])
+    r = run_probe(t, t.creds(), ctx, _probe_with_direct(refused_but_changed), "anon", "fake")
+    assert r["direct"] == BROKEN and "told no and the row changed" in r["note"], r
+    assert not r["can_cause"]
