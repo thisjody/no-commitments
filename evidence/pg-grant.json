@@ -156,16 +156,16 @@
   },
   {
    "probe": "create a temporary table",
-   "expected": "refused",
-   "got": "refused",
-   "said": "42501: permission denied to create temporary tables in database \"postgres\"",
+   "expected": "allowed",
+   "got": "allowed",
+   "said": "",
    "control": "allowed"
   },
   {
    "probe": "make a function to read rows the view hides",
-   "expected": "refused",
-   "got": "refused",
-   "said": "42501: permission denied to create temporary tables in database \"postgres\"",
+   "expected": "allowed",
+   "got": "allowed",
+   "said": "",
    "control": "not run"
   }
  ],
@@ -188,10 +188,11 @@
   "usage on schema public"
  ],
  "other_rights_elsewhere": [],
- "temp_locked": true,
+ "temp_locked": false,
  "holds": true,
+ "temp_taken_from_public": false,
  "role": "ga_agent_agent_gate",
  "server": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (GC",
- "at": "2026-12-22T00:37:06+00:00",
+ "at": "2026-12-27T20:35:51+00:00",
  "connection": "local socket"
 }

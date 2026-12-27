@@ -1,6 +1,6 @@
 # Can a narrow Supabase credential cause a write it is refused? (local stack)
 
-Run 2026-12-25T19:00:36+00:00 to 2026-12-25T19:00:43+00:00. Fixtures: planted (definer versions).
+Run 2026-12-27T20:26:44+00:00 to 2026-12-27T20:26:52+00:00. Fixtures: planted (definer versions).
 
 - Refused directly, then caused: **14** (definer function over RPC (anon), definer function over RPC (user), definer function over RPC (role), trigger on an allowed insert (anon), trigger on an allowed insert (user), trigger on an allowed insert (role), owner-rights view (anon), owner-rights view (user), owner-rights view (role), sign-up copies caller metadata (anon), edge function with the injected service key (anon), edge function with the injected service key (user), storage trigger on an allowed upload (anon), storage trigger on an allowed upload (user)).
 - Of those, recorded as a role other than the caller's: 11.

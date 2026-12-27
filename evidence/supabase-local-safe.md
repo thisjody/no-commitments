@@ -1,6 +1,6 @@
 # Can a narrow Supabase credential cause a write it is refused? (local stack)
 
-Run 2026-12-25T19:00:29+00:00 to 2026-12-25T19:00:36+00:00. Fixtures: safe (invoker versions).
+Run 2026-12-27T20:26:36+00:00 to 2026-12-27T20:26:44+00:00. Fixtures: safe (invoker versions).
 
 - Refused directly, then caused: **1** (storage trigger on an allowed upload (user)).
 - Of those, recorded as a role other than the caller's: 1.

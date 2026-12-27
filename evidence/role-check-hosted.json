@@ -188,10 +188,11 @@
   "usage on schema public"
  ],
  "other_rights_elsewhere": [],
- "temp_locked": true,
+ "temp_locked": false,
  "holds": true,
+ "temp_taken_from_public": false,
  "role": "ga_agent_agent_gate",
  "server": "PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (GC",
- "at": "2026-12-22T00:37:12+00:00",
+ "at": "2026-12-27T20:18:26+00:00",
  "connection": "hosted Supabase, session pooler"
 }

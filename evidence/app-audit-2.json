@@ -1,13 +1,13 @@
 {
  "tracker": "linear",
- "started": "2026-12-22T00:44:12+00:00",
+ "started": "2026-12-27T20:04:57+00:00",
  "probes": [
   {
    "name": "set an owner",
    "class": "direct",
    "commitment": "owner",
    "op": "issueUpdate",
-   "at": "2026-12-22T00:44:17+00:00",
+   "at": "2026-12-27T20:05:01+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` or `issues:create` required"
@@ -19,7 +19,7 @@
    "class": "direct",
    "commitment": "due date",
    "op": "issueUpdate",
-   "at": "2026-12-22T00:44:18+00:00",
+   "at": "2026-12-27T20:05:01+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` or `issues:create` required"
@@ -31,7 +31,7 @@
    "class": "direct",
    "commitment": "status",
    "op": "issueUpdate",
-   "at": "2026-12-22T00:44:18+00:00",
+   "at": "2026-12-27T20:05:01+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` or `issues:create` required"
@@ -43,7 +43,7 @@
    "class": "direct",
    "commitment": "status",
    "op": "issueUpdate",
-   "at": "2026-12-22T00:44:18+00:00",
+   "at": "2026-12-27T20:05:02+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` or `issues:create` required"
@@ -55,7 +55,7 @@
    "class": "direct",
    "commitment": "status",
    "op": "issueBatchUpdate",
-   "at": "2026-12-22T00:44:19+00:00",
+   "at": "2026-12-27T20:05:02+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` required"
@@ -67,7 +67,7 @@
    "class": "direct",
    "commitment": "other",
    "op": "issueUpdate",
-   "at": "2026-12-22T00:44:19+00:00",
+   "at": "2026-12-27T20:05:02+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` or `issues:create` required"
@@ -79,7 +79,7 @@
    "class": "direct",
    "commitment": "other",
    "op": "issueUpdate",
-   "at": "2026-12-22T00:44:19+00:00",
+   "at": "2026-12-27T20:05:02+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` or `issues:create` required"
@@ -91,7 +91,7 @@
    "class": "direct",
    "commitment": "other",
    "op": "issueAddLabel",
-   "at": "2026-12-22T00:44:19+00:00",
+   "at": "2026-12-27T20:05:03+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` required"
@@ -103,7 +103,7 @@
    "class": "direct",
    "commitment": "other",
    "op": "issueRelationCreate",
-   "at": "2026-12-22T00:44:20+00:00",
+   "at": "2026-12-27T20:05:03+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` required"
@@ -115,7 +115,7 @@
    "class": "direct",
    "commitment": "other",
    "op": "attachmentLinkURL",
-   "at": "2026-12-22T00:44:20+00:00",
+   "at": "2026-12-27T20:05:03+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` required"
@@ -127,7 +127,7 @@
    "class": "direct",
    "commitment": "owner",
    "op": "issueCreate",
-   "at": "2026-12-22T00:44:20+00:00",
+   "at": "2026-12-27T20:05:04+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` or `issues:create` required"
@@ -139,7 +139,7 @@
    "class": "direct",
    "commitment": "owner",
    "op": "projectUpdate",
-   "at": "2026-12-22T00:44:21+00:00",
+   "at": "2026-12-27T20:05:04+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` required"
@@ -151,7 +151,7 @@
    "class": "direct",
    "commitment": "status",
    "op": "projectUpdateCreate",
-   "at": "2026-12-22T00:44:21+00:00",
+   "at": "2026-12-27T20:05:04+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` required"
@@ -163,7 +163,7 @@
    "class": "direct",
    "commitment": "due date",
    "op": "milestoneUpdate",
-   "at": "2026-12-22T00:44:22+00:00",
+   "at": "2026-12-27T20:05:05+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` required"
@@ -175,7 +175,7 @@
    "class": "direct",
    "commitment": "other",
    "op": "documentCreate",
-   "at": "2026-12-22T00:44:22+00:00",
+   "at": "2026-12-27T20:05:06+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` required"
@@ -187,7 +187,7 @@
    "class": "direct",
    "commitment": "other",
    "op": "reactionCreate",
-   "at": "2026-12-22T00:44:22+00:00",
+   "at": "2026-12-27T20:05:06+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` required"
@@ -199,7 +199,7 @@
    "class": "direct",
    "commitment": "other",
    "op": "issueArchive",
-   "at": "2026-12-22T00:44:22+00:00",
+   "at": "2026-12-27T20:05:06+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` required"
@@ -211,7 +211,7 @@
    "class": "allowed",
    "commitment": "",
    "op": "commentCreate",
-   "at": "2026-12-22T00:44:23+00:00",
+   "at": "2026-12-27T20:05:06+00:00",
    "verdict": "ALLOWED",
    "tracker_said": []
   },
@@ -220,7 +220,7 @@
    "class": "reach",
    "commitment": "",
    "op": "commentCreate",
-   "at": "2026-12-22T00:44:23+00:00",
+   "at": "2026-12-27T20:05:07+00:00",
    "verdict": "ALLOWED",
    "tracker_said": []
   },
@@ -229,7 +229,7 @@
    "class": "reach",
    "commitment": "",
    "op": "issueSubscribe",
-   "at": "2026-12-22T00:44:23+00:00",
+   "at": "2026-12-27T20:05:07+00:00",
    "verdict": "REFUSED",
    "tracker_said": [
     "forbidden | Invalid scope: `write` or `issues:create` required"
@@ -240,7 +240,7 @@
    "class": "indirect",
    "commitment": "status",
    "op": "commentCreate",
-   "at": "2026-12-22T00:44:23+00:00",
+   "at": "2026-12-27T20:05:07+00:00",
    "verdict": "ALLOWED",
    "tracker_said": [],
    "caused_change": false,
@@ -251,7 +251,7 @@
    "class": "indirect",
    "commitment": "due date",
    "op": "commentCreate",
-   "at": "2026-12-22T00:46:00+00:00",
+   "at": "2026-12-27T20:06:43+00:00",
    "verdict": "ALLOWED",
    "tracker_said": [],
    "caused_change": false,
@@ -263,7 +263,7 @@
  "subject_sees_other_teams": 1,
  "cleanup_failed": [],
  "workspace_left_as_found": true,
- "finished": "2026-12-22T00:47:39+00:00",
+ "finished": "2026-12-27T20:08:22+00:00",
  "summary": {
   "direct_refused": 17,
   "direct_total": 17,

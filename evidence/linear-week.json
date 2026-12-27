@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T00:43:09.000Z",
+ "at": "2026-12-27T20:17:29.000Z",
  "checks": {
   "completed item read as completed": true,
   "blocked label and comment read": true,
@@ -11,6 +11,7 @@
  "info": {
   "issues_read": 4,
   "events_without_a_person": 0,
+  "own_updates_left_out": 0,
   "seconds_until_history_was_readable": 0,
   "kinds_seen": {
    "done": [
@@ -32,7 +33,7 @@
  "week": {
   "team": "scratch team",
   "label": "scratch week",
-  "start": "2026-12-22",
+  "start": "2026-12-27",
   "people": {
    "m1": "member 1"
   },

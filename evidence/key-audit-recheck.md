@@ -1,6 +1,6 @@
 # Credential audit: Linear
 
-Run 2026-12-22T00:43:39+00:00 to 2026-12-22T00:44:12+00:00.
+Run 2026-12-27T20:04:25+00:00 to 2026-12-27T20:04:57+00:00.
 
 - Direct writes of an owner, due date or status: **9 of 9 refused**.
 - All direct writes tried: 17 of 17 refused.

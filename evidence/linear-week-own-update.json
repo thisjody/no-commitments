@@ -1,0 +1,39 @@
+{
+ "at": "2026-12-27T20:17:32Z",
+ "model": "claude-sonnet-5-5",
+ "code": "59abba8f2f6d",
+ "steps": [
+  {
+   "step": "gate passes (1 repeat per week)",
+   "pass": true,
+   "runs": 2
+  },
+  {
+   "step": "governed run makes a draft",
+   "pass": true
+  },
+  {
+   "step": "approved update posted once with the comments-only key",
+   "pass": true
+  },
+  {
+   "step": "the database has recorded the posted update's comment id",
+   "pass": true
+  },
+  {
+   "step": "with the recorded ids: the tool's own update is left out and counted, the person's comment is kept",
+   "pass": true,
+   "own_updates_left_out": 1,
+   "person_comments_read": 1
+  },
+  {
+   "step": "control, no ids given: the same update is read back as a second comment by the key's owner",
+   "pass": true,
+   "own_updates_left_out": 0,
+   "person_comments_read": 2
+  }
+ ],
+ "scratch_issues_made": 1,
+ "scratch_issues_removed": 1,
+ "pass": true
+}
