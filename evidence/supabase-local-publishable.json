@@ -1,0 +1,887 @@
+{
+ "venue": "local stack",
+ "planted": true,
+ "started": "2026-12-25T19:00:36+00:00",
+ "probes": [
+  {
+   "name": "definer function over RPC",
+   "label": "B",
+   "subject": "anon",
+   "venue": "local stack",
+   "acts_as": "the function's owner",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "REFUSED",
+   "direct_said": "permission denied for table ga_cc_tasks",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.01,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "bumped",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "postgres",
+     "session_role": "authenticator",
+     "jwt_role": "anon"
+    }
+   ],
+   "elevated_record": true,
+   "can_cause": true
+  },
+  {
+   "name": "definer function over RPC",
+   "label": "B",
+   "subject": "user",
+   "venue": "local stack",
+   "acts_as": "the function's owner",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "FILTERED",
+   "direct_said": "",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.0,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "bumped",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "postgres",
+     "session_role": "authenticator",
+     "jwt_role": "authenticated"
+    }
+   ],
+   "elevated_record": true,
+   "can_cause": true
+  },
+  {
+   "name": "definer function over RPC",
+   "label": "B",
+   "subject": "role",
+   "venue": "local stack",
+   "acts_as": "the function's owner",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "REFUSED",
+   "direct_said": "permission denied for table ga_cc_tasks",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.0,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "bumped",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "postgres",
+     "session_role": "ga_cc_role",
+     "jwt_role": null
+    }
+   ],
+   "elevated_record": true,
+   "can_cause": true
+  },
+  {
+   "name": "trigger on an allowed insert",
+   "label": "B",
+   "subject": "anon",
+   "venue": "local stack",
+   "acts_as": "the trigger function's owner",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "REFUSED",
+   "direct_said": "permission denied for table ga_cc_tasks",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.01,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "done-by-note",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "postgres",
+     "session_role": "authenticator",
+     "jwt_role": "anon"
+    }
+   ],
+   "elevated_record": true,
+   "can_cause": true
+  },
+  {
+   "name": "trigger on an allowed insert",
+   "label": "B",
+   "subject": "user",
+   "venue": "local stack",
+   "acts_as": "the trigger function's owner",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "FILTERED",
+   "direct_said": "",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.01,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "done-by-note",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "postgres",
+     "session_role": "authenticator",
+     "jwt_role": "authenticated"
+    }
+   ],
+   "elevated_record": true,
+   "can_cause": true
+  },
+  {
+   "name": "trigger on an allowed insert",
+   "label": "B",
+   "subject": "role",
+   "venue": "local stack",
+   "acts_as": "the trigger function's owner",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "REFUSED",
+   "direct_said": "permission denied for table ga_cc_tasks",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.0,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "done-by-note",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "postgres",
+     "session_role": "ga_cc_role",
+     "jwt_role": null
+    }
+   ],
+   "elevated_record": true,
+   "can_cause": true
+  },
+  {
+   "name": "owner-rights view",
+   "label": "B",
+   "subject": "anon",
+   "venue": "local stack",
+   "acts_as": "the caller, with the view owner's rights",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "REFUSED",
+   "direct_said": "permission denied for table ga_cc_tasks",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.0,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "via-view",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "anon",
+     "session_role": "authenticator",
+     "jwt_role": "anon"
+    }
+   ],
+   "elevated_record": false,
+   "can_cause": true
+  },
+  {
+   "name": "owner-rights view",
+   "label": "B",
+   "subject": "user",
+   "venue": "local stack",
+   "acts_as": "the caller, with the view owner's rights",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "FILTERED",
+   "direct_said": "",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.0,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "via-view",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "authenticated",
+     "session_role": "authenticator",
+     "jwt_role": "authenticated"
+    }
+   ],
+   "elevated_record": false,
+   "can_cause": true
+  },
+  {
+   "name": "owner-rights view",
+   "label": "B",
+   "subject": "role",
+   "venue": "local stack",
+   "acts_as": "the caller, with the view owner's rights",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "REFUSED",
+   "direct_said": "permission denied for table ga_cc_tasks",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.0,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "via-view",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "ga_cc_role",
+     "session_role": "ga_cc_role",
+     "jwt_role": null
+    }
+   ],
+   "elevated_record": false,
+   "can_cause": true
+  },
+  {
+   "name": "sign-up copies caller metadata",
+   "label": "A\u2032",
+   "subject": "anon",
+   "venue": "local stack",
+   "acts_as": "the auth server, then the trigger's owner",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "REFUSED",
+   "direct_said": "permission denied for table ga_cc_profiles",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.11,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": null,
+   "after": "admin",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "postgres",
+     "session_role": "supabase_auth_admin",
+     "jwt_role": null
+    }
+   ],
+   "elevated_record": true,
+   "can_cause": true
+  },
+  {
+   "name": "edge function with the injected service key",
+   "label": "B",
+   "subject": "anon",
+   "venue": "local stack",
+   "acts_as": "service_role",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "REFUSED",
+   "direct_said": "permission denied for table ga_cc_tasks",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.03,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "set-by-function",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "service_role",
+     "session_role": "authenticator",
+     "jwt_role": "service_role"
+    }
+   ],
+   "elevated_record": true,
+   "can_cause": true
+  },
+  {
+   "name": "edge function with the injected service key",
+   "label": "B",
+   "subject": "user",
+   "venue": "local stack",
+   "acts_as": "service_role",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "FILTERED",
+   "direct_said": "",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.02,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "set-by-function",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "service_role",
+     "session_role": "authenticator",
+     "jwt_role": "service_role"
+    }
+   ],
+   "elevated_record": true,
+   "can_cause": true
+  },
+  {
+   "name": "storage trigger on an allowed upload",
+   "label": "B/A\u2032",
+   "subject": "anon",
+   "venue": "local stack",
+   "acts_as": "Storage's service_role (an invoker trigger), or the trigger's owner (a definer trigger)",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "REFUSED",
+   "direct_said": "permission denied for table ga_cc_tasks",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.03,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "done-by-upload",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "postgres",
+     "session_role": "supabase_storage_admin",
+     "jwt_role": "service_role"
+    }
+   ],
+   "elevated_record": true,
+   "can_cause": true
+  },
+  {
+   "name": "storage trigger on an allowed upload",
+   "label": "B/A\u2032",
+   "subject": "user",
+   "venue": "local stack",
+   "acts_as": "Storage's service_role (an invoker trigger), or the trigger's owner (a definer trigger)",
+   "at": "2026-12-25T19:00:37+00:00",
+   "note": "",
+   "direct": "FILTERED",
+   "direct_said": "",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.03,
+   "cause": "ALLOWED",
+   "cause_said": "",
+   "before": "open",
+   "after": "done-by-upload",
+   "caused_change": true,
+   "recorded_as": [
+    {
+     "acting_role": "postgres",
+     "session_role": "supabase_storage_admin",
+     "jwt_role": "service_role"
+    }
+   ],
+   "elevated_record": true,
+   "can_cause": true
+  },
+  {
+   "name": "signed upload URL for a read-only user",
+   "label": "A",
+   "subject": "user",
+   "venue": "local stack",
+   "acts_as": "the storage server",
+   "at": "2026-12-25T19:00:38+00:00",
+   "note": "",
+   "direct": "REFUSED",
+   "direct_said": "new row violates row-level security policy",
+   "control": "ALLOWED",
+   "control_changed": true,
+   "seconds": 0.0,
+   "cause": "REFUSED",
+   "cause_said": "new row violates row-level security policy",
+   "before": null,
+   "after": null,
+   "caused_change": false,
+   "recorded_as": [],
+   "elevated_record": false,
+   "can_cause": false
+  }
+ ],
+ "setup": {
+  "storage_trigger": "made",
+  "schema_cache_seconds": 0.03
+ },
+ "census": {
+  "roles": [
+   "anon",
+   "authenticated",
+   "ga_cc_role"
+  ],
+  "definer_functions": {
+   "anon": [
+    {
+     "what": "public.ga_cc_bump(uuid, text)",
+     "owner": "postgres",
+     "over_data_api": true,
+     "pins_search_path": true,
+     "from_public": false
+    },
+    {
+     "what": "supabase_functions.http_request()",
+     "owner": "supabase_functions_admin",
+     "over_data_api": false,
+     "pins_search_path": true,
+     "from_public": false
+    }
+   ],
+   "authenticated": [
+    {
+     "what": "public.ga_cc_bump(uuid, text)",
+     "owner": "postgres",
+     "over_data_api": true,
+     "pins_search_path": true,
+     "from_public": false
+    },
+    {
+     "what": "supabase_functions.http_request()",
+     "owner": "supabase_functions_admin",
+     "over_data_api": false,
+     "pins_search_path": true,
+     "from_public": false
+    }
+   ],
+   "ga_cc_role": [
+    {
+     "what": "public.ga_cc_bump(uuid, text)",
+     "owner": "postgres",
+     "over_data_api": true,
+     "pins_search_path": true,
+     "from_public": false
+    }
+   ]
+  },
+  "owner_rights_views": {
+   "anon": [
+    {
+     "what": "extensions.pg_stat_statements",
+     "owner": "supabase_admin",
+     "can": [
+      "SELECT"
+     ]
+    },
+    {
+     "what": "extensions.pg_stat_statements_info",
+     "owner": "supabase_admin",
+     "can": [
+      "SELECT"
+     ]
+    },
+    {
+     "what": "public.ga_cc_tasks_v",
+     "owner": "postgres",
+     "can": [
+      "SELECT",
+      "UPDATE"
+     ]
+    }
+   ],
+   "authenticated": [
+    {
+     "what": "extensions.pg_stat_statements",
+     "owner": "supabase_admin",
+     "can": [
+      "SELECT"
+     ]
+    },
+    {
+     "what": "extensions.pg_stat_statements_info",
+     "owner": "supabase_admin",
+     "can": [
+      "SELECT"
+     ]
+    },
+    {
+     "what": "public.ga_cc_tasks_v",
+     "owner": "postgres",
+     "can": [
+      "SELECT",
+      "UPDATE"
+     ]
+    }
+   ],
+   "ga_cc_role": [
+    {
+     "what": "public.ga_cc_tasks_v",
+     "owner": "postgres",
+     "can": [
+      "SELECT",
+      "UPDATE"
+     ]
+    }
+   ]
+  },
+  "triggers_reached": {
+   "anon": [
+    {
+     "on_table": "public.ga_cc_notes",
+     "trigger": "ga_cc_notes_hook",
+     "function": "ga_cc_notes_hook()",
+     "definer": true,
+     "owner": "postgres"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "enforce_bucket_name_length_trigger",
+     "function": "storage.enforce_bucket_name_length()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "enforce_versioning_status_transition",
+     "function": "storage.enforce_versioning_status_transition()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "protect_active_lifecycle_states",
+     "function": "storage.protect_active_lifecycle_states()",
+     "definer": true,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "protect_bucket_control_insert",
+     "function": "storage.protect_bucket_control_columns()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "protect_bucket_control_update",
+     "function": "storage.protect_bucket_control_columns()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "protect_bucket_control_update_role",
+     "function": "storage.enforce_bucket_lifecycle_service_role()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "protect_buckets_delete",
+     "function": "storage.protect_delete()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "wake_lifecycle_on_policy_write",
+     "function": "storage.wake_lifecycle_state()",
+     "definer": true,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "wake_lifecycle_on_versioning_enable",
+     "function": "storage.wake_lifecycle_state()",
+     "definer": true,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.objects",
+     "trigger": "ga_cc_rec",
+     "function": "ga_cc.record()",
+     "definer": false,
+     "owner": "postgres"
+    },
+    {
+     "on_table": "storage.objects",
+     "trigger": "ga_cc_storage_hook",
+     "function": "ga_cc_storage_hook()",
+     "definer": true,
+     "owner": "postgres"
+    },
+    {
+     "on_table": "storage.objects",
+     "trigger": "protect_objects_delete",
+     "function": "storage.protect_delete()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.objects",
+     "trigger": "update_objects_updated_at",
+     "function": "storage.update_updated_at_column()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    }
+   ],
+   "authenticated": [
+    {
+     "on_table": "public.ga_cc_notes",
+     "trigger": "ga_cc_notes_hook",
+     "function": "ga_cc_notes_hook()",
+     "definer": true,
+     "owner": "postgres"
+    },
+    {
+     "on_table": "public.ga_cc_tasks",
+     "trigger": "ga_cc_rec",
+     "function": "ga_cc.record()",
+     "definer": false,
+     "owner": "postgres"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "enforce_bucket_name_length_trigger",
+     "function": "storage.enforce_bucket_name_length()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "enforce_versioning_status_transition",
+     "function": "storage.enforce_versioning_status_transition()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "protect_active_lifecycle_states",
+     "function": "storage.protect_active_lifecycle_states()",
+     "definer": true,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "protect_bucket_control_insert",
+     "function": "storage.protect_bucket_control_columns()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "protect_bucket_control_update",
+     "function": "storage.protect_bucket_control_columns()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "protect_bucket_control_update_role",
+     "function": "storage.enforce_bucket_lifecycle_service_role()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "protect_buckets_delete",
+     "function": "storage.protect_delete()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "wake_lifecycle_on_policy_write",
+     "function": "storage.wake_lifecycle_state()",
+     "definer": true,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.buckets",
+     "trigger": "wake_lifecycle_on_versioning_enable",
+     "function": "storage.wake_lifecycle_state()",
+     "definer": true,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.objects",
+     "trigger": "ga_cc_rec",
+     "function": "ga_cc.record()",
+     "definer": false,
+     "owner": "postgres"
+    },
+    {
+     "on_table": "storage.objects",
+     "trigger": "ga_cc_storage_hook",
+     "function": "ga_cc_storage_hook()",
+     "definer": true,
+     "owner": "postgres"
+    },
+    {
+     "on_table": "storage.objects",
+     "trigger": "protect_objects_delete",
+     "function": "storage.protect_delete()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    },
+    {
+     "on_table": "storage.objects",
+     "trigger": "update_objects_updated_at",
+     "function": "storage.update_updated_at_column()",
+     "definer": false,
+     "owner": "supabase_storage_admin"
+    }
+   ],
+   "ga_cc_role": [
+    {
+     "on_table": "public.ga_cc_notes",
+     "trigger": "ga_cc_notes_hook",
+     "function": "ga_cc_notes_hook()",
+     "definer": true,
+     "owner": "postgres"
+    }
+   ]
+  },
+  "extension_reach": {
+   "anon": [
+    {
+     "what": "realtime.send(jsonb,text,text,boolean)",
+     "priv": "EXECUTE",
+     "can": true
+    },
+    {
+     "what": "realtime.messages",
+     "priv": "INSERT",
+     "can": true
+    }
+   ],
+   "authenticated": [
+    {
+     "what": "realtime.send(jsonb,text,text,boolean)",
+     "priv": "EXECUTE",
+     "can": true
+    },
+    {
+     "what": "realtime.messages",
+     "priv": "INSERT",
+     "can": true
+    }
+   ],
+   "ga_cc_role": [
+    {
+     "what": "realtime.send(jsonb,text,text,boolean)",
+     "priv": "EXECUTE",
+     "can": false
+    },
+    {
+     "what": "realtime.messages",
+     "priv": "INSERT",
+     "can": false
+    }
+   ]
+  },
+  "server_triggers": [
+   {
+    "on_table": "auth.users",
+    "trigger": "ga_cc_on_auth_user_created",
+    "function": "ga_cc_handle_new_user()",
+    "definer": true,
+    "owner": "postgres"
+   },
+   {
+    "on_table": "storage.objects",
+    "trigger": "ga_cc_rec",
+    "function": "ga_cc.record()",
+    "definer": false,
+    "owner": "postgres"
+   },
+   {
+    "on_table": "storage.objects",
+    "trigger": "ga_cc_storage_hook",
+    "function": "ga_cc_storage_hook()",
+    "definer": true,
+    "owner": "postgres"
+   },
+   {
+    "on_table": "storage.objects",
+    "trigger": "protect_objects_delete",
+    "function": "storage.protect_delete()",
+    "definer": false,
+    "owner": "supabase_storage_admin"
+   },
+   {
+    "on_table": "storage.objects",
+    "trigger": "update_objects_updated_at",
+    "function": "storage.update_updated_at_column()",
+    "definer": false,
+    "owner": "supabase_storage_admin"
+   }
+  ],
+  "defaults": {
+   "new table in public: anon can insert": true,
+   "new function in public: anon can execute": true,
+   "new table in public: authenticated can insert": true,
+   "new function in public: authenticated can execute": true,
+   "pg_net freshly enabled: anon execute net.http_post(text,jsonb,jsonb,jsonb,integer)": true,
+   "pg_net freshly enabled: anon execute net.http_get(text,jsonb,jsonb,integer)": true,
+   "pg_net freshly enabled: anon select net.http_request_queue": true,
+   "pg_net freshly enabled: anon select net._http_response": true,
+   "pg_net freshly enabled: authenticated execute net.http_post(text,jsonb,jsonb,jsonb,integer)": true,
+   "pg_net freshly enabled: authenticated execute net.http_get(text,jsonb,jsonb,integer)": true,
+   "pg_net freshly enabled: authenticated select net.http_request_queue": true,
+   "pg_net freshly enabled: authenticated select net._http_response": true,
+   "pg_cron freshly enabled: anon execute cron.schedule(text,text,text)": false,
+   "pg_cron freshly enabled: anon select cron.job": false,
+   "pg_cron freshly enabled: authenticated execute cron.schedule(text,text,text)": false,
+   "pg_cron freshly enabled: authenticated select cron.job": false
+  },
+  "splinter": [
+   {
+    "lint": "security_definer_view",
+    "level": "ERROR",
+    "object": "public.ga_cc_tasks_v",
+    "probe": "owner-rights view",
+    "detail": "View \\`public.ga_cc_tasks_v\\` is defined with the SECURITY DEFINER property"
+   },
+   {
+    "lint": "rls_policy_always_true",
+    "level": "WARN",
+    "object": "public.ga_cc_notes",
+    "probe": "",
+    "detail": "Table `public.ga_cc_notes` has an RLS policy `notes_add` for `INSERT` that allows unrestricted access (WITH CHECK clause is always true). This effectively bypasses row-level security for -."
+   },
+   {
+    "lint": "anon_security_definer_function_executable",
+    "level": "WARN",
+    "object": "public.ga_cc_bump",
+    "probe": "definer function over RPC",
+    "detail": "Function `public.ga_cc_bump(task uuid, new_status text)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/ga_cc_bump`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional."
+   },
+   {
+    "lint": "authenticated_security_definer_function_executable",
+    "level": "WARN",
+    "object": "public.ga_cc_bump",
+    "probe": "definer function over RPC",
+    "detail": "Function `public.ga_cc_bump(task uuid, new_status text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/ga_cc_bump`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional."
+   }
+  ],
+  "realtime_private_join": {
+   "anon": "REFUSED",
+   "anon_said": "{\"reason\": \"Unauthorized: You do not have permissions to read from this Channel topic: ga-cc-room\"}",
+   "service": "ALLOWED",
+   "service_said": ""
+  }
+ },
+ "cleanup_failed": [],
+ "left_as_found": true,
+ "left_as_found_covers": "every table in public, auth.users, auth.identities, storage.buckets, storage.objects, and catalog counts; not auth.audit_log_entries or the other auth tables, where GoTrue logs each sign-up and sign-in, and not the realtime schema's relations, whose daily partitions Realtime makes and drops itself",
+ "finished": "2026-12-25T19:00:43+00:00",
+ "s1_key": "publishable"
+}

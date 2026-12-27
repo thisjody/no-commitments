@@ -1,0 +1,2 @@
+Vendored unchanged from https://github.com/supabase/splinter at cc529aa9d3eeffd2e64576c7591e60b22abd205c (2026-11-17).
+The SQL behind Supabase's Security Advisor. Licence: see LICENSE (PostgreSQL licence). Run by grant_audit.supabase.splinter.

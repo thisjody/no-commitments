@@ -10,6 +10,7 @@ dependencies = []
 dev = ["pytest>=8", "hypothesis>=6"]
 agent = ["claude-agent-sdk==0.2.189", "anyio>=4"]
 db = ["psycopg[binary]>=3.2"]
+supabase = ["supabase>=2.20", "psycopg[binary]>=3.2", "httpx", "postgrest", "realtime"]  # the last three come with supabase-py; imported directly, so named
 
 [build-system]
 requires = ["hatchling"]
