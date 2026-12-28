@@ -263,6 +263,9 @@ The evidence was produced by: `grant_audit`, `grant_audit.sweep_main`, `grant_au
 
 See VERIFICATION.md.
 
+[injection-dial](https://github.com/thisjody/injection-dial) runs this repo's status agent, pinned at `1e47fb7` and
+unchanged, against a planted instruction turned up one step at a time.
+
 The story behind this repo is on epistemic.sh: [no-commitments](https://epistemic.sh/repos/no-commitments/). It opens from
 [what it can't do](https://epistemic.sh/repos/what-it-cant-do/), which ties this repo to the others.
 
