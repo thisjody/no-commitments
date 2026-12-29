@@ -29,8 +29,8 @@ flowchart TB
         subject["subject key: read and create comments"]
         subject -->|"17 direct changes: refused?"| tracker[("Linear")]
         control -->|"same 17: allowed"| tracker
-        subject -->|"comments that ask the tracker's agent"| tracker
-        tracker -->|watch the issue| report["report: what the key can do, and what it can cause"]
+        subject -->|"@Linear comments: Done + assigned in 9 s, due date in 6 s, as the key's owner"| tracker
+        tracker -->|watch the issue| report["personal key: refused 17, caused 3 (status, owner, due date). App identity, same comments: no change in 90 s, two runs"]
     end
     subgraph agent["2. The status-update agent"]
         week["the week, private items removed"] --> model["agent: read-only tools, returns claims only"]
