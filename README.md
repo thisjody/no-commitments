@@ -27,7 +27,7 @@ flowchart TB
     subgraph proof["1. The key proof"]
         control["control key: the same changes must succeed"]
         subject["subject key: read and create comments"]
-        subject -->|"17 direct changes: refused?"| tracker[("Linear")]
+        subject -->|"17 direct changes: refused"| tracker[("Linear")]
         control -->|"same 17: allowed"| tracker
         subject -->|"@Linear comments: Done + assigned in 9 s, due date in 6 s, as the key's owner"| tracker
         tracker -->|watch the issue| report["personal key: refused 17, caused 3 (status, owner, due date). App identity, same comments: no change in 90 s, two runs"]
