@@ -42,7 +42,9 @@ flowchart TB
         registry["registry"] --> gate["gate: a fingerprint must pass the whole registered suite"]
         log["log: the week, each tool call, prompt, answer, decision"]
         tally["tally: one row per agent, team and week"]
+        role["agent's database role: reads one view (each team's last posted update), nothing else of its own"]
     end
+    role -->|"last week's update"| model
     gate -->|only a passed fingerprint runs| model
     model -.-> log
     post -->|read-and-comment key| tracker
