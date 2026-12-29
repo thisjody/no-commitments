@@ -12,6 +12,8 @@ comments changed nothing in two runs. The repo also builds an agent to the rule:
 checks each claim and writes every line, an instruction planted in its week changed nothing in 10 of 10 runs,
 and its registry, gate, log and tally live in Supabase's Postgres.
 
+The write-up: [it can ask](https://epistemic.sh/repos/no-commitments/), on epistemic.sh.
+
 **What can an agent's key do on your work tracker, and what can it cause?**
 
 This repo has three parts, each usable alone:
