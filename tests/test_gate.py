@@ -395,7 +395,7 @@ def test_any_crash_in_database_or_tracker_ends_with_one_comment_and_one_tally_ro
     flaky.plan = []
     assert P.post(db, flaky, KEY, uid) == "already posted"
     assert len([c for c in t.comments.values() if c["issue"] == issue]) == 1
-    assert tally.absorbed(db, minutes_per_update=20) == [{"agent": runner.NAME, "updates": 1, "items": 4, "minutes_assumed": 20}]
+    assert tally.absorbed(db, minutes_per_update=20) == [{"agent": runner.NAME, "updates": 1, "items": 6, "minutes_assumed": 20}]
 
 
 def test_red_a_crash_at_commit_leaves_neither_posted_nor_counted(tmp_path):
@@ -434,7 +434,8 @@ def test_red_a_crash_at_commit_leaves_neither_posted_nor_counted(tmp_path):
 def test_items_are_counted_once_each():
     db = ready()
     r = go(db, fake_agent(json.dumps(claims(("T-5", "commented", "p4")))))  # T-5 is in two claims
-    assert P.row(db, r["update_id"])["items"] == 4
+    # the tally counts the items the posted update names: the 4 claimed, and T-2 and T-3, which code added (test_coverage)
+    assert P.row(db, r["update_id"])["items"] == 6
 
 
 def test_red_marking_a_waiting_draft_as_edited_does_not_hide_a_change():
