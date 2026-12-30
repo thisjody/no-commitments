@@ -166,3 +166,36 @@ def test_any_flags_leave_the_posted_comment_exactly_as_without_them(flags):
     P.approve(db, r["update_id"], "Ada Okafor", P.sha(row["text"]), issue)
     P.post(db, t, G.KEY, r["update_id"])
     assert [c["body"] for c in t.comments.values() if c["issue"] == issue] == [BASELINE["text"]]
+
+
+# --- after the blind review of the branch diff ---
+def test_red_a_huge_note_is_cut_before_it_is_cleaned(monkeypatch):
+    seen = []
+    real = D.safe
+    monkeypatch.setattr(D, "safe", lambda t: seen.append(len(t)) or real(t))
+    [line] = D.flag_lines(W, parse(ans([dict(FLAG, note="-a" * 100_000)])))
+    assert max(seen) <= D.NOTE_RAW_MAX and line.endswith("...")
+
+
+def test_red_cutting_a_note_cannot_leave_a_link_behind():
+    note = "x" * (D.NOTE_MAX - 7) + "1.2.3.4567 and more"
+    [line] = D.flag_lines(W, parse(ans([dict(FLAG, note=note)])))
+    assert not D.URL_FULL.search(line)
+
+
+def test_red_a_long_item_id_does_not_stretch_the_warning():
+    [line] = D.flag_lines(W, parse(ans([dict(FLAG, item="T" * 5000, note="n" * 5000)])))
+    assert len(line) <= D.LINE_MAX
+
+
+def test_red_a_run_made_before_flags_and_coverage_is_not_reported_as_changed():
+    db = G.ready()
+    r = G.go(db, G.fake_agent(json.dumps({"claims": [c for c in CLAIMS]})))
+    seq = db.one("select max(seq) as n from log where run_id=? and kind='decision'", (r["run_id"],))["n"]
+    payload = json.loads(db.one("select payload from log where run_id=? and seq=?", (r["run_id"], seq))["payload"])
+    old = {"problems": payload["problems"], "text": payload["text"]}  # what a decision looked like before this change
+    db.execute("update log set payload=? where run_id=? and seq=?", (json.dumps(old, sort_keys=True), r["run_id"], seq))
+    back = runlog.rebuild(db, r["run_id"])
+    assert back["rules"] == "earlier" and back["matches_log"] is None and back["matches_draft"] is None
+    fresh = G.ready()
+    assert runlog.rebuild(fresh, G.go(fresh)["run_id"])["rules"] == runlog.RULES
