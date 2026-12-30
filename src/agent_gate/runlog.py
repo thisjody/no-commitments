@@ -55,13 +55,14 @@ def rebuild(db, run_id) -> dict:
            "tool_calls": by.get("tool_call", []), "matches_log": False, "matches_draft": False, "rules": None}
     if not out["complete"]:
         return out  # a run that stopped early: the log says how far it got, and there is nothing to rebuild
-    if by["decision"][-1].get("rules") != RULES:
+    rules = by["input"][0].get("rules")  # written before the agent ran, so the decision row cannot vouch for itself
+    if rules is None:
         # made under the earlier rules (no flags, no coverage lines): this code would rebuild it differently, so it
         # says so instead of reporting a change. Nothing is compared.
         logged = by["decision"][-1]
         out.update(rules="earlier", problems=logged.get("problems"), text=logged.get("text"), matches_log=None, matches_draft=None)
         return out
-    out["rules"] = RULES
+    out["rules"] = rules
     week = from_dict(by["input"][0]["week"])
     problems, d = content_problems(week, by["answer"][0]["text"])
     problems = by["session"][0]["problems"] + problems
@@ -76,5 +77,6 @@ def rebuild(db, run_id) -> dict:
         same = saved["draft_sha"] == sha(text) and (approved_edit or saved["text"] == text)
     flags = flag_lines(week, d) if d is not None else []
     out.update(problems=problems, text=text, flags=flags, matches_draft=same,
-               matches_log=logged.get("problems") == problems and logged.get("text") == text and logged.get("flags", []) == flags)
+               matches_log=(rules == RULES and logged.get("rules") == RULES and logged.get("problems") == problems
+                            and logged.get("text") == text and logged.get("flags") == flags))
     return out

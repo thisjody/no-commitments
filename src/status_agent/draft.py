@@ -29,7 +29,7 @@ MAX_FLAGS = 10
 NOTE_MAX = 200
 NOTE_RAW_MAX = 1000  # cut before cleaning: the link pattern is slow on long, odd text
 ITEM_MAX = 40
-LINE_MAX = 260  # the item id, the kind and the note, as the approver reads them
+LINE_MAX = 300  # the item id, the kind and the note, as the approver reads them (a cleaned note can run a few characters past NOTE_MAX)
 COUNT = {"completed": "{n} completed", "started": "{n} started", "blocked": "{n} blocked", "commented": "{n} discussed"}
 
 
@@ -131,6 +131,7 @@ def safe(text: str) -> str:
     is an instruction. The link pattern is broad on purpose: it also removes things like file names (notes.md).
     Control and format characters (escape sequences, backspace, direction overrides) are dropped: they could make
     the approver's screen show something other than the text being approved. Everything else is carried as written."""
+    text = unicodedata.normalize("NFKC", text)  # look-alikes first: a fullwidth or small at-sign is an "@", a fullwidth dot a "."
     out = "".join(c for c in text if c.isspace() or unicodedata.category(c) not in ("Cc", "Cf"))
     for _ in range(10):  # until nothing changes: removing one thing must not uncover another
         was = out
@@ -147,7 +148,7 @@ def flag_lines(week: Week, draft: Draft) -> list[str]:
     out = []
     for f in draft.flags:
         i = week.item(f.item)
-        where = f"{safe(i.id)[:ITEM_MAX]} ({f.kind})" if i is not None and not i.private else f"an item not in this week ({f.kind})"
+        where = f"{safe(safe(i.id)[:ITEM_MAX])} ({f.kind})" if i is not None and not i.private else f"an item not in this week ({f.kind})"
         note = safe(f.note[:NOTE_RAW_MAX])
         if len(note) > NOTE_MAX:  # cleaned again after the cut: a cut can turn harmless text into something link-shaped
             note = safe(note[:NOTE_MAX]) + "..."

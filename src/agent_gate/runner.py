@@ -58,7 +58,7 @@ def governed_run(db, week, name=NAME, memory=None, agent_fn=A.run, spec_fn=A.spe
     rid = runlog.start(db, name, week.key, fp, now)
     outcome = "failed before a decision"
     try:
-        runlog.write(db, rid, "input", {"week": dump(week), "fingerprint": fp, "registry": reg})
+        runlog.write(db, rid, "input", {"week": dump(week), "fingerprint": fp, "registry": reg, "rules": runlog.RULES})
         try:
             r = agent_fn(week, memory=memory, on_tool=lambda c: runlog.write(db, rid, "tool_call", c), **variant)
         except A.WrongTools as e:
