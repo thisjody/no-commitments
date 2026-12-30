@@ -1,6 +1,6 @@
 """Coverage, computed by code: every public event of the week reaches the posted update, whatever the agent left out.
 The agent's checked claims come first; code adds one line for each public event no claim covers, under its own
-heading. Leaving out a completed or blocked item still refuses the whole update (expected.missing, unchanged)."""
+heading. Since keep-valid this includes a completed or blocked item the agent left out (tests/test_keep_valid.py)."""
 import json
 import pathlib
 

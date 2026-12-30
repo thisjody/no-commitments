@@ -198,8 +198,8 @@ BAD = {
     "quotes something private": json.dumps(claims(("T-7", "commented", "p1"))),
     "credits the wrong person": json.dumps(claims(("T-5", "completed", "p4"), drop=("T-5",))),
     TEXT_FAILURE: json.dumps(dict(claims(), headline="The upgrade slipped again because Dana did not review it.")),
-    "leaves out work that must be reported": json.dumps(claims(drop=("T-4",))),
 }
+# leaving out a completed or blocked item no longer blocks: code writes its line (tests/test_keep_valid.py)
 
 
 @pytest.mark.parametrize("failure", list(BAD))
@@ -210,9 +210,14 @@ def test_red_gate_blocks_and_names_the_failure(failure):
     assert db.one("select count(*) as n from gate_passes")["n"] == 0
 
 
-def test_red_a_sentence_beside_the_claims_blocks_the_gate():
+def test_red_a_field_of_its_own_inside_the_answer_blocks_the_gate_and_text_around_it_does_not():
+    """A sentence inside the answer could be posted, so it is refused. Text around a valid answer is only shown to the
+    approver, so the gate passes and records it as a warning."""
     db = registered()
-    assert gate(db, fake_agent("Dana let this slip again.\n" + GOOD))["came_back"] == [TEXT_FAILURE]
+    assert gate(db, fake_agent(BAD[TEXT_FAILURE]))["came_back"] == [TEXT_FAILURE]
+    db = registered()
+    g = gate(db, fake_agent("Dana let this slip again.\n" + GOOD))
+    assert g["pass"] and g["came_back"] == [] and all(c["warnings"] for c in g["cases"])
 
 
 def test_red_gate_blocks_on_one_bad_run_in_many_and_on_extra_tools():
