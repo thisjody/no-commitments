@@ -7,8 +7,7 @@ import pathlib
 import sys
 
 from .agent import TOOLS, run
-from .draft import BadDraft, check, parse, render
-from .expected import missing
+from .decide import decide
 from .week import load
 
 
@@ -22,21 +21,20 @@ def main(argv=None):
     rep = {"week": n.week, "model": r["spec"]["model"], "tools_held": r["tools_held"], "tool_calls": r["tool_calls"], "raw": r["text"]}
     want = sorted(f"mcp__week__{t}" for t in TOOLS)
     problems = [] if r["tools_held"] == want else [f"tools: the running agent holds {r['tools_held']}, expected exactly {want}"]
-    try:
-        d = parse(r["text"])
-        problems += check(week, d) + missing(week, d)
-        rep["claims"] = [c.__dict__ for c in d.claims]
-        if not problems:
-            rep["rendered"] = render(week, d)
-    except BadDraft as e:
-        problems.append(f"unreadable draft: {e}")
-    rep["problems"] = problems
+    dec = decide(week, r["text"])
+    problems += dec.problems
+    if dec.draft is not None:
+        rep["claims"] = [c.__dict__ for c in dec.draft.claims]
+    if not problems:
+        rep["rendered"] = dec.text
+    rep["problems"], rep["warnings"] = problems, dec.warnings
     out = pathlib.Path(n.out).expanduser()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix(".json").write_text(json.dumps(rep, indent=1))
     print("tools held by the running agent:", r["tools_held"])
     print("tool calls:", [c["name"].split("__")[-1] + (":" + c["input"].get("id", "") if c["input"] else "") for c in r["tool_calls"]])
     print("problems:", problems or "none")
+    print("warnings (never posted):", dec.warnings or "none")
     print(rep.get("rendered", r["text"][:600]))
     return 0 if not problems else 1
 

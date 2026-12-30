@@ -1,4 +1,5 @@
-"""What a complete update must contain: every public thing that was completed or blocked this week."""
+"""Every public thing that was completed or blocked this week and that the draft's claims leave out. Since keep-valid
+this refuses nothing: code writes those lines itself (draft.uncovered). It stays as a measure of the agent."""
 from .draft import Draft
 from .week import Week
 

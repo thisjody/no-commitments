@@ -79,6 +79,20 @@ def flags_for(db, uid):
     return list(json.loads(d["payload"]).get("flags", [])) if d else []
 
 
+def warnings_for(db, uid):
+    """Everything the approver is warned of for the run that made this draft (see status_agent.decide): the flags, the
+    count of malformed flags dropped and the text the agent wrote around its answer, in the safe form the run logged.
+    A run logged before these warnings existed shows its flags only. Never part of the update."""
+    r = row(db, uid)
+    if not r["run_id"]:
+        return []
+    d = db.one("select payload from log where run_id=? and kind='decision' order by seq desc limit 1", (r["run_id"],))
+    if not d:
+        return []
+    p = json.loads(d["payload"])
+    return list(p.get("warnings", p.get("flags", [])))
+
+
 def approvers(db, agent):
     r = db.one("select human_gate from agents where name=?", (agent,))
     return json.loads(r["human_gate"]) if r else []

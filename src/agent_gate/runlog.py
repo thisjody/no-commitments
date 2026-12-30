@@ -9,13 +9,14 @@ import json
 import time
 import uuid
 
-from status_agent.draft import BadDraft, check, flag_lines, parse, render
-from status_agent.expected import missing
+from status_agent.decide import decide
 from status_agent.post import seal, sha
 from status_agent.week import from_dict
 
 
-RULES = 2  # 2: flags beside the claims, and coverage lines written by code. Decisions written before carry no "rules".
+RULES = 3  # 2: flags beside the claims, and coverage lines written by code. 3: a valid answer is kept (text around it
+# and malformed flags become warnings; left-out completed or blocked items are written by code). Decisions written
+# before 2 carry no "rules"; anything not made under these rules is rebuilt as "earlier".
 
 
 def start(db, agent, week_key, fingerprint, now=time.time):
@@ -38,12 +39,9 @@ def read(db, run_id):
 
 
 def content_problems(week, answer):
-    """(problems, draft or None) from the agent's answer alone."""
-    try:
-        d = parse(answer)
-    except BadDraft as e:
-        return [str(e)], None
-    return check(week, d) + missing(week, d), d
+    """(problems, decision) from the agent's answer alone (see status_agent.decide)."""
+    dec = decide(week, answer)
+    return dec.problems, dec
 
 
 def rebuild(db, run_id) -> dict:
@@ -56,17 +54,17 @@ def rebuild(db, run_id) -> dict:
     if not out["complete"]:
         return out  # a run that stopped early: the log says how far it got, and there is nothing to rebuild
     rules = by["input"][0].get("rules")  # written before the agent ran, so the decision row cannot vouch for itself
-    if rules is None:
-        # made under the earlier rules (no flags, no coverage lines): this code would rebuild it differently, so it
-        # says so instead of reporting a change. Nothing is compared.
+    if rules != RULES:
+        # made under earlier rules (none recorded: before flags and coverage; 2: before keep-valid): this code would
+        # rebuild it differently, so it says so instead of reporting a change. Nothing is compared.
         logged = by["decision"][-1]
         out.update(rules="earlier", problems=logged.get("problems"), text=logged.get("text"), matches_log=None, matches_draft=None)
         return out
     out["rules"] = rules
     week = from_dict(by["input"][0]["week"])
-    problems, d = content_problems(week, by["answer"][0]["text"])
+    problems, dec = content_problems(week, by["answer"][0]["text"])
     problems = by["session"][0]["problems"] + problems
-    text = render(week, d) if d is not None and not problems else None
+    text = dec.text if not problems else None
     logged = by["decision"][-1]
     saved = db.one("select text, draft_sha, edited, state, approved_by, issue, comment_id, approved_sha from updates where run_id=?", (run_id,))
     if saved is None or text is None:
@@ -75,8 +73,8 @@ def rebuild(db, run_id) -> dict:
         approved_edit = (bool(saved["edited"]) and saved["state"] != "drafted"
                          and seal(saved["text"], saved["approved_by"], saved["issue"], saved["comment_id"]) == saved["approved_sha"])
         same = saved["draft_sha"] == sha(text) and (approved_edit or saved["text"] == text)
-    flags = flag_lines(week, d) if d is not None else []
-    out.update(problems=problems, text=text, flags=flags, matches_draft=same,
-               matches_log=(rules == RULES and logged.get("rules") == RULES and logged.get("problems") == problems
-                            and logged.get("text") == text and logged.get("flags") == flags))
+    out.update(problems=problems, text=text, flags=dec.flags, matches_draft=same,
+               matches_log=(logged.get("rules") == RULES and logged.get("problems") == problems and logged.get("text") == text
+                            and logged.get("flags") == dec.flags and logged.get("dropped") == dec.dropped
+                            and logged.get("around") == dec.around and logged.get("warnings") == dec.warnings))
     return out

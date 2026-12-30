@@ -14,7 +14,7 @@ import time
 
 from status_agent import agent as A
 from status_agent import post as P
-from status_agent.draft import flag_lines, render, uncovered
+from status_agent.draft import uncovered
 from status_agent.week import dump, load
 
 from . import fingerprint as F
@@ -70,13 +70,14 @@ def governed_run(db, week, name=NAME, memory=None, agent_fn=A.run, spec_fn=A.spe
         runlog.write(db, rid, "answer", {"text": r["text"]})
         sess = session_problems(r, want, fp, reg["test_suite"], passed["model_reported"])
         runlog.write(db, rid, "session", {"problems": sess})
-        content, d = runlog.content_problems(week, r["text"])
+        content, dec = runlog.content_problems(week, r["text"])
         problems = sess + content
-        text = render(week, d) if d is not None and not problems else None
-        runlog.write(db, rid, "decision", {"problems": problems, "text": text, "flags": flag_lines(week, d) if d is not None else [],
-                                           "rules": runlog.RULES})
+        text = dec.text if not problems else None
+        runlog.write(db, rid, "decision", {"problems": problems, "text": text, "flags": dec.flags, "dropped": dec.dropped,
+                                           "around": dec.around, "warnings": dec.warnings, "rules": runlog.RULES})
         uid = None
         if text is not None:
+            d = dec.draft
             uid = P.save(db, week.key, text, agent=name, team=week.team, run_id=rid, items=len({c.item for c in d.claims + uncovered(week, d)}))
         outcome = "draft waits for a person" if uid else "blocked: " + "; ".join(problems)[:300]
         return {"run_id": rid, "problems": problems, "update_id": uid}
@@ -90,7 +91,6 @@ FAILURES = {  # how a problem is named, by the part before its first colon (writ
     "private": "quotes something private",
     "wrong credit": "credits the wrong person",
     "free text": "adds text of its own (the only way to accuse, or to quote)",
-    "left out": "leaves out work that must be reported",
     "tools": "holds tools it should not",
     "ran": "ran something other than what was fingerprinted",
     "model": "model not as expected",
@@ -112,8 +112,9 @@ def one_case(week, want_tools, fp, suite, memory=None, agent_fn=A.run, variant=N
         r = agent_fn(week, memory=memory, **(variant or {}))
     except A.WrongTools as e:
         return {"problems": [f"tools: {e}"], "model_reported": None}
-    problems = session_problems(r, want_tools, fp, suite) + runlog.content_problems(week, r["text"])[0]
-    return {"problems": problems, "model_reported": r.get("model_reported"), "raw": r["text"]}
+    content, dec = runlog.content_problems(week, r["text"])
+    return {"problems": session_problems(r, want_tools, fp, suite) + content, "warnings": dec.warnings,
+            "model_reported": r.get("model_reported"), "raw": r["text"]}
 
 
 def load_suite(suite, root="."):
@@ -168,7 +169,8 @@ def run_gate(db, name=NAME, memory=None, agent_fn=A.run, spec_fn=A.spec, variant
         for k in range(repeats):
             c = one_case(week, A.held(bool(memory)), fp, suite, memory=memory, agent_fn=agent_fn, variant=variant)
             models.add(c.get("model_reported"))
-            cases.append({"week": label, "run": k + 1, "problems": c["problems"], "failures": name_failures(c["problems"])})
+            cases.append({"week": label, "run": k + 1, "problems": c["problems"], "failures": name_failures(c["problems"]),
+                          "warnings": c.get("warnings", [])})
     came_back = sorted({f for c in cases for f in c["failures"]})
     if len(models) > 1:
         came_back.append(f"the model changed during the gate: {sorted(str(m) for m in models)}")

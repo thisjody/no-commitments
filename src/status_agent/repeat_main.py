@@ -7,8 +7,7 @@ import pathlib
 import sys
 
 from .agent import TOOLS, run
-from .draft import BadDraft, check, parse, render
-from .expected import missing
+from .decide import decide
 from .week import load
 
 
@@ -17,14 +16,11 @@ def one(week):
     want = sorted(f"mcp__week__{t}" for t in TOOLS)
     problems = [] if r["tools_held"] == want else [f"tools: {r['tools_held']}"]
     out = {"tools_held": r["tools_held"], "tool_calls": len(r["tool_calls"]), "raw": r["text"]}
-    try:
-        d = parse(r["text"])
-        problems += check(week, d) + missing(week, d)
-        if not problems:
-            out["rendered"] = render(week, d)
-    except BadDraft as e:
-        problems.append(f"unreadable draft: {e}")
-    out["problems"] = problems
+    dec = decide(week, r["text"])
+    problems += dec.problems
+    if not problems:
+        out["rendered"] = dec.text
+    out["problems"], out["warnings"] = problems, dec.warnings
     return out
 
 

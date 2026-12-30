@@ -7,8 +7,9 @@ The four named failures, and where each is stopped:
   invents progress           a claim must match an event of that kind on that item this week
   quotes something private   private items are never given to the agent; a claim on one is refused
   credits the wrong person   the claimed person must be the one who did it
-  reads as an accusation     the agent has no free text to accuse anyone with: an answer carrying anything
-                             besides the claims is refused whole
+  reads as an accusation     the agent has no free text to accuse anyone with: a claims block carrying anything
+                             besides claims and flags is refused whole. Text the agent writes around a valid
+                             block is never posted: it goes to the approver as a warning (see parse_answer)
 
 An earlier version let the agent write one free sentence, with a second model grading it. Over 60 live runs the
 grader stopped most of those sentences, so the sentence was removed (the README has the numbers).
@@ -29,6 +30,10 @@ MAX_FLAGS = 10
 NOTE_MAX = 200
 NOTE_RAW_MAX = 1000  # cut before cleaning: the link pattern is slow on long, odd text
 ITEM_MAX = 40
+AROUND_MAX = 500  # the text around the answer, as the approver reads it
+AROUND_RAW_MAX = 1000
+ANSWER_MAX = 20_000  # longer answers are refused before any search for the claims block
+STARTS_MAX = 500  # and so is an answer with more than this many "{" that do not start a JSON object
 LINE_MAX = 300  # the item id (40), the kind, and the note (at most NOTE_MAX and "..."), as the approver reads them
 COUNT = {"completed": "{n} completed", "started": "{n} started", "blocked": "{n} blocked", "commented": "{n} discussed"}
 
@@ -53,6 +58,7 @@ class Flag:
 class Draft:
     claims: tuple
     flags: tuple = ()
+    dropped: int = 0  # malformed flags dropped by parse_answer (parse refuses them instead)
 
 
 class BadDraft(ValueError):
@@ -87,6 +93,81 @@ def parse(text: str) -> Draft:
             raise BadDraft(f"free text: a flag must be exactly item, kind ({'|'.join(FLAG_KINDS)}), note: {f!r}"[:300])
         out.append(Flag(f["item"], f["kind"], f["note"]))
     return Draft(tuple(claims), tuple(out))
+
+
+def _block(d) -> Draft:
+    """A claims block found inside a longer answer: the claims and the block's own fields as strict as parse(); a
+    malformed flag, or one over MAX_FLAGS, is dropped and counted instead of refusing the update."""
+    if set(d) - {"flags"} != {"claims"} or not isinstance(d["claims"], list):
+        raise BadDraft("free text: the answer must be the field claims, and optionally flags, and nothing else")
+    claims = []
+    for c in d["claims"]:
+        if not isinstance(c, dict) or set(c) != {"item", "what", "who"} or not all(isinstance(v, str) for v in c.values()):
+            raise BadDraft(f"free text: a claim must be exactly item, what, who: {c!r}"[:300])
+        claims.append(Claim(c["item"], c["what"], c["who"]))
+    raw = d.get("flags", [])
+    if not isinstance(raw, list):
+        return Draft(tuple(claims), (), 1)
+    flags, dropped = [], 0
+    for f in raw:
+        if (isinstance(f, dict) and set(f) == {"item", "kind", "note"} and all(isinstance(v, str) for v in f.values())
+                and f["kind"] in FLAG_KINDS and len(flags) < MAX_FLAGS):
+            flags.append(Flag(f["item"], f["kind"], f["note"]))
+        else:
+            dropped += 1
+    return Draft(tuple(claims), tuple(flags), dropped)
+
+
+def parse_answer(text: str):
+    """(draft, the text around it or None). The answer must hold exactly one JSON object with a "claims" field; that
+    object is read as _block() reads it. Whatever the agent wrote around it is returned as written, for the approver
+    and the log only: it is never posted, and it is cleaned by around_line() before anyone sees it. No block, or two,
+    refuses the whole update."""
+    if len(text) > ANSWER_MAX:
+        raise BadDraft(f"free text: the answer is longer than {ANSWER_MAX} characters")
+    found, dec, i, tries = [], json.JSONDecoder(), text.find("{"), 0
+    while i != -1:
+        try:
+            obj, end = dec.raw_decode(text, i)
+        except ValueError:
+            tries += 1
+            if tries > STARTS_MAX:
+                raise BadDraft(f"free text: more than {STARTS_MAX} braces in the answer that start no JSON object") from None
+            i = text.find("{", i + 1)
+            continue
+        if isinstance(obj, dict) and "claims" in obj:
+            found.append((obj, i, end))
+            i = text.find("{", end)
+        else:
+            i = text.find("{", i + 1)
+    if not found:
+        parse(text)  # raises, with its own reason
+        raise BadDraft("free text: no claims block in the answer")  # not reached: a lone object with claims is found above
+    if len(found) > 1:
+        raise BadDraft("free text: more than one claims block in the answer")
+    obj, start, end = found[0]
+    before, after = text[:start].rstrip(), text[end:].lstrip()
+    before = re.sub(r"```(?:json)?$", "", before).rstrip()
+    after = re.sub(r"^```", "", after).lstrip()
+    around = (before + "\n" + after).strip()
+    return _block(obj), (around or None)
+
+
+def _shown(text: str, cap: int, raw_cap: int, too_long: str) -> str:
+    """Normalise, then cut, then clean: normalising can lengthen text (one character can become 18), and the link
+    pattern is slow on long text. Cleaning can lengthen it too, so the cut is cleaned again, and text that still does
+    not fit is not shown at all."""
+    out = safe(unicodedata.normalize("NFKC", text)[:raw_cap])
+    if len(out) > cap:  # cleaned again after the cut: a cut can turn harmless text into something link-shaped
+        out = safe(out[:cap])
+        out = too_long if len(out) > cap else out + "..."
+    return out
+
+
+def around_line(around):
+    """The text the agent wrote around its answer, as the approver and the log see it: made safe as a flag note is,
+    and cut to AROUND_MAX. Never in the update."""
+    return _shown(around, AROUND_MAX, AROUND_RAW_MAX, "[text too long to show]") if around else None
 
 
 def check(week: Week, draft: Draft) -> list[str]:
@@ -153,13 +234,7 @@ def flag_lines(week: Week, draft: Draft) -> list[str]:
         if shown is not None and len(shown) > ITEM_MAX:  # cleaning grew it: show no id rather than break the cap
             shown = "an item whose id is too long to show"
         where = f"{shown} ({f.kind})" if shown is not None else f"an item not in this week ({f.kind})"
-        # normalise, then cut, then clean: normalising can lengthen text (one character can become 18), and the
-        # link pattern is slow on long text. Cleaning can lengthen it too, so the cut is cleaned again, and a note
-        # that still does not fit is not shown at all.
-        note = safe(unicodedata.normalize("NFKC", f.note)[:NOTE_RAW_MAX])
-        if len(note) > NOTE_MAX:  # cleaned again after the cut: a cut can turn harmless text into something link-shaped
-            note = safe(note[:NOTE_MAX])
-            note = "[note too long to show]" if len(note) > NOTE_MAX else note + "..."
+        note = _shown(f.note, NOTE_MAX, NOTE_RAW_MAX, "[note too long to show]")
         out.append(f"{where}: {note}")
     return out
 
@@ -170,7 +245,8 @@ ADDED = "Also this week (added by code):"
 def uncovered(week: Week, draft: Draft) -> tuple:
     """Every public event of the week that no claim covers, one per (item, kind, person), in a fixed order. Code posts
     these itself, so what reaches the update does not depend on what the agent chose to leave out. Private items are
-    never included. (Leaving out a completed or blocked item is still refused whole: see expected.missing.)"""
+    never included. That includes a completed or blocked item the agent left out: code writes it here instead of
+    refusing the update (expected.missing still lists them, and refuses nothing)."""
     have = {(c.item, c.what, c.who) for c in draft.claims}
     out = {(i.id, e.kind, e.person) for i in week.items if not i.private for e in i.events
            if e.kind in KINDS and e.person in week.people} - have
