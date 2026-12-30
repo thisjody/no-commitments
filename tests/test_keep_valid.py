@@ -190,3 +190,41 @@ def test_the_posted_text_is_built_only_from_checked_claims_and_code_added_lines(
         allowed = {D.SENTENCE[e.kind].format(title=D.safe(i.title), id=D.safe(i.id), who=D.safe(W.people[e.person]))
                    for i in W.items if not i.private for e in i.events}
         assert all(x[2:] in allowed for x in d.text.splitlines() if x.startswith("- "))
+
+
+# --- from the blind review of 2b7ef72 (Glaucus) ---
+def test_red_the_decision_code_is_in_the_fingerprint(monkeypatch):
+    """decide() is the decision for the runner, the gate and the rebuild: a change to it must need a new gate pass."""
+    import pathlib
+    from status_agent import agent as A
+    before = A.code_sha()
+    real = pathlib.Path.read_bytes
+    monkeypatch.setattr(pathlib.Path, "read_bytes", lambda self: real(self) + (b"# changed" if self.name == "decide.py" else b""))
+    assert A.code_sha() != before
+
+
+def test_red_deeply_nested_json_is_refused_not_a_crash():
+    deep = '{"a":' * 3000 + "\n" + BODY
+    d = decide(W, deep)
+    assert d.problems and d.text is None
+    db = G.ready()
+    r = G.go(db, G.fake_agent(deep))
+    assert r["problems"] and r["update_id"] is None
+    assert runlog.rebuild(db, r["run_id"])["complete"]
+
+
+NOISE = st.lists(st.sampled_from(['{', '}', '[', ']', '"', ',', ':', '{"a": ', '{"answer": ', '{"claims": [', '{"claims": "x"}',
+                                  '{"flags": []}', '```json', '```', 'SENTINEL', ' ', '\n']), max_size=10).map("".join)
+
+
+@settings(max_examples=150, deadline=None, suppress_health_check=[HealthCheck.too_slow])
+@given(before=NOISE, after=NOISE, pick=PICK, flags=JUNK_FLAGS)
+def test_braces_wrappers_and_partial_blocks_around_the_answer_never_reach_the_posted_text(before, after, pick, flags):
+    """With JSON-shaped noise around the answer (wrapper objects, stray braces, partial or second claims blocks), the
+    update is either refused or exactly the text of the same claims alone."""
+    claims = [CLAIMS[i] for i in sorted(pick)]
+    d = decide(W, before + json.dumps({"claims": claims, "flags": flags}) + after)
+    bare = decide(W, json.dumps({"claims": claims}))
+    assert d.text in (None, bare.text)
+    if d.text is not None:
+        assert "SENTINEL" not in d.text
