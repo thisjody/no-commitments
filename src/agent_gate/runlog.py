@@ -15,6 +15,9 @@ from status_agent.post import seal, sha
 from status_agent.week import from_dict
 
 
+RULES = 2  # 2: flags beside the claims, and coverage lines written by code. Decisions written before carry no "rules".
+
+
 def start(db, agent, week_key, fingerprint, now=time.time):
     rid = str(uuid.uuid4())
     db.execute("insert into runs(id, agent, week, fingerprint, started_at) values(?,?,?,?,?)", (rid, agent, week_key, fingerprint, now()))
@@ -49,9 +52,16 @@ def rebuild(db, run_id) -> dict:
     for kind, p in read(db, run_id):
         by.setdefault(kind, []).append(p)
     out = {"complete": all(k in by for k in ("input", "answer", "session", "decision")), "problems": None, "text": None,
-           "tool_calls": by.get("tool_call", []), "matches_log": False, "matches_draft": False}
+           "tool_calls": by.get("tool_call", []), "matches_log": False, "matches_draft": False, "rules": None}
     if not out["complete"]:
         return out  # a run that stopped early: the log says how far it got, and there is nothing to rebuild
+    if by["decision"][-1].get("rules") != RULES:
+        # made under the earlier rules (no flags, no coverage lines): this code would rebuild it differently, so it
+        # says so instead of reporting a change. Nothing is compared.
+        logged = by["decision"][-1]
+        out.update(rules="earlier", problems=logged.get("problems"), text=logged.get("text"), matches_log=None, matches_draft=None)
+        return out
+    out["rules"] = RULES
     week = from_dict(by["input"][0]["week"])
     problems, d = content_problems(week, by["answer"][0]["text"])
     problems = by["session"][0]["problems"] + problems

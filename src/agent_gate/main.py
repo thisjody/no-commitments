@@ -76,7 +76,7 @@ def main(argv=None):
             return 0 if r["update_id"] else 1
         elif n.cmd == "rebuild":
             r = runlog.rebuild(db, n.run_id)
-            print(json.dumps({k: r[k] for k in ("complete", "matches_log", "matches_draft", "problems", "text")}, indent=1))
+            print(json.dumps({k: r[k] for k in ("complete", "rules", "matches_log", "matches_draft", "problems", "text")}, indent=1))
             return 0 if r["matches_log"] and r["matches_draft"] else 1
         else:
             print(json.dumps(tally.absorbed(db, n.minutes), indent=1))

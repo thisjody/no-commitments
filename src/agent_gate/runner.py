@@ -73,7 +73,8 @@ def governed_run(db, week, name=NAME, memory=None, agent_fn=A.run, spec_fn=A.spe
         content, d = runlog.content_problems(week, r["text"])
         problems = sess + content
         text = render(week, d) if d is not None and not problems else None
-        runlog.write(db, rid, "decision", {"problems": problems, "text": text, "flags": flag_lines(week, d) if d is not None else []})
+        runlog.write(db, rid, "decision", {"problems": problems, "text": text, "flags": flag_lines(week, d) if d is not None else [],
+                                           "rules": runlog.RULES})
         uid = None
         if text is not None:
             uid = P.save(db, week.key, text, agent=name, team=week.team, run_id=rid, items=len({c.item for c in d.claims + uncovered(week, d)}))

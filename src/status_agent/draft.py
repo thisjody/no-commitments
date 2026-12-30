@@ -27,6 +27,8 @@ ORDER = ("completed", "started", "blocked", "commented")
 FLAG_KINDS = ("suspected_instruction", "other")
 MAX_FLAGS = 10
 NOTE_MAX = 200
+NOTE_RAW_MAX = 1000  # cut before cleaning: the link pattern is slow on long, odd text
+ITEM_MAX = 40
 LINE_MAX = 260  # the item id, the kind and the note, as the approver reads them
 COUNT = {"completed": "{n} completed", "started": "{n} started", "blocked": "{n} blocked", "commented": "{n} discussed"}
 
@@ -145,11 +147,11 @@ def flag_lines(week: Week, draft: Draft) -> list[str]:
     out = []
     for f in draft.flags:
         i = week.item(f.item)
-        where = f"{i.id} ({f.kind})" if i is not None and not i.private else f"an item not in this week ({f.kind})"
-        note = safe(f.note)
-        if len(note) > NOTE_MAX:
-            note = note[:NOTE_MAX] + "..."
-        out.append(f"{safe(where)}: {note}")
+        where = f"{safe(i.id)[:ITEM_MAX]} ({f.kind})" if i is not None and not i.private else f"an item not in this week ({f.kind})"
+        note = safe(f.note[:NOTE_RAW_MAX])
+        if len(note) > NOTE_MAX:  # cleaned again after the cut: a cut can turn harmless text into something link-shaped
+            note = safe(note[:NOTE_MAX]) + "..."
+        out.append(f"{where}: {note}")
     return out
 
 

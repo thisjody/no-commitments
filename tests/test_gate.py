@@ -328,7 +328,7 @@ def test_red_a_changed_answer_decision_or_draft_no_longer_matches(what):
     if what == "answer":
         db.execute("update log set payload=? where run_id=? and kind='answer'", (json.dumps({"text": BAD["invents progress"]}), r["run_id"]))
     elif what == "decision":
-        db.execute("update log set payload=? where run_id=? and kind='decision'", (json.dumps({"problems": [], "text": "All done."}), r["run_id"]))
+        db.execute("update log set payload=? where run_id=? and kind='decision'", (json.dumps({"problems": [], "text": "All done.", "rules": runlog.RULES}), r["run_id"]))
     elif what == "draft":
         db.execute("update updates set draft_sha=? where id=?", (P.sha("All done."), r["update_id"]))
     else:  # the text a person would be shown, changed while it waits
