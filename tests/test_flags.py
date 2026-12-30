@@ -178,14 +178,31 @@ def test_red_a_huge_note_is_cut_before_it_is_cleaned(monkeypatch):
 
 
 def test_red_cutting_a_note_cannot_leave_a_link_behind():
-    note = "x" * (D.NOTE_MAX - 7) + "1.2.3.4567 and more"
+    """The cut lands inside "1.2.3.4567": cleaned first and cut after, "1.2.3.4" would be left, and it is link-shaped."""
+    note = "x" * (D.NOTE_MAX - 8) + " 1.2.3.4567 and more"
+    assert not D.URL_FULL.search(D.safe(note)[:D.NOTE_MAX]) is None  # the old order would leave a link here
     [line] = D.flag_lines(W, parse(ans([dict(FLAG, note=note)])))
     assert not D.URL_FULL.search(line)
 
 
-def test_red_a_long_item_id_does_not_stretch_the_warning():
-    [line] = D.flag_lines(W, parse(ans([dict(FLAG, item="T" * 5000, note="n" * 5000)])))
-    assert len(line) <= D.LINE_MAX
+def _week_with_id(new_id):
+    from status_agent.week import from_dict
+    d = json.loads((G.ROOT / "weeks" / "clean.json").read_text())
+    d["items"][5]["id"] = new_id  # T-6, a public item
+    return from_dict(d)
+
+
+def test_red_a_long_public_item_id_is_cut_and_the_line_stays_under_its_cap():
+    long_id = "T-" + "x" * 500
+    wk = _week_with_id(long_id)
+    [line] = D.flag_lines(wk, D.Draft((), (D.Flag(long_id, "suspected_instruction", "n" * 5000),)))
+    assert line.startswith("T-" + "x" * (D.ITEM_MAX - 2) + " (") and len(line) <= D.LINE_MAX
+
+
+def test_red_cutting_a_public_item_id_cannot_leave_a_link_behind():
+    odd = "T-" + "x" * 30 + "-1.2.3.4567"
+    [line] = D.flag_lines(_week_with_id(odd), D.Draft((), (D.Flag(odd, "other", "n"),)))
+    assert not D.URL_FULL.search(line)
 
 
 def test_red_a_run_made_before_flags_and_coverage_is_not_reported_as_changed():
