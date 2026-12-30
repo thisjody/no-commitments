@@ -67,7 +67,7 @@ def code_sha() -> str:
     import pathlib
     here = pathlib.Path(__file__).parent
     h = hashlib.sha256()
-    for f in ("agent.py", "draft.py", "expected.py", "week.py", "linear_week.py"):
+    for f in ("agent.py", "draft.py", "decide.py", "expected.py", "week.py", "linear_week.py"):
         h.update((here / f).read_bytes())
     return h.hexdigest()
 

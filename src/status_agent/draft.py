@@ -129,6 +129,8 @@ def parse_answer(text: str):
     while i != -1:
         try:
             obj, end = dec.raw_decode(text, i)
+        except RecursionError:  # nesting deeper than the decoder can follow: refused, never a crash
+            raise BadDraft("free text: the answer nests too deep to read") from None
         except ValueError:
             tries += 1
             if tries > STARTS_MAX:
