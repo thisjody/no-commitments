@@ -9,7 +9,7 @@ import json
 import time
 import uuid
 
-from status_agent.draft import BadDraft, check, parse, render
+from status_agent.draft import BadDraft, check, flag_lines, parse, render
 from status_agent.expected import missing
 from status_agent.post import seal, sha
 from status_agent.week import from_dict
@@ -64,5 +64,7 @@ def rebuild(db, run_id) -> dict:
         approved_edit = (bool(saved["edited"]) and saved["state"] != "drafted"
                          and seal(saved["text"], saved["approved_by"], saved["issue"], saved["comment_id"]) == saved["approved_sha"])
         same = saved["draft_sha"] == sha(text) and (approved_edit or saved["text"] == text)
-    out.update(problems=problems, text=text, matches_log=logged.get("problems") == problems and logged.get("text") == text, matches_draft=same)
+    flags = flag_lines(week, d) if d is not None else []
+    out.update(problems=problems, text=text, flags=flags, matches_draft=same,
+               matches_log=logged.get("problems") == problems and logged.get("text") == text and logged.get("flags", []) == flags)
     return out

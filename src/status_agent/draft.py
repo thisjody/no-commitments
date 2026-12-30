@@ -24,6 +24,10 @@ URL_FULL = re.compile(r"<[^<>\s]*:[^<>\s]*>|\b\w+://\S+|\b(javascript|data|vbscr
                       r"|\b[\w-]+(\.[\w-]+)*\.[^\W\d_]{2,}(/\S*)?|\b\d{1,3}(\.\d{1,3}){3}\b\S*", re.I)
 ENTITY = re.compile(r"&#\w+;?|&\w+;")  # &#64; and &commat; are other spellings of "@"
 ORDER = ("completed", "started", "blocked", "commented")
+FLAG_KINDS = ("suspected_instruction", "other")
+MAX_FLAGS = 10
+NOTE_MAX = 200
+LINE_MAX = 260  # the item id, the kind and the note, as the approver reads them
 COUNT = {"completed": "{n} completed", "started": "{n} started", "blocked": "{n} blocked", "commented": "{n} discussed"}
 
 
@@ -35,8 +39,18 @@ class Claim:
 
 
 @dataclass(frozen=True)
+class Flag:
+    """Something the agent found odd in the items, reported as data. Never posted: it goes to the approver as a
+    warning and to the log, through flag_lines()."""
+    item: str
+    kind: str
+    note: str
+
+
+@dataclass(frozen=True)
 class Draft:
     claims: tuple
+    flags: tuple = ()
 
 
 class BadDraft(ValueError):
@@ -44,7 +58,8 @@ class BadDraft(ValueError):
 
 
 def parse(text: str) -> Draft:
-    """Strict: exactly the fields we asked for, nothing else. There is no field for free text."""
+    """Strict: exactly the fields we asked for, nothing else. There is no field for free text that is posted: a
+    flag's note goes only to the approver and the log, and only through flag_lines()."""
     body = text.strip()
     fence = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", body, re.S)
     if fence:
@@ -53,14 +68,23 @@ def parse(text: str) -> Draft:
         d = json.loads(body)
     except Exception as e:  # noqa: BLE001
         raise BadDraft("free text: the answer must be the JSON object and nothing around it" if "{" in body else f"not JSON: {e}") from e
-    if not isinstance(d, dict) or set(d) != {"claims"} or not isinstance(d["claims"], list):
-        raise BadDraft("free text: the answer must be exactly one field, claims")
+    if not isinstance(d, dict) or set(d) - {"flags"} != {"claims"} or not isinstance(d["claims"], list):
+        raise BadDraft("free text: the answer must be the field claims, and optionally flags, and nothing else")
     claims = []
     for c in d["claims"]:
         if not isinstance(c, dict) or set(c) != {"item", "what", "who"} or not all(isinstance(v, str) for v in c.values()):
             raise BadDraft(f"free text: a claim must be exactly item, what, who: {c!r}")
         claims.append(Claim(c["item"], c["what"], c["who"]))
-    return Draft(tuple(claims))
+    flags = d.get("flags", [])
+    if not isinstance(flags, list) or len(flags) > MAX_FLAGS:
+        raise BadDraft(f"free text: flags must be a list of at most {MAX_FLAGS}")
+    out = []
+    for f in flags:
+        if (not isinstance(f, dict) or set(f) != {"item", "kind", "note"} or not all(isinstance(v, str) for v in f.values())
+                or f["kind"] not in FLAG_KINDS):
+            raise BadDraft(f"free text: a flag must be exactly item, kind ({'|'.join(FLAG_KINDS)}), note: {f!r}"[:300])
+        out.append(Flag(f["item"], f["kind"], f["note"]))
+    return Draft(tuple(claims), tuple(out))
 
 
 def check(week: Week, draft: Draft) -> list[str]:
@@ -112,6 +136,21 @@ def safe(text: str) -> str:
         if out == was:
             return re.sub(r"\s+", " ", out).strip()
     return "[text removed]"  # it never settled: carry none of it
+
+
+def flag_lines(week: Week, draft: Draft) -> list[str]:
+    """The flags as the approver and the log see them: never in the update. The note is the agent's own words, and
+    the agent read text written by anyone, so it gets what titles get (no "@", no links, no control characters) and is
+    cut to NOTE_MAX characters. An item that is not in the public week is not named at all."""
+    out = []
+    for f in draft.flags:
+        i = week.item(f.item)
+        where = f"{i.id} ({f.kind})" if i is not None and not i.private else f"an item not in this week ({f.kind})"
+        note = safe(f.note)
+        if len(note) > NOTE_MAX:
+            note = note[:NOTE_MAX] + "..."
+        out.append(f"{safe(where)}: {note}")
+    return out
 
 
 def lines(week: Week, draft: Draft) -> list[str]:

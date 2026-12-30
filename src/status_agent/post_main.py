@@ -39,6 +39,12 @@ def main(argv=None):
             cur = P.row(db, n.id)
             shown = cur["text"]
             edited = pathlib.Path(n.text_file).read_text().strip() if n.text_file else None
+            flags = P.flags_for(db, n.id)
+            if flags:
+                print("WARNING: the agent flagged something in this week's items. This is not part of the update and is never posted:")
+                for f in flags:
+                    print("  - " + visible(f))
+                print()
             if cur["draft_sha"] and P.sha(shown) != cur["draft_sha"]:
                 print("note: this text was written by a person, not by the agent\n")
             print(visible(shown) if edited is None else f"{visible(shown)}\n\n--- replaced by your text ---\n\n{visible(edited)}")

@@ -69,6 +69,16 @@ def save(db, week_key, text, agent, team, run_id=None, items=0):
     return uid
 
 
+def flags_for(db, uid):
+    """What the agent flagged in the run that made this draft, in the safe form the run logged (see draft.flag_lines).
+    Read from the log at approval time, to warn the approver; never part of the update."""
+    r = row(db, uid)
+    if not r["run_id"]:
+        return []
+    d = db.one("select payload from log where run_id=? and kind='decision' order by seq desc limit 1", (r["run_id"],))
+    return list(json.loads(d["payload"]).get("flags", [])) if d else []
+
+
 def approvers(db, agent):
     r = db.one("select human_gate from agents where name=?", (agent,))
     return json.loads(r["human_gate"]) if r else []
