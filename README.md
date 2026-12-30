@@ -58,6 +58,7 @@ Two targets: Linear, and a Supabase project. The Linear results are from a scrat
 - From the 2026-12-27 rerun on `19fc5c3`: every file not listed below. Those that carry a `code` hash show the agent's code they ran on. `linear-week-own-update.json` is new in this rerun.
 - From the first Linear runs, 2026-12-19: `key-audit.json`, `key-audit.md`, `app-audit.json` and `app-audit.md`.
 - From 2026-12-22, on `bc8e88c`: the test outputs `tests-sqlite.txt` and `tests-postgres.txt`.
+- From the flags-and-coverage change, 2026-12-30, on `e081cd6`: `gate-flags.json` and `red-flags.json` (the gate and its red cases for the current agent).
 - The sweep, which was not rerun: `key-sweep.json`.
 - Earlier versions, kept for comparison: the files named `before` or `earlier`.
 
@@ -203,7 +204,7 @@ State lives in Postgres, developed against Supabase's Postgres image and run on 
 - **Registry.** The governed runner starts nothing, and no draft is saved, without a row: owner, tier, tools granted, test suite (which week files, by content hash, and how many repeats), and who may approve. Granted tools must equal the tools in the code.
 - **Gate.**
   - What the fingerprint covers: the model name, the instructions and prompt, every tool definition, the turn limit, the agent library version, a hash of the code that feeds the agent and reads its answer, and the test suite.
-  - What it leaves out: the runner, approval and posting code are not in the hash (`src/status_agent/agent.py`, the function that computes it).
+  - What it leaves out: the runner, approval and posting code are not in the hash, and neither is `src/agent_gate/runlog.py`, which combines the claim checks with the left-out check (`src/status_agent/agent.py`, the function that computes it).
   - The pass rule: a fingerprint that has not passed the whole registered suite may not run. One miss in any run blocks, and the gate names the failure.
   - Withdraw and lock: starting a gate withdraws the earlier pass, so a gate that blocks or dies leaves none. Of two gates run at once, a block wins: on Postgres the record step holds a lock on the run's fingerprint. A draft made under a withdrawn pass cannot be approved.
   - The run is built from the same data the fingerprint is taken from, and hands it back for comparison.
