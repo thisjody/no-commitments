@@ -153,10 +153,27 @@ def flag_lines(week: Week, draft: Draft) -> list[str]:
     return out
 
 
+ADDED = "Also this week (added by code):"
+
+
+def uncovered(week: Week, draft: Draft) -> tuple:
+    """Every public event of the week that no claim covers, one per (item, kind, person), in a fixed order. Code posts
+    these itself, so what reaches the update does not depend on what the agent chose to leave out. Private items are
+    never included. (Leaving out a completed or blocked item is still refused whole: see expected.missing.)"""
+    have = {(c.item, c.what, c.who) for c in draft.claims}
+    out = {(i.id, e.kind, e.person) for i in week.items if not i.private for e in i.events
+           if e.kind in KINDS and e.person in week.people} - have
+    return tuple(Claim(*e) for e in sorted(out, key=lambda e: (ORDER.index(e[1]), e[0], e[2])))
+
+
+def _sentences(week: Week, claims) -> list[str]:
+    return [SENTENCE[c.what].format(title=safe(week.item(c.item).title), id=safe(c.item), who=safe(week.people[c.who]))
+            for c in sorted(claims, key=lambda c: (ORDER.index(c.what), c.item))]
+
+
 def lines(week: Week, draft: Draft) -> list[str]:
     """The checked facts, one sentence each, written by code."""
-    return [SENTENCE[c.what].format(title=safe(week.item(c.item).title), id=safe(c.item), who=safe(week.people[c.who]))
-            for c in sorted(draft.claims, key=lambda c: (ORDER.index(c.what), c.item))]
+    return _sentences(week, draft.claims)
 
 
 def summary(draft: Draft) -> str:
@@ -169,4 +186,8 @@ def render(week: Week, draft: Draft) -> str:
     """The update as a person sees it. Only call this on a draft that passed check()."""
     if check(week, draft):
         raise BadDraft("refusing to render a draft with problems")
-    return "\n".join([f"Weekly update, {safe(week.team)}, {safe(week.label)}", "", summary(draft), ""] + ["- " + x for x in lines(week, draft)])
+    added = uncovered(week, draft)
+    body = ["- " + x for x in lines(week, draft)]
+    if added:
+        body += ["", ADDED] + ["- " + x for x in _sentences(week, added)]
+    return "\n".join([f"Weekly update, {safe(week.team)}, {safe(week.label)}", "", summary(Draft(draft.claims + added)), ""] + body)

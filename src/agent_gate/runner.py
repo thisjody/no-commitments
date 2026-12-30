@@ -14,7 +14,7 @@ import time
 
 from status_agent import agent as A
 from status_agent import post as P
-from status_agent.draft import flag_lines, render
+from status_agent.draft import flag_lines, render, uncovered
 from status_agent.week import dump, load
 
 from . import fingerprint as F
@@ -76,7 +76,7 @@ def governed_run(db, week, name=NAME, memory=None, agent_fn=A.run, spec_fn=A.spe
         runlog.write(db, rid, "decision", {"problems": problems, "text": text, "flags": flag_lines(week, d) if d is not None else []})
         uid = None
         if text is not None:
-            uid = P.save(db, week.key, text, agent=name, team=week.team, run_id=rid, items=len({c.item for c in d.claims}))
+            uid = P.save(db, week.key, text, agent=name, team=week.team, run_id=rid, items=len({c.item for c in d.claims + uncovered(week, d)}))
         outcome = "draft waits for a person" if uid else "blocked: " + "; ".join(problems)[:300]
         return {"run_id": rid, "problems": problems, "update_id": uid}
     finally:
