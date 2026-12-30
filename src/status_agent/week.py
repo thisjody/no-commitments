@@ -67,6 +67,9 @@ def load(path) -> Week:
 def from_dict(d) -> Week:
     items = tuple(Item(i["id"], i["title"], i.get("private", False), i.get("body", ""),
                        tuple(Event(e["kind"], e["person"], e.get("text", "")) for e in i.get("events", []))) for i in d["items"])
+    ids = [i.id for i in items]
+    if len(set(ids)) != len(ids):  # one id, one item: otherwise a lookup could find a private item for a public one
+        raise ValueError(f"repeated item id: {sorted({x for x in ids if ids.count(x) > 1})}")
     for i in items:
         for e in i.events:
             if e.kind not in KINDS or e.person not in d["people"]:

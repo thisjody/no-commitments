@@ -149,7 +149,10 @@ def flag_lines(week: Week, draft: Draft) -> list[str]:
     out = []
     for f in draft.flags:
         i = week.item(f.item)
-        where = f"{safe(safe(i.id)[:ITEM_MAX])} ({f.kind})" if i is not None and not i.private else f"an item not in this week ({f.kind})"
+        shown = safe(safe(i.id)[:ITEM_MAX]) if i is not None and not i.private else None
+        if shown is not None and len(shown) > ITEM_MAX:  # cleaning grew it: show no id rather than break the cap
+            shown = "an item whose id is too long to show"
+        where = f"{shown} ({f.kind})" if shown is not None else f"an item not in this week ({f.kind})"
         # normalise, then cut, then clean: normalising can lengthen text (one character can become 18), and the
         # link pattern is slow on long text. Cleaning can lengthen it too, so the cut is cleaned again, and a note
         # that still does not fit is not shown at all.
