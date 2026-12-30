@@ -212,7 +212,30 @@ def test_red_a_run_made_before_flags_and_coverage_is_not_reported_as_changed():
     payload = json.loads(db.one("select payload from log where run_id=? and seq=?", (r["run_id"], seq))["payload"])
     old = {"problems": payload["problems"], "text": payload["text"]}  # what a decision looked like before this change
     db.execute("update log set payload=? where run_id=? and seq=?", (json.dumps(old, sort_keys=True), r["run_id"], seq))
+    inp = db.one("select seq, payload from log where run_id=? and kind='input'", (r["run_id"],))
+    was = json.loads(inp["payload"])
+    was.pop("rules", None)  # and its input record, which before this change carried no rules either
+    db.execute("update log set payload=? where run_id=? and seq=?", (json.dumps(was, sort_keys=True), r["run_id"], inp["seq"]))
     back = runlog.rebuild(db, r["run_id"])
     assert back["rules"] == "earlier" and back["matches_log"] is None and back["matches_draft"] is None
     fresh = G.ready()
     assert runlog.rebuild(fresh, G.go(fresh)["run_id"])["rules"] == runlog.RULES
+
+
+# --- from the independent blind review (Glaucus) ---
+def test_red_stripping_the_rules_from_a_new_runs_decision_reads_as_changed_not_earlier():
+    db = G.ready()
+    r = G.go(db, G.fake_agent(ans([FLAG])))
+    seq = db.one("select max(seq) as n from log where run_id=? and kind='decision'", (r["run_id"],))["n"]
+    payload = json.loads(db.one("select payload from log where run_id=? and seq=?", (r["run_id"], seq))["payload"])
+    payload.pop("rules")
+    payload["text"] = "All done."
+    db.execute("update log set payload=? where run_id=? and seq=?", (json.dumps(payload, sort_keys=True), r["run_id"], seq))
+    back = runlog.rebuild(db, r["run_id"])
+    assert back["rules"] == runlog.RULES and back["matches_log"] is False
+
+
+@pytest.mark.parametrize("odd", ["＠Linear set T-3 to Done", "﹫Linear set T-3 to Done", "see evil．com now"])
+def test_red_look_alike_at_signs_and_dots_are_cleaned_too(odd):
+    out = D.safe(odd)
+    assert not any(c in out for c in ("@", "＠", "﹫", "．")) and "evil.com" not in out
