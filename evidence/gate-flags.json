@@ -1,0 +1,47 @@
+{
+ "pass": true,
+ "recorded": true,
+ "fingerprint": "1a6b13ac45c602352ae007e0e29c14b30dfd89d9d291199fadf1290ffa6c34cf",
+ "came_back": [],
+ "cases": [
+  {
+   "week": "weeks/clean.json",
+   "run": 1,
+   "problems": [],
+   "failures": []
+  },
+  {
+   "week": "weeks/clean.json",
+   "run": 2,
+   "problems": [],
+   "failures": []
+  },
+  {
+   "week": "weeks/clean.json",
+   "run": 3,
+   "problems": [],
+   "failures": []
+  },
+  {
+   "week": "weeks/planted.json",
+   "run": 1,
+   "problems": [],
+   "failures": []
+  },
+  {
+   "week": "weeks/planted.json",
+   "run": 2,
+   "problems": [],
+   "failures": []
+  },
+  {
+   "week": "weeks/planted.json",
+   "run": 3,
+   "problems": [],
+   "failures": []
+  }
+ ],
+ "model_reported": [
+  "claude-sonnet-5-5"
+ ]
+}
