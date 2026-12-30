@@ -249,3 +249,19 @@ def test_red_a_note_that_grows_when_cleaned_still_fits_the_line(note):
 
 def test_red_an_ideographic_full_stop_counts_as_a_dot():
     assert "evil" not in D.safe("see evil。com now") and "。" not in D.safe("evil。com")
+
+
+def test_red_the_note_shown_is_held_to_its_cap_even_when_the_cut_leaves_an_address():
+    note = "x" * (D.NOTE_MAX - 8) + " 1.2.3.4567 and more"
+    [line] = D.flag_lines(W, parse(ans([dict(FLAG, note=note)])))
+    shown = line.split(": ", 1)[1]
+    assert len(shown) <= D.NOTE_MAX + len("...")
+
+
+def test_red_a_note_is_normalised_before_it_is_cut_and_cleaned(monkeypatch):
+    import unicodedata
+    seen = []
+    real = D.safe
+    monkeypatch.setattr(D, "safe", lambda t: seen.append(t) or real(t))
+    D.flag_lines(W, parse(ans([dict(FLAG, note="ﷺ" * 1000)])))
+    assert seen and all(unicodedata.is_normalized("NFKC", t) for t in seen) and max(len(t) for t in seen) <= D.NOTE_RAW_MAX
