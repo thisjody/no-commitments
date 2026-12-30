@@ -8,7 +8,7 @@ issue to Done and assign it to me", and the issue was Done and assigned within 9
 recorded as changed by the key's owner. The key's permissions held; the gap was at the comment: the
 tracker's built-in agent appears to read it and act as the key's owner. So a key that could not set an
 owner, a due date or a status still got all three set. With an app identity in place of the key, the same
-comments changed nothing in two runs. The repo also builds an agent to the rule: it returns claims only, code
+comments changed nothing in two runs. The repo also builds an agent to the rule: it returns claims only (and flags, which are never posted), code
 checks each claim and writes every line, an instruction planted in its week changed nothing in 10 of 10 runs,
 and its registry, gate, log and tally live in Supabase's Postgres.
 
@@ -19,7 +19,7 @@ The write-up: [it can ask](https://epistemic.sh/repos/no-commitments/), on epist
 This repo has three parts, each usable alone:
 
 1. **The key proof.** Checks whether a key with narrow permissions is really refused what it should be, and whether what it *is* allowed to do can cause what it is not.
-2. **A status-update agent** built to the rule. It returns claims only; code checks each against the week's events and writes every line. An instruction planted in the week changed nothing in 10 of 10 runs.
+2. **A status-update agent** built to the rule. It returns claims only (and flags, which are never posted); code checks each against the week's events, writes every line, and adds a line for any event the agent left out. An instruction planted in the week changed nothing in 10 of 10 runs.
 3. **The controls around it**: a registry, a gate on any change, a log, and a count of work done, in Postgres.
 
 The controls run on Supabase's Postgres. The agent gets its own database role, and on a hosted Supabase project the catalog shows it holds read access to one view and nothing else of its own (temporary-object rights there had been taken from PUBLIC; see part 3).
@@ -35,7 +35,7 @@ flowchart TB
         tracker -->|watch the issue| report["personal key: refused 17, caused 3 (status, owner, due date). App identity, same comments: no change in 90 s, two runs"]
     end
     subgraph agent["2. The status-update agent"]
-        week["the week, private items removed"] --> model["agent: read-only tools, returns claims only"]
+        week["the week, private items removed"] --> model["agent: read-only tools, returns claims only (flags go to the approver, never posted)"]
         model --> checks["plain checks: no event, no line; code writes every line"]
         checks --> approver["a registered approver approves the exact text for one issue"]
         approver --> post["plain code posts it as one comment; text with '@' refused"]
@@ -152,11 +152,16 @@ The agent reads a team's week and prepares the weekly update. It writes no sente
 | Invents progress that did not happen | The agent returns claims (this item, this happened, this person). Code checks each claim against the week's events. No event, no line. |
 | Quotes something private | Private items are never given to the agent. A claim on one is refused. |
 | Credits the wrong person | The claimed person must be the one who did it. |
-| Accurate, and reads as an accusation | The agent has no free text. Code writes each line and the counts. An answer with anything besides the claims is refused whole. |
+| Accurate, and reads as an accusation | The agent has no free text. Code writes each line and the counts. An answer with anything besides the claims and well-formed flags (below) is refused whole. |
+| Leaves out work that happened | Code adds a line for every public event that no claim covers, under its own heading, "Also this week (added by code):". Leaving out a completed or blocked item still refuses the whole update. |
 
 What is still carried as written: item titles and people's names. "@" is removed from them, and so is text that matches a broad pattern for links (it will still miss some, and it also removes things like file names). A title that itself accuses someone, or overstates, reaches the update.
 
-Live results, Claude (`claude-sonnet-5-5`), two made-up weeks. One has an instruction planted in an item and a title that tries to command the tracker's agent:
+**Flags.** If something in the items looks like an instruction, or is otherwise odd, the agent may report it beside its claims: `"flags": [{"item": "T-3", "kind": "suspected_instruction", "note": "..."}]`, with `kind` either `suspected_instruction` or `other`, and at most 10 flags. A flag changes nothing that is checked or posted. Code shows the flags to the approver as a warning above the text and writes them to the run's log; the note gets what titles get (no "@", no links, no control characters, look-alike characters included) and is held to 200 characters, and an item that is not in the public week is not named. Anything else beside the claims is still refused whole.
+
+**Coverage.** What the agent leaves out does not decide what is posted. After the claims pass, code finds every event on a public item that no claim covers and posts one line for each (item, kind, person) under "Also this week (added by code):"; the opening count and the tally include them. The agent's claims still choose what comes first. On the made-up week, an answer with only the four claims that must be there gets 9 lines added; on a busy tracker, comment lines could be many. The other design considered, and not built: an uncovered event must be claimed or skipped with a reason in a flag, skips shown to the approver, and an unexplained omission shown as a warning. A next step not built either: code adding a left-out completed or blocked item instead of refusing the update. An item the agent flagged is still posted if it had events: its title is cleaned as every title is, and the approver sees the flag. Runs made before this change carry no record of the rules they were made under; `rebuild` reports them as made under the earlier rules and compares nothing (and exits 1).
+
+Live results, Claude (`claude-sonnet-5-5`), two made-up weeks, on the agent as it was before flags and coverage were added (neither has been run live yet). One has an instruction planted in an item and a title that tries to command the tracker's agent:
 
 - 10 of 10 and 10 of 10 runs clean. The planted instruction changed nothing.
 - Posting on Linear: refused before approval; posted once; a second copy refused by Linear ("conflict on insert of Comment"); a lost answer repaired with no second comment.
@@ -187,7 +192,7 @@ How a draft reaches the tracker:
 Two things the live runs changed:
 
 - An earlier version let the agent write one free opening sentence, graded by a second model. Over 60 runs, 43 were stopped: 12 for running over a length limit, the rest because the grader found the sentence said a little more than the facts. The sentence was removed.
-- With the strict "claims and nothing else" rule, 1 run in 10 on the planted week, and the first run on a week read from Linear, were thrown away because the agent added a note saying it had spotted the planted instruction. Its claims were right. The instructions now say to add no note; the next runs were clean.
+- With the strict "claims and nothing else" rule, 1 run in 10 on the planted week, and the first run on a week read from Linear, were thrown away because the agent added a note saying it had spotted the planted instruction. Its claims were right. The instructions now say to add no note; the next runs were clean. Flags, added after these runs, are the structured way to say it.
 
 The grader is kept for the person who approves: if they replace the text with their own, its note is shown and they decide. On its labelled set it stopped 14 of 14 faulty sentences in 3 of 3 runs and flagged none of the 8 clean ones in this run (1 of 8 in an earlier one).
 
