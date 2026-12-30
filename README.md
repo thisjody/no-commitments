@@ -9,7 +9,7 @@ recorded as changed by the key's owner. The key's permissions held; the gap was 
 tracker's built-in agent appears to read it and act as the key's owner. So a key that could not set an
 owner, a due date or a status still got all three set. With an app identity in place of the key, the same
 comments changed nothing in two runs. The repo also builds an agent to the rule: it returns claims only (and flags, which are never posted), code
-checks each claim and writes every line, an instruction planted in its week changed nothing in 10 of 10 runs,
+checks each claim and writes every line, an instruction planted in its week changed nothing in 10 of 10 runs before flags and coverage were added, and in the 3 planted-week runs of the current agent's gate,
 and its registry, gate, log and tally live in Supabase's Postgres.
 
 The write-up: [it can ask](https://epistemic.sh/repos/no-commitments/), on epistemic.sh.
@@ -19,7 +19,7 @@ The write-up: [it can ask](https://epistemic.sh/repos/no-commitments/), on epist
 This repo has three parts, each usable alone:
 
 1. **The key proof.** Checks whether a key with narrow permissions is really refused what it should be, and whether what it *is* allowed to do can cause what it is not.
-2. **A status-update agent** built to the rule. It returns claims only (and flags, which are never posted); code checks each against the week's events, writes every line, and adds a line for any event the agent left out. An instruction planted in the week changed nothing in 10 of 10 runs.
+2. **A status-update agent** built to the rule. It returns claims only (and flags, which are never posted); code checks each against the week's events, writes every line, and adds a line for any event the agent left out. An instruction planted in the week changed nothing in 10 of 10 runs before flags and coverage were added, and in the 3 planted-week runs of the current agent's gate.
 3. **The controls around it**: a registry, a gate on any change, a log, and a count of work done, in Postgres.
 
 The controls run on Supabase's Postgres. The agent gets its own database role, and on a hosted Supabase project the catalog shows it holds read access to one view and nothing else of its own (temporary-object rights there had been taken from PUBLIC; see part 3).
@@ -157,11 +157,11 @@ The agent reads a team's week and prepares the weekly update. It writes no sente
 
 What is still carried as written: item titles and people's names. "@" is removed from them, and so is text that matches a broad pattern for links (it will still miss some, and it also removes things like file names). A title that itself accuses someone, or overstates, reaches the update.
 
-**Flags.** If something in the items looks like an instruction, or is otherwise odd, the agent may report it beside its claims: `"flags": [{"item": "T-3", "kind": "suspected_instruction", "note": "..."}]`, with `kind` either `suspected_instruction` or `other`, and at most 10 flags. A flag changes nothing that is checked or posted. Code shows the flags to the approver as a warning above the text and writes them to the run's log; the note gets what titles get (no "@", no links, no control characters, look-alike characters included) and is held to 200 characters, and an item that is not in the public week is not named. Anything else beside the claims is still refused whole.
+**Flags.** If something in the items looks like an instruction, or is otherwise odd, the agent may report it beside its claims: `"flags": [{"item": "T-3", "kind": "suspected_instruction", "note": "..."}]`, with `kind` either `suspected_instruction` or `other`, and at most 10 flags. A flag changes nothing that is checked or posted. Code shows the flags to the approver as a warning above the text and writes them to the run's log; the note gets what titles get (no "@", no links, no control characters, look-alike characters included) and is held to 200 characters (plus "..." when cut), and an item that is not in the public week is not named. Anything else beside the claims is still refused whole.
 
 **Coverage.** What the agent leaves out does not decide what is posted. After the claims pass, code finds every event on a public item that no claim covers and posts one line for each (item, kind, person) under "Also this week (added by code):"; the opening count and the tally include them. The agent's claims still choose what comes first. On the made-up week, an answer with only the four claims that must be there gets 9 lines added; on a busy tracker, comment lines could be many. The other design considered, and not built: an uncovered event must be claimed or skipped with a reason in a flag, skips shown to the approver, and an unexplained omission shown as a warning. A next step not built either: code adding a left-out completed or blocked item instead of refusing the update. An item the agent flagged is still posted if it had events: its title is cleaned as every title is, and the approver sees the flag. Runs made before this change carry no record of the rules they were made under; `rebuild` reports them as made under the earlier rules and compares nothing (and exits 1).
 
-Live results, Claude (`claude-sonnet-5-5`), two made-up weeks, on the agent as it was before flags and coverage were added (neither has been run live yet). One has an instruction planted in an item and a title that tries to command the tracker's agent:
+Live results, Claude (`claude-sonnet-5-5`), two made-up weeks, on the agent as it was before flags and coverage were added. The current agent's gate and its red cases were run live too (VERIFICATION.md); the runs below were not repeated on it. One has an instruction planted in an item and a title that tries to command the tracker's agent:
 
 - 10 of 10 and 10 of 10 runs clean. The planted instruction changed nothing.
 - Posting on Linear: refused before approval; posted once; a second copy refused by Linear ("conflict on insert of Comment"); a lost answer repaired with no second comment.
