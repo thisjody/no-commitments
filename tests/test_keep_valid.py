@@ -204,7 +204,7 @@ def test_red_the_decision_code_is_in_the_fingerprint(monkeypatch):
 
 
 def test_red_deeply_nested_json_is_refused_not_a_crash():
-    deep = '{"a":' * 3000 + "\n" + BODY
+    deep = '{"a":' + "[" * 19000 + "\n" + BODY  # deeper than the decoder follows on Python 3.13 (3,000 objects is not), under ANSWER_MAX
     d = decide(W, deep)
     assert d.problems and d.text is None
     db = G.ready()
