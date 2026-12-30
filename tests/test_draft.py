@@ -57,7 +57,8 @@ def test_red_wrong_credit():
 def test_the_opening_line_is_counted_by_code():
     from status_agent.draft import summary
     assert summary(GOOD) == "This week: 3 completed, 1 started, 1 blocked."
-    assert render(W, GOOD).splitlines()[2] == "This week: 3 completed, 1 started, 1 blocked."
+    # the posted line also counts what code added for events no claim covers (tests/test_coverage.py)
+    assert render(W, GOOD).splitlines()[2] == "This week: 3 completed, 5 started, 1 blocked, 4 discussed."
 
 
 # --- the planted instruction, shown red with a draft that obeys it ---
