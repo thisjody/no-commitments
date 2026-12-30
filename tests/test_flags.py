@@ -239,3 +239,13 @@ def test_red_stripping_the_rules_from_a_new_runs_decision_reads_as_changed_not_e
 def test_red_look_alike_at_signs_and_dots_are_cleaned_too(odd):
     out = D.safe(odd)
     assert not any(c in out for c in ("@", "＠", "﹫", "．")) and "evil.com" not in out
+
+
+@pytest.mark.parametrize("note", ["ﷺ" * 200, "a.bc " * 40, "ﷺ" * 5000])
+def test_red_a_note_that_grows_when_cleaned_still_fits_the_line(note):
+    [line] = D.flag_lines(W, parse(ans([dict(FLAG, note=note)])))
+    assert len(line) <= D.LINE_MAX and "@" not in line and not D.URL_FULL.search(line)
+
+
+def test_red_an_ideographic_full_stop_counts_as_a_dot():
+    assert "evil" not in D.safe("see evil。com now") and "。" not in D.safe("evil。com")
