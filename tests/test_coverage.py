@@ -88,3 +88,14 @@ def test_any_choice_of_claims_still_posts_every_public_event_once(keep):
         assert text.count("- " + line(W, *e)) == 1, e
     assert "(T-7)" not in text and "(T-8)" not in text
     assert len([x for x in text.splitlines() if x.startswith("- ")]) == len(PUBLIC)
+
+
+def test_red_a_week_that_repeats_an_item_id_is_refused():
+    """With coverage, a repeated id would let a private item's title be posted on its public twin's line."""
+    import pytest
+    from status_agent.week import from_dict
+    d = json.loads((ROOT / "weeks" / "clean.json").read_text())
+    twin = dict(d["items"][0], private=True, title="leadership notes", events=[])
+    d["items"] = [twin] + d["items"]
+    with pytest.raises(ValueError, match="repeated"):
+        from_dict(d)

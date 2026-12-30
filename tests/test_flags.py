@@ -265,3 +265,9 @@ def test_red_a_note_is_normalised_before_it_is_cut_and_cleaned(monkeypatch):
     monkeypatch.setattr(D, "safe", lambda t: seen.append(t) or real(t))
     D.flag_lines(W, parse(ans([dict(FLAG, note="ﷺ" * 1000)])))
     assert seen and all(unicodedata.is_normalized("NFKC", t) for t in seen) and max(len(t) for t in seen) <= D.NOTE_RAW_MAX
+
+
+def test_red_a_dotted_public_id_that_grows_when_cleaned_still_fits_the_line():
+    odd = "a.bc " * 8 + "T-1"
+    [line] = D.flag_lines(_week_with_id(odd), D.Draft((), (D.Flag(odd, "suspected_instruction", "n" * 5000),)))
+    assert len(line) <= D.LINE_MAX and not D.URL_FULL.search(line)
