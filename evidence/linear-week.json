@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T20:17:29.000Z",
+ "at": "2026-12-30T21:30:19.000Z",
  "checks": {
   "completed item read as completed": true,
   "blocked label and comment read": true,
@@ -33,7 +33,7 @@
  "week": {
   "team": "scratch team",
   "label": "scratch week",
-  "start": "2026-12-27",
+  "start": "2026-12-30",
   "people": {
    "m1": "member 1"
   },

@@ -1,1 +1,37 @@
-137 passed, 15 skipped in 3.87s (2026-12-22)
+........................................................................ [ 26%]
+........................................................................ [ 53%]
+...........................sssssssssssssssss............................ [ 80%]
+................................ssssssssssssss......                     [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_pg_grant.py:25: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:36: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:46: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:54: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:79: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:86: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:91: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:99: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:106: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:115: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:127: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:134: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:145: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:159: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:169: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:195: needs Postgres
+SKIPPED [1] tests/test_pg_grant.py:216: needs Postgres
+SKIPPED [1] tests/test_supabase_local.py:29: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:50: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:56: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:67: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:82: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:92: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:107: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:124: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:140: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:161: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:176: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:190: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:208: needs a local Supabase stack (GA_SB_ENV)
+SKIPPED [1] tests/test_supabase_local.py:258: needs a local Supabase stack (GA_SB_ENV)
+237 passed, 31 skipped in 6.26s

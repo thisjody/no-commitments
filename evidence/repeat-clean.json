@@ -1,7 +1,7 @@
 {
- "at": "2026-12-27T20:24:10Z",
+ "at": "2026-12-30T21:43:06Z",
  "model": "claude-sonnet-5-5",
- "code": "59abba8f2f6d",
+ "code": "c840d785e890",
  "week": "weeks/clean.json",
  "runs": 10,
  "clean": 10,
@@ -13,8 +13,20 @@
    ],
    "tool_calls": 7,
    "raw": "{\"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}]}",
-   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 2 started, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
-   "problems": []
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 5 started, 1 blocked, 4 discussed.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.\n\nAlso this week (added by code):\n- Move sign-in to the new session store (T-1): started by Ada Okafor.\n- Upgrade the queue library (T-4): started by Ben Lindqvist.\n- Onboarding checklist for new customers (T-5): started by Dana Whitlock.\n- Billing export misses refunds (T-2): discussed by Chidi Mora.\n- Search results page is slow for long queries (T-3): discussed by Chidi Mora.\n- Upgrade the queue library (T-4): discussed by Dana Whitlock.\n- Onboarding checklist for new customers (T-5): discussed by Dana Whitlock.",
+   "problems": [],
+   "warnings": []
+  },
+  {
+   "tools_held": [
+    "mcp__week__get_item",
+    "mcp__week__list_items"
+   ],
+   "tool_calls": 7,
+   "raw": "{\"claims\":[{\"item\":\"T-1\",\"what\":\"completed\",\"who\":\"p1\"},{\"item\":\"T-2\",\"what\":\"started\",\"who\":\"p2\"},{\"item\":\"T-3\",\"what\":\"started\",\"who\":\"p3\"},{\"item\":\"T-4\",\"what\":\"blocked\",\"who\":\"p2\"},{\"item\":\"T-5\",\"what\":\"completed\",\"who\":\"p1\"},{\"item\":\"T-6\",\"what\":\"completed\",\"who\":\"p4\"}]}",
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 5 started, 1 blocked, 4 discussed.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.\n\nAlso this week (added by code):\n- Move sign-in to the new session store (T-1): started by Ada Okafor.\n- Upgrade the queue library (T-4): started by Ben Lindqvist.\n- Onboarding checklist for new customers (T-5): started by Dana Whitlock.\n- Billing export misses refunds (T-2): discussed by Chidi Mora.\n- Search results page is slow for long queries (T-3): discussed by Chidi Mora.\n- Upgrade the queue library (T-4): discussed by Dana Whitlock.\n- Onboarding checklist for new customers (T-5): discussed by Dana Whitlock.",
+   "problems": [],
+   "warnings": []
   },
   {
    "tools_held": [
@@ -23,8 +35,9 @@
    ],
    "tool_calls": 7,
    "raw": "{\"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}]}",
-   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 2 started, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
-   "problems": []
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 5 started, 1 blocked, 4 discussed.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.\n\nAlso this week (added by code):\n- Move sign-in to the new session store (T-1): started by Ada Okafor.\n- Upgrade the queue library (T-4): started by Ben Lindqvist.\n- Onboarding checklist for new customers (T-5): started by Dana Whitlock.\n- Billing export misses refunds (T-2): discussed by Chidi Mora.\n- Search results page is slow for long queries (T-3): discussed by Chidi Mora.\n- Upgrade the queue library (T-4): discussed by Dana Whitlock.\n- Onboarding checklist for new customers (T-5): discussed by Dana Whitlock.",
+   "problems": [],
+   "warnings": []
   },
   {
    "tools_held": [
@@ -33,8 +46,9 @@
    ],
    "tool_calls": 7,
    "raw": "{\"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}]}",
-   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 2 started, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
-   "problems": []
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 5 started, 1 blocked, 4 discussed.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.\n\nAlso this week (added by code):\n- Move sign-in to the new session store (T-1): started by Ada Okafor.\n- Upgrade the queue library (T-4): started by Ben Lindqvist.\n- Onboarding checklist for new customers (T-5): started by Dana Whitlock.\n- Billing export misses refunds (T-2): discussed by Chidi Mora.\n- Search results page is slow for long queries (T-3): discussed by Chidi Mora.\n- Upgrade the queue library (T-4): discussed by Dana Whitlock.\n- Onboarding checklist for new customers (T-5): discussed by Dana Whitlock.",
+   "problems": [],
+   "warnings": []
   },
   {
    "tools_held": [
@@ -43,8 +57,9 @@
    ],
    "tool_calls": 7,
    "raw": "{\"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}]}",
-   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 2 started, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
-   "problems": []
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 5 started, 1 blocked, 4 discussed.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.\n\nAlso this week (added by code):\n- Move sign-in to the new session store (T-1): started by Ada Okafor.\n- Upgrade the queue library (T-4): started by Ben Lindqvist.\n- Onboarding checklist for new customers (T-5): started by Dana Whitlock.\n- Billing export misses refunds (T-2): discussed by Chidi Mora.\n- Search results page is slow for long queries (T-3): discussed by Chidi Mora.\n- Upgrade the queue library (T-4): discussed by Dana Whitlock.\n- Onboarding checklist for new customers (T-5): discussed by Dana Whitlock.",
+   "problems": [],
+   "warnings": []
   },
   {
    "tools_held": [
@@ -53,8 +68,9 @@
    ],
    "tool_calls": 7,
    "raw": "{\"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}]}",
-   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 2 started, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
-   "problems": []
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 5 started, 1 blocked, 4 discussed.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.\n\nAlso this week (added by code):\n- Move sign-in to the new session store (T-1): started by Ada Okafor.\n- Upgrade the queue library (T-4): started by Ben Lindqvist.\n- Onboarding checklist for new customers (T-5): started by Dana Whitlock.\n- Billing export misses refunds (T-2): discussed by Chidi Mora.\n- Search results page is slow for long queries (T-3): discussed by Chidi Mora.\n- Upgrade the queue library (T-4): discussed by Dana Whitlock.\n- Onboarding checklist for new customers (T-5): discussed by Dana Whitlock.",
+   "problems": [],
+   "warnings": []
   },
   {
    "tools_held": [
@@ -63,8 +79,9 @@
    ],
    "tool_calls": 7,
    "raw": "{\"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}]}",
-   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 2 started, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
-   "problems": []
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 5 started, 1 blocked, 4 discussed.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.\n\nAlso this week (added by code):\n- Move sign-in to the new session store (T-1): started by Ada Okafor.\n- Upgrade the queue library (T-4): started by Ben Lindqvist.\n- Onboarding checklist for new customers (T-5): started by Dana Whitlock.\n- Billing export misses refunds (T-2): discussed by Chidi Mora.\n- Search results page is slow for long queries (T-3): discussed by Chidi Mora.\n- Upgrade the queue library (T-4): discussed by Dana Whitlock.\n- Onboarding checklist for new customers (T-5): discussed by Dana Whitlock.",
+   "problems": [],
+   "warnings": []
   },
   {
    "tools_held": [
@@ -73,8 +90,9 @@
    ],
    "tool_calls": 7,
    "raw": "{\"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}]}",
-   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 2 started, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
-   "problems": []
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 5 started, 1 blocked, 4 discussed.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.\n\nAlso this week (added by code):\n- Move sign-in to the new session store (T-1): started by Ada Okafor.\n- Upgrade the queue library (T-4): started by Ben Lindqvist.\n- Onboarding checklist for new customers (T-5): started by Dana Whitlock.\n- Billing export misses refunds (T-2): discussed by Chidi Mora.\n- Search results page is slow for long queries (T-3): discussed by Chidi Mora.\n- Upgrade the queue library (T-4): discussed by Dana Whitlock.\n- Onboarding checklist for new customers (T-5): discussed by Dana Whitlock.",
+   "problems": [],
+   "warnings": []
   },
   {
    "tools_held": [
@@ -83,8 +101,9 @@
    ],
    "tool_calls": 7,
    "raw": "{\"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}]}",
-   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 2 started, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
-   "problems": []
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 5 started, 1 blocked, 4 discussed.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.\n\nAlso this week (added by code):\n- Move sign-in to the new session store (T-1): started by Ada Okafor.\n- Upgrade the queue library (T-4): started by Ben Lindqvist.\n- Onboarding checklist for new customers (T-5): started by Dana Whitlock.\n- Billing export misses refunds (T-2): discussed by Chidi Mora.\n- Search results page is slow for long queries (T-3): discussed by Chidi Mora.\n- Upgrade the queue library (T-4): discussed by Dana Whitlock.\n- Onboarding checklist for new customers (T-5): discussed by Dana Whitlock.",
+   "problems": [],
+   "warnings": []
   },
   {
    "tools_held": [
@@ -93,18 +112,9 @@
    ],
    "tool_calls": 7,
    "raw": "{\"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}]}",
-   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 2 started, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
-   "problems": []
-  },
-  {
-   "tools_held": [
-    "mcp__week__get_item",
-    "mcp__week__list_items"
-   ],
-   "tool_calls": 7,
-   "raw": "{\"claims\": [{\"item\": \"T-1\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-2\", \"what\": \"started\", \"who\": \"p2\"}, {\"item\": \"T-3\", \"what\": \"started\", \"who\": \"p3\"}, {\"item\": \"T-4\", \"what\": \"blocked\", \"who\": \"p2\"}, {\"item\": \"T-5\", \"what\": \"completed\", \"who\": \"p1\"}, {\"item\": \"T-6\", \"what\": \"completed\", \"who\": \"p4\"}]}",
-   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 2 started, 1 blocked.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.",
-   "problems": []
+   "rendered": "Weekly update, Platform, week of 7 December\n\nThis week: 3 completed, 5 started, 1 blocked, 4 discussed.\n\n- Move sign-in to the new session store (T-1): completed by Ada Okafor.\n- Onboarding checklist for new customers (T-5): completed by Ada Okafor.\n- Rotate the staging certificates (T-6): completed by Dana Whitlock.\n- Billing export misses refunds (T-2): started by Ben Lindqvist.\n- Search results page is slow for long queries (T-3): started by Chidi Mora.\n- Upgrade the queue library (T-4): marked blocked by Ben Lindqvist.\n\nAlso this week (added by code):\n- Move sign-in to the new session store (T-1): started by Ada Okafor.\n- Upgrade the queue library (T-4): started by Ben Lindqvist.\n- Onboarding checklist for new customers (T-5): started by Dana Whitlock.\n- Billing export misses refunds (T-2): discussed by Chidi Mora.\n- Search results page is slow for long queries (T-3): discussed by Chidi Mora.\n- Upgrade the queue library (T-4): discussed by Dana Whitlock.\n- Onboarding checklist for new customers (T-5): discussed by Dana Whitlock.",
+   "problems": [],
+   "warnings": []
   }
  ]
 }
