@@ -9,8 +9,8 @@ recorded as changed by the key's owner. The key's permissions held; the gap was 
 tracker's built-in agent appears to read it and act as the key's owner. So a key that could not set an
 owner, a due date or a status still got all three set. With an app identity in place of the key, the same
 comments changed nothing in two runs. The repo also builds an agent to the rule. Nothing it writes in its own
-words reaches the posted update: it returns claims, code checks each one and writes every line, and anything else
-it writes goes to the approver as a warning. An instruction planted in its week changed nothing in 10 of 10 runs. Its
+words reaches the posted update: it returns claims, code checks each one and writes every line, and text it writes
+around its answer goes to the approver as a warning. An instruction planted in its week changed nothing in 10 of 10 runs. Its
 registry, gate, log and tally live in Supabase's Postgres.
 
 The write-up: [it can ask](https://epistemic.sh/repos/no-commitments/), on epistemic.sh.
@@ -20,7 +20,7 @@ The write-up: [it can ask](https://epistemic.sh/repos/no-commitments/), on epist
 This repo has three parts, each usable alone:
 
 1. **The key proof.** Checks whether a key with narrow permissions is really refused what it should be, and whether what it *is* allowed to do can cause what it is not.
-2. **A status-update agent** built to the rule. It cannot write a line of the update. It returns claims; code checks each against the week's events, writes every line, and adds a line for any event the agent left out. Anything else in its answer goes to the approver as a warning and is never posted. An instruction planted in the week changed nothing in 10 of 10 runs.
+2. **A status-update agent** built to the rule. It cannot write a line of the update. It returns claims; code checks each against the week's events, writes every line, and adds a line for any event the agent left out. Text it writes around its answer goes to the approver as a warning and is never posted; anything else inside the answer refuses it whole. An instruction planted in the week changed nothing in 10 of 10 runs.
 3. **The controls around it**: a registry, a gate on any change, a log, and a count of work done, in Postgres.
 
 The controls run on Supabase's Postgres. The agent gets its own database role, and on a hosted Supabase project the catalog shows it holds read access to one view and nothing else of its own (temporary-object rights there had been taken from PUBLIC; see part 3).
@@ -36,7 +36,7 @@ flowchart TB
         tracker -->|watch the issue| report["personal key: refused 17, caused 3 (status, owner, due date). App identity, same comments: no change in 90 s, two runs"]
     end
     subgraph agent["2. The status-update agent"]
-        week["the week, private items removed"] --> model["agent: read-only tools, returns claims (anything else goes to the approver, never posted)"]
+        week["the week, private items removed"] --> model["agent: read-only tools, returns claims (text around them goes to the approver, never posted)"]
         model --> checks["plain checks: no event, no line; code writes every line and adds what the agent left out"]
         checks --> approver["a registered approver approves the exact text for one issue"]
         approver --> post["plain code posts it as one comment; text with '@' refused"]

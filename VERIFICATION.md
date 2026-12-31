@@ -46,6 +46,7 @@ The history before keep-valid. Tested commit: `19fc5c3`. The live checks were ru
   - Titles keep Markdown formatting (headings, bold, lists) in the posted comment. It cannot mention anyone or link; it only changes how the line looks.
   - The agent's memory view is keyed by the team's name, not an id: two teams with the same name would read each other's last posted update (team members' text only, nothing private).
   - Economy: about 4 lines are a firm saving (merging a one-line wrapper in `draft.py`) and about 19 are probable, out of 120 added; under the 10% bar, so not cut.
+  - Economy, keep-valid (read after the code froze): about 13 lines are a firm saving (`post.flags_for` has no caller left; `runlog.content_problems` only renames `decide`) and about 35 probable (`parse` could reuse `_block`; `expected.py` refuses nothing now and only the tests call it, though it is in the fingerprint; `Decision` repeats in two fields what `warnings` holds; one shared helper for the two bench commands), out of 190 added; under the 10% bar, so not cut.
 
 ## Not checked, and known limits
 
